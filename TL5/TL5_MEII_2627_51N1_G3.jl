@@ -47,9 +47,13 @@ $$\begin{align}
 """
 )
 
-# ╔═╡ 28e11f38-727f-4fab-9588-49f4fe26aa91
-md"**`Link para o Notebook:`** [`TL5_MEII_2627_51N1_G3.jl`](https://git.tiago.pt/ISEL_ME-2/TL5/TL5_MEII_2627_51N1_G3.jl)\
-**`Relatórios de ME-II:`** [`git.tiago.pt/ISEL_ME-2`](https://git.tiago.pt/ISEL_ME-2/)"
+# ╔═╡ 8355bbe2-0114-4b6d-9781-026389d4319d
+HTML("""
+<div style='text-align:center; font-family:monospace; line-height:1.8'>
+<b>Link para o Notebook:</b> <a href="https://git.tiago.pt/ISEL_ME-2/TL5/TL5_MEII_2627_51N1_G3.jl">TL5_MEII_2627_51N1_G3.jl</a><br>
+<b>Relatórios de ME-II:</b> <a href="https://git.tiago.pt/ISEL_ME-2/">git.tiago.pt/ISEL_ME-2</a>
+</div>
+""")
 
 # ╔═╡ ed32cd37-3b8b-439a-9c96-ca7da5e7a061
 md"""
@@ -59,17 +63,17 @@ $(html"<p><center style='font-size:19px;font-family:monospace'><b>TRANSITÓRIOS 
 
 $(html"<p><center style='font-size:19px;font-family:monospace'>RELATÓRIO</center></p>")
 
-``\colorbox{Bittersweet}{\textcolor{white}{\textbf{TL5: Transitórios de Máquinas Eléctricas}}}``
+$$\colorbox{Bittersweet}{\textcolor{white}{\textbf{TL5: Transitórios de Máquinas Eléctricas}}}$$
 
 ---
 """
 
-# ╔═╡ 9a3fc569-250c-4e5c-8a54-92763dd43d73
+# ╔═╡ 522673f9-701e-484d-b2bb-002acb331d81
 md"""
 $(html"<p><center style='line-height:1.7'><b>Instituto Superior de Engenharia de Lisboa</b><br>Instituto Politécnico de Lisboa<br>Departamento de Engenharia Electrotécnica, Energia e Automação Industrial (DEEEA)</center></p>")
 """
 
-# ╔═╡ c79f37a4-fd53-4e8e-8000-4aaebbfc8ce2
+# ╔═╡ 86819478-68b2-4801-b59a-dc45da4b294d
 HTML("""
 <div style='display:grid; grid-template-columns:1fr 1fr; gap:2rem; line-height:1.65; text-align:center'>
 <div>
@@ -495,7 +499,7 @@ Na literatura de máquinas eléctricas este ensaio é denominado por teste de Sw
 1. No final ou no início da experiência laboratorial, efectuar a medição da resistência do enrolamento do induzido do motor, terminais: $(\rm{GA-HB})$.
 """
 
-# ╔═╡ 897993b1-202e-4866-a975-88c06e478842
+# ╔═╡ 09402732-639d-4946-9921-edc058ac4315
 md"""
 !!! note "Nota do grupo sobre o ensaio em vazio"
 	Foi difícil manter a velocidade constante em 1500 rpm: o ajuste conjunto da tensão do induzido e do reóstato de campo é sensível e a velocidade oscilava. Alguns pares ``(U_a, I_a)`` foram registados a velocidades entre **≈1490 e ≈1510 rpm**, sem registo da velocidade exacta de cada ponto.
@@ -567,10 +571,10 @@ U = [216, 200, 184, 171, 155, 139, 124, 110, 95, 79] # tensão do induzido, V
 # ╔═╡ 66a50cc3-7bea-45d0-908f-b12c529e82f2
 Ia = [1389, 1422, 1449, 1521, 1652, 1729, 1836, 2084, 2311, 2061] # corrente do induzido, mA
 
-# ╔═╡ 863f34d8-e5cf-4033-954e-d37f18f80648
+# ╔═╡ 2c79eb0c-440d-4fae-a4a3-47032172c272
 n_ens = [1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1500, 1274.9] # velocidade de cada leitura, rpm (nominal; ver nota)
 
-# ╔═╡ d2fda176-55f8-446f-bec1-6ec54436e225
+# ╔═╡ 21374352-926c-4e67-b42d-a55875298038
 md"""
 Os nove primeiros pontos foram obtidos com a velocidade nominalmente em 1500 rpm (na prática entre ≈1490 e ≈1510 rpm). O último ponto foi obtido a 1274,9 rpm, por o reóstato de campo ter atingido o limite. Leituras feitas com o multímetro UNI-T UT132C (tensão) e a pinça PeakTech 4350 (corrente); a velocidade do último ponto com o taquímetro Chauvin Arnoux C.A 25.
 """
@@ -716,12 +720,12 @@ Ganho da sonda diferencial de tensão:
 # ╔═╡ ca9b9f44-bd2b-4baa-911c-ed2f09c009a0
 Volt_probe = 1/100  	# 1V -> 100V
 
-# ╔═╡ 6e8293ca-242f-49fb-b503-413fa8801145
+# ╔═╡ 8b56c20d-d1d9-4a65-bb86-c597a47237ad
 md"""
 Factor de sonda configurado no canal CH1 do osciloscópio:
 """
 
-# ╔═╡ 1e891559-4753-497d-9ac3-112dc240512d
+# ╔═╡ ac5851ec-17ca-454c-965f-a5d6a98112b7
 Osc_X = 10  	# factor de sonda definido no osciloscópio (10×)
 
 # ╔═╡ 9c9af988-29f2-4bc6-b03f-56e694c27de3
@@ -786,15 +790,15 @@ Ajustar o instante t=0 para o início do ensaio: ``\Delta t (s)=`` $(@bind Δt_c
 # ╔═╡ 169ab7ab-14b1-4997-889c-6e7e1ff80147
 plot(t_cc.-Δt_cc, velocidade, ylabel="Velocidade (rpm)", xlabel="Tempo (s)", 		 							  label=:none)
 
-# ╔═╡ f5f66560-0634-425f-bef0-8ec75da3b60c
+# ╔═╡ 1ffc7c4e-be63-4b5c-bf98-69ed76901e29
 md"""
 Captura do ecrã do osciloscópio no ensaio de desaceleração (CH1: tensão do dínamo taquimétrico):
 """
 
-# ╔═╡ 3b239f3c-6522-4ea6-8fb4-08fdf8926db7
+# ╔═╡ ac8a8965-b295-43ca-9d02-89f312127081
 imagem_osc("DS1")
 
-# ╔═╡ f11ff5d6-a3bf-4dc2-a83f-771515b881c3
+# ╔═╡ 18afda38-8e7e-4c2a-8de2-deebe8c60418
 function imagem_osc(chave)
 	d = joinpath(@__DIR__, "images")
 	f = isdir(d) ? filter(x -> occursin(chave, x), readdir(d)) : String[]
@@ -915,7 +919,7 @@ Ganho das sondas de corrente de efeito de Hall:
 # ╔═╡ 3f20fbab-1649-4e64-ad67-82e68e9995ca
 clamp_G= 10e-3; #V/A
 
-# ╔═╡ 68fcb501-8d6c-41d3-a472-7d6502705a52
+# ╔═╡ 0f4e989d-875e-4c0a-93d9-e55ecca5d525
 offset_CH1 = let
 	m = data_osc_SC[!, 1] .< -0.002          # antes do curto-circuito a corrente é nula
 	sum(data_osc_SC[m, 2]) / count(m)       # desvio de zero da sonda, V
@@ -951,20 +955,20 @@ begin
 	plot(P1, P2, layout = (2, 1))
 end
 
-# ╔═╡ a84aadbd-3c94-4b61-b65e-139ffc3d0097
+# ╔═╡ 6a052277-a5a0-44ea-a480-9ebc040ccc20
 md"""
 Captura do ecrã do osciloscópio no curto-circuito (CH1, amarelo: corrente do estator; CH2, azul: corrente de excitação):
 """
 
-# ╔═╡ 6317077e-b9a4-4bed-aa08-16146711ecc5
+# ╔═╡ 9b754ae3-1223-42a4-85c1-6e08a96b9c7c
 imagem_osc("DS0")
 
-# ╔═╡ bd6bb7bb-3507-493f-aa54-32f965366bd8
+# ╔═╡ b826d638-5201-4ca8-9418-854c650c4ac1
 md"""
 Corrente de excitação filtrada (média móvel de 10 ms), para separar a evolução lenta da ondulação introduzida pela fonte de excitação e pelo ruído da sonda:
 """
 
-# ╔═╡ 8324d72d-9278-4ff4-80b4-c4908c68d74c
+# ╔═╡ 0e3e919b-1db5-43d7-8e07-cd4ad293d233
 let
 	dt = t_SC[2] - t_SC[1]
 	w = max(1, round(Int, 0.01/dt))
@@ -1011,7 +1015,7 @@ md"""
 Linha de tendência para as $p_{mec+Fe}$:
 """
 
-# ╔═╡ 718a107f-f1d4-4b9f-9727-487a612ae864
+# ╔═╡ e98b18c3-f809-421f-80b8-dbdac09d7ad1
 begin
 	mask_v = n_ens .> 1400        # exclui o ponto registado a 1274,9 rpm
 	U_v  = U[mask_v]
@@ -1019,7 +1023,7 @@ begin
 	p_v  = pₗₒₛₛₑₛ[mask_v]
 end
 
-# ╔═╡ 99a61b3d-3e1f-4b31-8113-cda497c5a90a
+# ╔═╡ 15bf60f3-7079-442f-a125-3eace48ca989
 md"""
 O ponto obtido a 1274,9 rpm não é usado no ajuste: a $p_{mec+Fe}$ depende da velocidade e a tensão também ($E \propto \Phi\,n$). Para comparação, refere-se esse ponto a 1500 rpm admitindo fluxo constante, $E' = E\,\frac{1500}{n}$ e $p' = p\left(\frac{1500}{n}\right)^k$, com $k$ entre 1 e 2 (ver 4.1.3).
 """
@@ -1038,7 +1042,7 @@ Extrapolação das $p_{mec+Fe}$ para tensões abaixo do mínimo atingido em ensa
 # ╔═╡ c9cbbbbe-4094-4f40-9870-8743051b7918
 p_curve = p_fit.(ΔU)
 
-# ╔═╡ 770d1f6b-ebfc-4592-b879-9f908c7d9e9d
+# ╔═╡ 220e1b1f-9315-40d1-888c-120b8abfdcd7
 begin
 	n_79 = n_ens[end]
 	E_79 = U[end] - Rᵢ*Ia[end]/1000
@@ -1048,7 +1052,7 @@ begin
 	(U_79_eq = round(U_79_eq, digits=1), p_79_k1 = round(p_79_k1, digits=1), p_79_k2 = round(p_79_k2, digits=1), p_ajuste = round(p_fit(U_79_eq), digits=1))
 end
 
-# ╔═╡ 06308448-78a6-413c-bde5-209e29ce6ace
+# ╔═╡ d5e178b6-d06f-481e-a215-c9fd5dba051e
 md"""
 Ponto a 1274,9 rpm referido a 1500 rpm: a tensão equivalente fica em $(round(U_79_eq, digits=1)) V e as perdas entre $(round(p_79_k1, digits=1)) W (``k=1``) e $(round(p_79_k2, digits=1)) W (``k=2``). A linha de tendência dá $(round(p_fit(U_79_eq), digits=1)) W a essa tensão, dentro (ou perto) do intervalo, o que é coerente com a exclusão do ponto sem o contradizer.
 """
@@ -1064,15 +1068,15 @@ md"""
 # ╔═╡ 77c311bb-a653-4f3d-a2d3-a214346bf2fe
 pᵐᵉᶜ = round(p_curve[1], digits=1)
 
-# ╔═╡ 84e86450-8f5d-4eb0-bfc6-1827cd038df3
+# ╔═╡ 6cade4fe-3e72-4040-bf90-0542d69a1bb2
 md"""
 ### 4.1.3 -- $\; p_{Fe}\;$, (W)
 """
 
-# ╔═╡ 12ea97bd-e500-49c9-9295-8e2e3dd942d7
+# ╔═╡ baadced3-66cf-4c31-93af-22168ce4bec1
 pᶠᵉ = p_fit.y .- pᵐᵉᶜ   # perdas no ferro ao longo da linha de tendência, W
 
-# ╔═╡ 52e1383d-4e2d-4951-ae6a-20b245c2ece6
+# ╔═╡ c7d7454b-2770-4171-8fdb-0e475ef4eb6b
 begin
 	plot(p_fit.x, pᶠᵉ, lc=:blue, xrange=[0,250], yrange=[0,400], title="Separação de perdas mecânicas e magnéticas", label="\$p_{Fe}=f(U)\$", ylabel="\$p\$, (W)", xlabel="\$U\$, (V)", legend=:topleft)
 	plot!(ΔU, p_curve .- pᵐᵉᶜ, lc=:blue, label=:none)
@@ -1081,7 +1085,7 @@ begin
 	plot!(ΔU, p_curve, lc=:red, lw=2, label=:none)
 end
 
-# ╔═╡ 67695a01-0986-4fd7-95ff-8f653be12894
+# ╔═╡ f787b437-069c-48dc-8e42-d33d85fbc961
 md"""
 ### 4.1.4 -- Propagação do erro: velocidade não constante no ensaio em vazio
 
@@ -1111,12 +1115,12 @@ $$\delta p_{res} = \sqrt{\left(I_a\,\delta U\right)^2 + \left[(U - 2R_a I_a)\,\d
 com a resolução dos aparelhos: $\delta U = 1\;\rm V$, $\delta I_a = 1\;\rm mA$, $\delta R_a = 0{,}05\;\Omega$. **Não** se incluiu a exactidão especificada pelos fabricantes (UT132C, PeakTech 4350, BK 2840), que deve ser somada a partir dos respectivos manuais. Admitindo independência, $\delta p_{tot} = \sqrt{\delta p_{vel}^2 + \delta p_{res}^2}$.
 """
 
-# ╔═╡ 14e30a0c-35f1-47bc-8acd-227d78aa51dc
+# ╔═╡ 7b4bdad3-6ee8-497a-a9ff-9c368e7a6f2a
 md"""
 Expoente ``k`` da dependência das perdas com a velocidade: $(@bind k_vel Slider(1.0:0.1:3.0; default=2.0, show_value=true))
 """
 
-# ╔═╡ 6cfeb4f9-2c8c-4eae-8e13-1aa0f2304e40
+# ╔═╡ 25d2aeba-2297-4853-8e64-6caba8183dee
 begin
 	δn = 10.0                    # rpm
 	δU = 1.0; δI = 1e-3; δR = 0.05
@@ -1128,7 +1132,7 @@ begin
 		"δp_tot (W)" => round.(δp_tot, digits=2), "δp/p (%)" => round.(100 .* δp_tot ./ p_v, digits=2))
 end
 
-# ╔═╡ 6fff4c26-2282-4eec-ae8b-191011a54cf0
+# ╔═╡ 1a98a5e0-a691-4703-9c68-e2ff332783c2
 begin
 	scatter(U_v, p_v, xerror = U_v .* δn/1500, yerror = δp_tot, xrange=[0,250], yrange=[0,400],
 		label="\$p_{mec+Fe}\$ com barras de incerteza (k = $(k_vel))", xlabel="\$U\$, (V)", ylabel="\$p_{mec+Fe}\$, (W)", legend=:bottomright)
@@ -1136,12 +1140,12 @@ begin
 	plot!(p_fit.x, p_fit.y, lw=2, label="linha de tendência")
 end
 
-# ╔═╡ 2332dedf-3b51-4e12-9737-14589c1cc873
+# ╔═╡ 033b4284-b3b3-4041-89aa-c5e090d2b36f
 md"""
 **Efeito em $p_{mec}$.** Como a velocidade de cada ponto não é conhecida, não é possível corrigir ponto a ponto. Majora-se o efeito repetindo o ajuste e a extrapolação com todos os pontos referidos a 1500 rpm como se tivessem sido obtidos a 1490 rpm e, depois, a 1510 rpm (desvio sistemático, o caso mais desfavorável), para $k = 1$ e para o $k$ seleccionado:
 """
 
-# ╔═╡ 316f008c-343d-4b50-aa44-96e11662b527
+# ╔═╡ 6c7e9a45-5784-45e1-93af-e7084b2a3449
 casos_pmec = let
 	res = DataFrame(n_rpm = Float64[], k = Float64[], p_mec_W = Float64[])
 	for nn in (1490.0, 1510.0), kk in (1.0, k_vel)
@@ -1153,11 +1157,11 @@ casos_pmec = let
 	res
 end
 
-# ╔═╡ 0d74220e-4de6-4160-aa40-f7dbdce8da76
+# ╔═╡ 2d6caa76-48b3-40ac-acc7-118298c0bb39
 begin
 	Δpᵐᵉᶜ_max = maximum(abs.(casos_pmec.p_mec_W .- pᵐᵉᶜ))
 	md"""
-Desvio máximo de ``p_{mec}`` face ao valor nominal ($(pᵐᵉᶜ) W): **± $(round(Δpᵐᵉᶜ_max, digits=1)) W** (± $(round(100*Δpᵐᵉᶜ_max/pᵐᵉᶜ, digits=1)) %).
+Desvio máximo de ``p_{mec}`` face ao valor nominal ($(pmec_r) W): **± $(dpmec_r) W** (± $(dpmec_pct_r) %).
 
 Conclusões desta análise:
 - Com ``\delta n = \pm 10`` rpm o erro em cada ponto (≈ 1 % para ``k=2``) é da mesma ordem do erro de resolução da tensão (1 V em 95–216 V); nenhum dos dois altera a forma da curva.
@@ -1190,7 +1194,7 @@ $$\omega(t) = \left(\omega_0 + \dfrac{K_e}{K_d}\right) e^{-\frac{K_d}{J}t} - \df
 $$\frac{P_{ref}}{\omega_{ref}} = T_p = K_d\,\omega_{ref} + K_e \qquad\Rightarrow\qquad J = \frac{P_{ref}}{\omega_{ref}\left(\frac{K_d}{J}\,\omega_{ref} + \frac{K_e}{J}\right)}$$
 """
 
-# ╔═╡ 526aad42-9def-46a4-82bd-e301b3f44188
+# ╔═╡ 5ef703dc-f761-4b49-a2aa-c4d0b736f897
 tb_d, nb_d = let
 	N = 1000                               # médias de 1000 amostras (30 ms)
 	tt = collect(tempo); vv = collect(CH1_Mcc)
@@ -1200,7 +1204,7 @@ tb_d, nb_d = let
 	tm, vm ./ (Volt_probe*Osc_X) ./ Tacho_gain   # tempo (s), velocidade (rpm)
 end;
 
-# ╔═╡ 8a05a323-32d9-4088-8822-0c24684526a4
+# ╔═╡ f6ef9aea-ce62-4968-9612-aa90644e85fd
 k_ini, n₀_med, k_fim = let
 	nref = sum(nb_d[1:50]) / 50
 	k0 = findfirst(nb_d .< nref - 15)      # primeiro bloco claramente abaixo da velocidade inicial
@@ -1209,7 +1213,7 @@ k_ini, n₀_med, k_fim = let
 	k0, n0, kf
 end
 
-# ╔═╡ d5b3aceb-1179-460b-992a-d58b29cec83f
+# ╔═╡ dccaf968-7eef-47ac-9b5e-ecd6ddcb0e68
 KdJ, KeJ = let
 	ωb = nb_d .* (2π/60)
 	ks = (k_ini+5):(k_fim-5)
@@ -1221,7 +1225,7 @@ KdJ, KeJ = let
 	-a, -b                                  # Kd/J (1/s), Ke/J (rad/s²)
 end
 
-# ╔═╡ 00a764ff-88f8-4e70-8f52-1b31c84a8fd0
+# ╔═╡ abf932d3-cd8b-42f2-b74a-8e4e42b9873e
 md"""
 Perdas de referência ``P_{ref}`` para a terceira equação: $(@bind P_ref_sel Select(["mec" => "p_mec (abordagem do guia)", "mecFe" => "p_(mec+Fe) com excitação máxima (1.º ponto do ensaio em vazio)"]))
 
@@ -1257,7 +1261,7 @@ begin
 
 | ``J\,, \;\rm{kg·m^2}`` | ``K_d\,, \;\rm{Nm}/\rm{rad·s}^{-1}`` | ``K_e\,, \;\rm{Nm}`` | ``T_p\,, \;\rm{Nm}`` |
 |:--:|:--:|:--:|:--:|
-| $(round(J, digits=4)) | $(round(Kd, sigdigits=4)) | $(round(Ke, digits=4)) | $(round(Tₚ, digits=3)) |
+| $(round(J, digits=4)) | $(round(Kd, sigdigits=4)) | $(round(Ke, digits=4)) | $(Tp_ref_r) |
 """
 end
 
@@ -1267,13 +1271,13 @@ t_ini_d = let
 	tb_d[k_ini] - (15*2π/60)/dωdt0     # instante em que se desligou o induzido, s
 end
 
-# ╔═╡ 9a27ada1-0df3-475c-a509-03318ef1c2fa
+# ╔═╡ 91e033e5-2d97-4c18-adbb-b2c21b46e0dd
 begin
 	plot(tb_d .- t_ini_d, nb_d, ylabel="Velocidade (rpm)", xlabel="Tempo (s)", label="osciloscópio (médias de 30 ms)", xlims=(-2, 26))
 	plot!(time, max.(n, 0), lw=2, ls=:dash, label="modelo teórico")
 end
 
-# ╔═╡ 86e6478e-59f2-4c41-b207-64a5450bf35a
+# ╔═╡ 497695cf-3e9e-48cc-9fbd-3caf1872fdc1
 begin
 	n_lim = 20.0                                 # rpm, limiar acima do ruído
 	ω_lim = n_lim*2π/60
@@ -1285,14 +1289,14 @@ begin
 """
 end
 
-# ╔═╡ f0e3221b-7379-4ed4-b105-0e3bcc1d5cf0
+# ╔═╡ b174dfb3-8216-482c-bc24-9ed95c145c73
 md"""
 **Verificação pelo método dos três pontos** (notebook [DecelerationTest](https://ricardo-luis.github.io/me-2/DecelerationTest.html)): declive no primeiro segundo da desaceleração, declive no troço final (100 a 400 rpm) e regime permanente a 1500 rpm,
 
 $$\begin{cases} 0 = J\,a_1 + K_d\,\bar\omega_1 + K_e \\ 0 = J\,a_2 + K_d\,\bar\omega_2 + K_e \\ P_{ref}/\omega_{ref} = K_d\,\omega_{ref} + K_e \end{cases}$$
 """
 
-# ╔═╡ e8ffd016-885f-4666-bc28-0a48a46f0f9e
+# ╔═╡ 426eea8e-2d05-4ebd-8c31-5b06fb892d88
 x3 = let
 	ωb = nb_d .* (2π/60)
 	t_rel = tb_d .- t_ini_d
@@ -1306,11 +1310,11 @@ x3 = let
 	A \ b
 end
 
-# ╔═╡ cfea0467-748e-4415-86de-109b1a89671e
+# ╔═╡ ef43acfb-123b-43d8-9c1a-124638ef1951
 md"""
 Três pontos: ``J`` = $(round(x3[1], digits=4)) kg·m², ``K_d`` = $(round(x3[2], sigdigits=4)) Nm/(rad/s), ``K_e`` = $(round(x3[3], digits=4)) Nm, contra ``J`` = $(round(J, digits=4)), ``K_d`` = $(round(Kd, sigdigits=4)), ``K_e`` = $(round(Ke, digits=4)) pela regressão. A regressão usa a curva inteira e é menos sensível ao ruído do que dois declives locais.
 
-**Incerteza.** ``J``, ``K_d`` e ``K_e`` são proporcionais a ``P_{ref}``: com ``P_{ref} = p_{mec}`` herdam o erro relativo de ± $(round(100*Δpᵐᵉᶜ_max/pᵐᵉᶜ, digits=1)) % da secção 4.1.4, a que se soma a incerteza da extrapolação. Um erro de escala ``s`` na conversão tensão → velocidade (factor de sonda, constante do taquímetro) afecta ``\omega_0`` e ``d\omega/dt`` por igual e propaga-se como ``J \propto 1/s^2``.
+**Incerteza.** ``J``, ``K_d`` e ``K_e`` são proporcionais a ``P_{ref}``: com ``P_{ref} = p_{mec}`` herdam o erro relativo de ± $(dpmec_pct_r) % da secção 4.1.4, a que se soma a incerteza da extrapolação. Um erro de escala ``s`` na conversão tensão → velocidade (factor de sonda, constante do taquímetro) afecta ``\omega_0`` e ``d\omega/dt`` por igual e propaga-se como ``J \propto 1/s^2``.
 """
 
 # ╔═╡ 7276a59b-8d1e-4cd5-9aaa-827688769bdd
@@ -1407,12 +1411,12 @@ t = 0.0:0.0001:0.45;
 # ╔═╡ 89bbcfcb-cd64-430c-a27c-d9196bd6a89f
 E₀=400/√3; f=50;
 
-# ╔═╡ d3f774f8-63b1-44f7-b270-225f7f32cabd
+# ╔═╡ ba59f761-d4a4-4cbc-b8c0-c76c207a269f
 md"""
 **Frequência variável durante o ensaio.** O intervalo entre passagens por zero mostra que a frequência da corrente **não** se manteve em 50 Hz: o binário de travagem do curto-circuito fez cair a velocidade do grupo motor CC–alternador, que depois recuperou. Como $E_0 \propto \omega$ e $X \propto \omega$, a amplitude da corrente pouco depende da velocidade (desprezando $R_a$), mas a fase sim. Por isso o modelo usa a fase eléctrica obtida a partir da frequência medida, $\theta_e(t) = 2\pi\int_0^t f(\tau)\,d\tau$, em vez de $\omega t$ com $f$ = 50 Hz.
 """
 
-# ╔═╡ f44b706b-999d-4e0d-ad98-1b5bda81a487
+# ╔═╡ 0d23aa8b-be18-4b6c-b6f7-0f6b92d59bd9
 t_fmed, f_med, ts_zc, ys_zc = let
 	ts = data_osc_SC[1:100:end, 1]
 	ys0 = (data_osc_SC[1:100:end, 2] .- offset_CH1) ./ clamp_G
@@ -1433,10 +1437,10 @@ t_fmed, f_med, ts_zc, ys_zc = let
 	(tup[1:end-1] .+ tup[2:end]) ./ 2, 1 ./ diff(tup), ts, ys
 end;
 
-# ╔═╡ 2a855ef0-9059-4f64-ad11-25691cc59af0
+# ╔═╡ da7226c5-fce2-4815-a563-33491eb61621
 plot(t_fmed .+ Δt_SC, f_med, marker=:circle, xlabel="Tempo (s)", ylabel="Frequência (Hz)", label="frequência medida (passagens por zero ascendentes)", ylims=(35, 52), legend=:bottomright)
 
-# ╔═╡ 948fe72f-8c5c-4bd0-80ab-f178f6844515
+# ╔═╡ 5492fd23-8d19-48e1-8955-2f2664230790
 function interp_lin(x, xs, ys)
 	x <= xs[1] && return ys[1]
 	x >= xs[end] && return ys[end]
@@ -1444,7 +1448,7 @@ function interp_lin(x, xs, ys)
 	return ys[j] + (ys[j+1] - ys[j])*(x - xs[j])/(xs[j+1] - xs[j])
 end
 
-# ╔═╡ 6ae6cbe3-62cb-4465-ad96-9d017487b714
+# ╔═╡ 0a8e57e0-4e4a-4516-baf5-0a2e7d054980
 θₑ = let
 	fg = [interp_lin(τ - Δt_SC, t_fmed, f_med) for τ in t]
 	th = zeros(length(t))
@@ -1572,7 +1576,7 @@ begin
 	end
 end
 
-# ╔═╡ e39c8b3d-ee57-478c-a5ce-e381afb9e099
+# ╔═╡ 31e91938-1dc5-443f-9985-cb22e2756062
 md"""
 Valores iniciais dos cursores obtidos por **mínimos quadrados** (ajuste do modelo à corrente medida de 0 a 450 ms, com a fase $\theta_e(t)$ medida, feito como verificação auxiliar em Python/SciPy). Podem ser reajustados manualmente; o erro quadrático médio abaixo quantifica a qualidade do ajuste.
 """
@@ -1584,7 +1588,7 @@ begin
 	plot!(t, i, label="Modelo teórico")
 end
 
-# ╔═╡ 2fa4c973-6ded-4767-a679-bb5391927586
+# ╔═╡ 8114d008-f2e0-4402-a76e-d44dbfbdde3c
 erro_rms_SC = let
 	tm = t_SC .+ Δt_SC
 	m = (tm .>= 0) .& (tm .<= last(t))
@@ -1592,19 +1596,19 @@ erro_rms_SC = let
 	sqrt(sum((imod .- i₁[m]).^2) / count(m))
 end
 
-# ╔═╡ 5dc17a34-dead-4c88-a14f-df65ef5a44c2
+# ╔═╡ e4219247-acf7-41c5-a187-fd2621610e2b
 md"""
 Erro quadrático médio entre modelo e medição (0–450 ms): **$(round(erro_rms_SC, digits=2)) A**.
 """
 
-# ╔═╡ 99d3a1e0-245f-4542-843c-4e7e97d6ef85
+# ╔═╡ d02de2e8-6224-4188-abfe-ab1194d9cb2a
 md"""
 #### Análise da envolvente
 
 Verificação independente do ajuste: em cada meio-ciclo toma-se o pico da corrente; a amplitude da componente CA é a média dos módulos de dois picos consecutivos. A amplitude em regime permanente obtém-se de $t > 0{,}3$ s e $T_d'$, $I'$ da recta de $\ln\left(A - I\right)$ nos primeiros 50 ms.
 """
 
-# ╔═╡ a4bf7efc-6438-4f2d-ae98-c68f08a7b488
+# ╔═╡ 9094960a-2465-47c5-8e35-084ff1402a2e
 t_pk, i_pk = let
 	zc = Float64[]
 	for k in 1:length(ys_zc)-1
@@ -1625,7 +1629,7 @@ t_pk, i_pk = let
 	tp, ip
 end;
 
-# ╔═╡ dd158db3-a601-4b27-9211-1963bd0dc37d
+# ╔═╡ 377906cd-3da9-40c7-b1aa-2b769f14ca5f
 begin
 	A_env = (abs.(i_pk[1:end-1]) .+ abs.(i_pk[2:end])) ./ 2
 	t_env = (t_pk[1:end-1] .+ t_pk[2:end]) ./ 2 .+ Δt_SC
@@ -1633,7 +1637,7 @@ begin
 	Xd_env = √2*E₀/I_env_perm
 end;
 
-# ╔═╡ 2dd6034f-6468-412f-b75b-bc4c02131010
+# ╔═╡ c8c27401-74bb-43d8-a96b-85a4f5a166a6
 Td1_env, I1_env = let
 	m = (t_env .< 0.05) .& (A_env .> I_env_perm)
 	x = t_env[m]; y = log.(A_env[m] .- I_env_perm)
@@ -1643,7 +1647,7 @@ Td1_env, I1_env = let
 	-1/a, exp(b) + I_env_perm
 end
 
-# ╔═╡ 64912292-15a8-4cf6-bf1f-a34366546233
+# ╔═╡ 69ad0bb3-7839-4008-9302-3063fc28e3b7
 env_mod = let
 	if bancada=="B#4" || bancada=="B#5" || bancada=="B#CA"
 		√2*E₀*((1/Xd2-1/Xd1)*exp.(-t/Td2) .+ (1/Xd1-1/Xd)*exp.(-t/Td1) .+ 1/Xd)
@@ -1652,7 +1656,7 @@ env_mod = let
 	end
 end;
 
-# ╔═╡ efc0e14f-b9f9-4f64-8e75-212e80942184
+# ╔═╡ 638d2bcb-c09e-4e43-8532-97d33c004e75
 begin
 	pa = scatter(t_env, A_env, label="amplitude CA medida", xlabel="Tempo (s)", ylabel="Amplitude (A)")
 	plot!(pa, t, env_mod, lw=2, label="envolvente do modelo")
@@ -1664,9 +1668,9 @@ begin
 	plot(pa, pb, layout=(1, 2), size=(700, 320))
 end
 
-# ╔═╡ bb289d0e-ff44-489b-83ea-59ef05369a94
+# ╔═╡ c41f286b-5514-44f7-baa5-758ead8f8090
 md"""
-Pela envolvente: ``I`` = $(round(I_env_perm, digits=1)) A → ``X_d`` = $(round(Xd_env, digits=1)) Ω; ``I'`` = $(round(I1_env, digits=0)) A → ``X_d'`` = $(round(√2*E₀/I1_env, digits=2)) Ω; ``T_d'`` = $(round(1000*Td1_env, digits=1)) ms. Valores do ajuste: ``X_d`` = $(Xd) Ω, ``X_d'`` = $(Xd1) Ω, ``T_d'`` = $(round(1000*Td1, digits=1)) ms.
+Pela envolvente: ``I`` = $(round(I_env_perm, digits=1)) A → ``X_d`` = $(round(Xd_env, digits=1)) Ω; ``I'`` = $(round(I1_env, digits=0)) A → ``X_d'`` = $(Xd1_env_r) Ω; ``T_d'`` = $(round(1000*Td1_env, digits=1)) ms. Valores do ajuste: ``X_d`` = $(Xd) Ω, ``X_d'`` = $(Xd1) Ω, ``T_d'`` = $(round(1000*Td1, digits=1)) ms.
 
 O ``X_d`` do ajuste é maior porque o ajuste tenta acompanhar a zona de 40–100 ms, em que a amplitude desce abaixo do valor final (ver 4.3.6); o valor da envolvente em ``t > 0{,}3`` s é a melhor estimativa de ``X_d``.
 """
@@ -1845,16 +1849,16 @@ begin
 	end
 end
 
-# ╔═╡ 900794ac-6e9d-4daf-b2d3-960f189d0d4d
+# ╔═╡ 3b812d24-4707-42bb-9c29-de0475d27b2b
 md"""
 ### 4.3.6 -- Observações e limitações do ensaio de curto-circuito
 
 - **Queda de velocidade.** A frequência desceu para $(round(minimum(f_med), digits=1)) Hz no início e recuperou para $(round(f_med[end], digits=1)) Hz ao fim de 450 ms (``n = 30\,f``, ou seja um mínimo de ≈$(round(Int, 30*minimum(f_med))) rpm). O grupo motor CC–alternador tem pouca inércia face ao binário de travagem do curto-circuito, e a hipótese de velocidade constante do modelo clássico não se verifica.
-- **Calibre da sonda.** O primeiro pico, $(round(maximum(abs.(i₁)), digits=1)) A, ultrapassa o calibre de 100 A da Micsig CP2100A. Os dois primeiros meios-ciclos têm amplitudes quase iguais (≈112 e ≈109 A), o que pode resultar de saturação da sonda: ``I'`` e ``X_d'`` devem ser lidos com reserva.
+- **Calibre da sonda.** O primeiro pico, $(ipico_r) A, ultrapassa o calibre de 100 A da Micsig CP2100A. Os dois primeiros meios-ciclos têm amplitudes quase iguais (≈112 e ≈109 A), o que pode resultar de saturação da sonda: ``I'`` e ``X_d'`` devem ser lidos com reserva.
 - **Corrente de excitação.** Depois do pico inicial a corrente média de excitação desce abaixo do valor de vazio (≈0,78 A contra ≈0,93 A entre 40 e 100 ms) e recupera depois. Como ``E_0 \propto I_{exc}`` (e ``\propto n``), a amplitude CA da corrente do estator passa por um mínimo de ≈11–12 A antes de estabilizar em ≈15 A, comportamento que o modelo de duas constantes de tempo não reproduz.
-- **Componente CC pequena.** Os primeiros picos são quase simétricos: na fase medida o ângulo de falha deixou pouca componente contínua, pelo que ``T_a`` fica mal determinado (o ajuste dá $(round(1000*Tₐ, digits=1)) ms, com grande incerteza). Com o registo de uma só fase não é possível escolher a fase com maior assimetria.
+- **Componente CC pequena.** Os primeiros picos são quase simétricos: na fase medida o ângulo de falha deixou pouca componente contínua, pelo que ``T_a`` fica mal determinado (o ajuste dá $(Ta_ms_r) ms, com grande incerteza). Com o registo de uma só fase não é possível escolher a fase com maior assimetria.
 - **Ausência de período subtransitório.** O alternador da bancada 3 não tem barras amortecedoras; o modelo com ``X_d''`` e ``T_d''`` não melhora o ajuste e dá valores sem significado físico (``X_d'' > X_d'``), o que é coerente.
-- **Ordem de grandeza.** Com ``Z_b = 400^2/9000 = 17{,}8\;\Omega``: ``x_d`` ≈ $(round(Xd_env/17.78, digits=2)) pu, valor típico de pólos salientes. Já ``x_d'`` ≈ $(round(Xd1/17.78, digits=3)) pu é baixo para uma máquina deste porte (habitual 0,15–0,35 pu), o que reforça as reservas sobre o início do registo.
+- **Ordem de grandeza.** Com ``Z_b = 400^2/9000 = 17{,}8\;\Omega``: ``x_d`` ≈ $(xd_pu_r) pu, valor típico de pólos salientes. Já ``x_d'`` ≈ $(xd1_pu_r) pu é baixo para uma máquina deste porte (habitual 0,15–0,35 pu), o que reforça as reservas sobre o início do registo.
 """
 
 # ╔═╡ de949862-efbc-44a6-b95b-103c630e967a
@@ -1862,6 +1866,24 @@ aside((md"""
 !!! info "Resumo"
 	Valores calculados pelo *notebook* com os cursores e selecções actuais.
 """), v_offset=115)
+
+# ╔═╡ 61dc08ff-a7ee-4656-a44e-20795b4574e9
+begin
+	pmec_r      = pᵐᵉᶜ
+	pFe_max_r   = round(Int, pₗₒₛₛₑₛ[1] - pᵐᵉᶜ)
+	dpmec_r     = round(Δpᵐᵉᶜ_max, digits=1)
+	dpmec_pct_r = round(100*Δpᵐᵉᶜ_max/pᵐᵉᶜ, digits=1)
+	Tp_r        = round(pᵐᵉᶜ/ω_ref, digits=3)
+	Tp_ref_r    = round(Tₚ, digits=3)
+	Ke_pct_r    = round(Int, 100*Ke/(Ke + Kd*ω_ref))
+	ipico_r     = round(maximum(abs.(i₁)), digits=1)
+	ipico_pu_r  = round(maximum(abs.(i₁))/(√2*12), digits=1)
+	Iperm_rms_r = round(I_env_perm/√2, digits=1)
+	Xd1_env_r   = round(√2*E₀/I1_env, digits=2)
+	Ta_ms_r     = round(1000*Tₐ, digits=1)
+	xd_pu_r     = round(Xd_env/17.78, digits=2)
+	xd1_pu_r    = round(Xd1/17.78, digits=3)
+end;
 
 # ╔═╡ cb30455b-5fb5-4125-af4a-d5a3be97fcf5
 md"""
@@ -1872,10 +1894,10 @@ md"""
 md"""
 O trabalho permitiu caracterizar o regime transitório mecânico do motor CC e o regime transitório eléctrico do alternador síncrono em curto-circuito. As tabelas seguintes resumem os valores obtidos; as principais conclusões são:
 
-- **Separação de perdas.** As perdas ``p_{mec+Fe}`` crescem com a tensão (com o fluxo). A extrapolação para ``U = 0`` dá ``p_{mec}`` = $(pᵐᵉᶜ) W, o que corresponde a um binário de perdas ``T_p`` = $(round(pᵐᵉᶜ/ω_ref, digits=3)) Nm a 1500 rpm. As perdas no ferro a fluxo máximo valem ≈$(round(Int, pₗₒₛₛₑₛ[1] - pᵐᵉᶜ)) W.
-- **Velocidade não constante.** O desvio de ±10 rpm afecta cada ponto em menos de 1,5 % e ``p_{mec}`` em ± $(round(Δpᵐᵉᶜ_max, digits=1)) W (majorante); o ponto a 1274,9 rpm tinha de ser excluído. A incerteza dominante de ``p_{mec}`` é a da extrapolação.
-- **Desaceleração.** O modelo de primeira ordem com atrito viscoso e de Coulomb reproduz bem a curva medida (tempos até 20 rpm: $(round(t_lim_med, digits=1)) s medido, $(round(t_lim_mod, digits=1)) s modelo). Dominância do atrito de Coulomb: a 1500 rpm ``K_e`` representa $(round(Int, 100*Ke/(Ke + Kd*ω_ref))) % do binário de perdas, daí a curva quase rectilínea.
-- **Curto-circuito.** A corrente atinge ≈$(round(Int, maximum(abs.(i₁)))) A de pico (≈$(round(maximum(abs.(i₁))/(√2*12), digits=1))× o pico da corrente nominal de 12 A) e decai em algumas dezenas de milissegundos para ≈$(round(I_env_perm/√2, digits=1)) A eficazes. Os disjuntores e relés de protecção têm de suportar e interromper este primeiro pico, e não apenas a corrente de regime permanente.
+- **Separação de perdas.** As perdas ``p_{mec+Fe}`` crescem com a tensão (com o fluxo). A extrapolação para ``U = 0`` dá ``p_{mec}`` = $(pmec_r) W, o que corresponde a um binário de perdas ``T_p`` = $(Tp_r) Nm a 1500 rpm. As perdas no ferro a fluxo máximo valem ≈$(pFe_max_r) W.
+- **Velocidade não constante.** O desvio de ±10 rpm afecta cada ponto em menos de 1,5 % e ``p_{mec}`` em ± $(dpmec_r) W (majorante); o ponto a 1274,9 rpm tinha de ser excluído. A incerteza dominante de ``p_{mec}`` é a da extrapolação.
+- **Desaceleração.** O modelo de primeira ordem com atrito viscoso e de Coulomb reproduz bem a curva medida (tempos até 20 rpm: $(round(t_lim_med, digits=1)) s medido, $(round(t_lim_mod, digits=1)) s modelo). Dominância do atrito de Coulomb: a 1500 rpm ``K_e`` representa $(Ke_pct_r) % do binário de perdas, daí a curva quase rectilínea.
+- **Curto-circuito.** A corrente atinge ≈$(round(Int, ipico_r)) A de pico (≈$(ipico_pu_r)× o pico da corrente nominal de 12 A) e decai em algumas dezenas de milissegundos para ≈$(Iperm_rms_r) A eficazes. Os disjuntores e relés de protecção têm de suportar e interromper este primeiro pico, e não apenas a corrente de regime permanente.
 - **Limitações.** A queda de velocidade durante o curto-circuito, a possível saturação da sonda de corrente nos primeiros meios-ciclos e a pequena componente contínua na fase medida limitam a exactidão de ``X_d'`` e ``T_a``.
 """
 
@@ -1884,7 +1906,7 @@ md"""
 
 **Ensaio de separação das perdas mecânicas e magnéticas**, ``p_{mec+Fe}``:
 
- ``p_{mec}=`` $(pᵐᵉᶜ) W ``\;`` (± $(round(Δpᵐᵉᶜ_max, digits=1)) W devido à velocidade, ``k`` = $(k_vel))
+ ``p_{mec}=`` $(pmec_r) W ``\;`` (± $(dpmec_r) W devido à velocidade, ``k`` = $(k_vel))
 
 """
 
@@ -1894,7 +1916,7 @@ md"""
 | Parâmetros mecânicos ``\quad`` | Obtidos |
 |---:|:---|
 | Perdas de referência, ``P_{ref}`` (W):``\quad`` | $(round(P_ref, digits=1)) |
-| Binário de perdas a 1500 rpm, ``T_p`` (Nm):``\quad`` | $(round(Tₚ, digits=3)) |
+| Binário de perdas a 1500 rpm, ``T_p`` (Nm):``\quad`` | $(Tp_ref_r) |
 | Momento de inércia (kg·m²), ``J``:``\quad`` |  $(round(J, digits=4)) |
 | Coeficiente de atrito viscoso ou dinâmico (Nm/rads⁻¹), ``K_d``:``\quad`` | $(round(Kd, sigdigits=4)) |
 | Coeficiente de atrito de Coulomb ou estático (Nm), ``K_e``:``\quad`` | $(round(Ke, digits=4)) |
@@ -2035,7 +2057,7 @@ begin
 	"""
 end
 
-# ╔═╡ 68c83900-e9f8-4d78-9448-cd314bdadbcc
+# ╔═╡ 9ce10527-5cbd-41db-b7ac-80408e1677a6
 begin
 	# Logótipo do ISEL (versões para modo claro e escuro, embebidas no notebook, a partir das imagens do repositório dos notebooks da UC)
 	my_logos = Dict(
@@ -2049,7 +2071,7 @@ begin
 	my_links = Dict("isel" => "https://www.isel.pt")
 end;
 
-# ╔═╡ 493305d1-44b0-46fa-b675-4601abbc5c1b
+# ╔═╡ 585ac29e-ed5b-4762-893d-fa75d7805223
 #=
 Função para alternar automaticamente os logótipos consoante o navegador esteja, ou não, em "modo escuro".
 Cada imagem pode também funcionar como ligação, aberta num novo separador.
@@ -4086,10 +4108,10 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 
 # ╔═╡ Cell order:
 # ╟─2c8630b8-91e2-4563-814d-7d310cffb4ef
-# ╟─28e11f38-727f-4fab-9588-49f4fe26aa91
+# ╟─8355bbe2-0114-4b6d-9781-026389d4319d
 # ╟─ed32cd37-3b8b-439a-9c96-ca7da5e7a061
-# ╟─9a3fc569-250c-4e5c-8a54-92763dd43d73
-# ╟─c79f37a4-fd53-4e8e-8000-4aaebbfc8ce2
+# ╟─522673f9-701e-484d-b2bb-002acb331d81
+# ╟─86819478-68b2-4801-b59a-dc45da4b294d
 # ╟─73edb666-0186-4298-a61d-c708c77e9010
 # ╟─d41f2f9e-a0e7-4a1f-a958-cd8f5ba7ffe5
 # ╟─cd6d3267-4cf1-436f-aeaf-f37f48ca1eab
@@ -4106,7 +4128,7 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─0ac3d670-a191-49e5-9242-e06e2230d8dc
 # ╟─b7c67c72-bf87-4e5d-8169-1fe73e977f9d
 # ╟─d015d7ea-8412-4bf3-8d4e-d8b895a5ee8f
-# ╟─897993b1-202e-4866-a975-88c06e478842
+# ╟─09402732-639d-4946-9921-edc058ac4315
 # ╟─fcd5fea9-c3a3-4480-8242-75b3cce8d099
 # ╟─3dc2f1ac-cdd0-460c-803f-47b6e91fc618
 # ╟─ced15987-9ff1-4214-b30d-78e3805d9212
@@ -4119,8 +4141,8 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─d77d021c-7d48-43ce-8ea4-4e2571bd1491
 # ╟─cdbe0d0c-ce72-405f-a80a-a52df24c6c03
 # ╟─66a50cc3-7bea-45d0-908f-b12c529e82f2
-# ╟─863f34d8-e5cf-4033-954e-d37f18f80648
-# ╟─d2fda176-55f8-446f-bec1-6ec54436e225
+# ╟─2c79eb0c-440d-4fae-a4a3-47032172c272
+# ╟─21374352-926c-4e67-b42d-a55875298038
 # ╟─5098a9ca-89f7-4f6d-8bfc-9eb18110e176
 # ╟─4aaf3368-5614-4aef-ae4a-400efcf74895
 # ╟─881564ee-5219-451f-8346-658f0aa4972f
@@ -4146,17 +4168,17 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─a8708162-de5d-4681-a23c-1c1019e9e3a5
 # ╟─f917bfd2-d302-4845-88b3-fbf2127c054a
 # ╟─ca9b9f44-bd2b-4baa-911c-ed2f09c009a0
-# ╟─6e8293ca-242f-49fb-b503-413fa8801145
-# ╟─1e891559-4753-497d-9ac3-112dc240512d
+# ╟─8b56c20d-d1d9-4a65-bb86-c597a47237ad
+# ╟─ac5851ec-17ca-454c-965f-a5d6a98112b7
 # ╟─9c9af988-29f2-4bc6-b03f-56e694c27de3
 # ╟─ba7bd9cf-44b4-40b5-a1d3-159f599e998f
 # ╟─d41137aa-61f1-4efe-b3dd-6cba76026ecc
 # ╟─43749024-ed93-41b0-9f62-e458e2abcfd5
 # ╟─0d3b2041-9633-44bf-a09f-0d0626205826
 # ╟─169ab7ab-14b1-4997-889c-6e7e1ff80147
-# ╟─f5f66560-0634-425f-bef0-8ec75da3b60c
-# ╟─3b239f3c-6522-4ea6-8fb4-08fdf8926db7
-# ╟─f11ff5d6-a3bf-4dc2-a83f-771515b881c3
+# ╟─1ffc7c4e-be63-4b5c-bf98-69ed76901e29
+# ╟─ac8a8965-b295-43ca-9d02-89f312127081
+# ╟─18afda38-8e7e-4c2a-8de2-deebe8c60418
 # ╟─85f60edb-7ed6-4684-a332-488874658a59
 # ╟─43a89c9e-85a1-49f9-852f-b02fed01dd0c
 # ╟─3d129e5b-cb06-47b0-9490-f8391a9d120c
@@ -4175,17 +4197,17 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─e007c3d9-19d6-4184-8389-8da9e9c43f6f
 # ╟─72d27ac6-ada4-42ed-8639-a5cfdba36283
 # ╟─3f20fbab-1649-4e64-ad67-82e68e9995ca
-# ╟─68fcb501-8d6c-41d3-a472-7d6502705a52
+# ╟─0f4e989d-875e-4c0a-93d9-e55ecca5d525
 # ╟─7f3d23eb-66c6-4bdd-a777-87f165464b49
 # ╟─fb5393a1-fca2-4512-bf78-1a36d61f99f5
 # ╟─3ade6db8-8f2b-4de2-b981-038fe785d091
 # ╟─425b6829-9b2f-4fdd-be67-aeed6daade64
 # ╟─b37b67e2-b6c8-40d4-8a2c-0e67b4f9baa4
 # ╟─168fcba2-8cdb-4265-97b2-8e5911b06867
-# ╟─a84aadbd-3c94-4b61-b65e-139ffc3d0097
-# ╟─6317077e-b9a4-4bed-aa08-16146711ecc5
-# ╟─bd6bb7bb-3507-493f-aa54-32f965366bd8
-# ╟─8324d72d-9278-4ff4-80b4-c4908c68d74c
+# ╟─6a052277-a5a0-44ea-a480-9ebc040ccc20
+# ╟─9b754ae3-1223-42a4-85c1-6e08a96b9c7c
+# ╟─b826d638-5201-4ca8-9418-854c650c4ac1
+# ╟─0e3e919b-1db5-43d7-8e07-cd4ad293d233
 # ╟─cf19d614-6eef-423d-8844-6c845dcfa352
 # ╟─2f25d04e-f1d4-413d-88fc-ccc005aabf06
 # ╟─e4b18448-f22c-469a-9ebf-2b9ebeaae1e5
@@ -4193,34 +4215,34 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─d1b64d93-0b69-4e5f-b67c-5553149f5e9c
 # ╟─fc8898a7-0a7a-4885-baec-3b8be4b7287a
 # ╟─5a1b9117-e6d3-4173-8089-0c506beaba89
-# ╟─718a107f-f1d4-4b9f-9727-487a612ae864
-# ╟─99a61b3d-3e1f-4b31-8113-cda497c5a90a
+# ╟─e98b18c3-f809-421f-80b8-dbdac09d7ad1
+# ╟─15bf60f3-7079-442f-a125-3eace48ca989
 # ╟─0d975012-eeeb-4e0c-ae69-caf8b75ffca0
 # ╟─c170e12d-1c24-4de5-84ae-d17f34429b73
 # ╟─7b8a8aaa-de42-49ca-ac85-932e15f7267a
 # ╟─c9cbbbbe-4094-4f40-9870-8743051b7918
-# ╟─770d1f6b-ebfc-4592-b879-9f908c7d9e9d
-# ╟─06308448-78a6-413c-bde5-209e29ce6ace
+# ╟─220e1b1f-9315-40d1-888c-120b8abfdcd7
+# ╟─d5e178b6-d06f-481e-a215-c9fd5dba051e
 # ╟─9630dc3a-f47c-4837-b5bf-83f877f0f86a
 # ╟─14f8ffdb-f860-47d0-bbba-aa212338feea
 # ╟─77c311bb-a653-4f3d-a2d3-a214346bf2fe
-# ╟─84e86450-8f5d-4eb0-bfc6-1827cd038df3
-# ╟─12ea97bd-e500-49c9-9295-8e2e3dd942d7
-# ╟─52e1383d-4e2d-4951-ae6a-20b245c2ece6
-# ╟─67695a01-0986-4fd7-95ff-8f653be12894
-# ╟─14e30a0c-35f1-47bc-8acd-227d78aa51dc
-# ╟─6cfeb4f9-2c8c-4eae-8e13-1aa0f2304e40
-# ╟─6fff4c26-2282-4eec-ae8b-191011a54cf0
-# ╟─2332dedf-3b51-4e12-9737-14589c1cc873
-# ╟─316f008c-343d-4b50-aa44-96e11662b527
-# ╟─0d74220e-4de6-4160-aa40-f7dbdce8da76
+# ╟─6cade4fe-3e72-4040-bf90-0542d69a1bb2
+# ╟─baadced3-66cf-4c31-93af-22168ce4bec1
+# ╟─c7d7454b-2770-4171-8fdb-0e475ef4eb6b
+# ╟─f787b437-069c-48dc-8e42-d33d85fbc961
+# ╟─7b4bdad3-6ee8-497a-a9ff-9c368e7a6f2a
+# ╟─25d2aeba-2297-4853-8e64-6caba8183dee
+# ╟─1a98a5e0-a691-4703-9c68-e2ff332783c2
+# ╟─033b4284-b3b3-4041-89aa-c5e090d2b36f
+# ╟─6c7e9a45-5784-45e1-93af-e7084b2a3449
+# ╟─2d6caa76-48b3-40ac-acc7-118298c0bb39
 # ╟─3fbd3f6e-6a41-4218-9eef-2f83a15f2a58
 # ╟─e8d9674b-2805-49f9-ad69-8c53e43a6788
 # ╟─7973d2bd-9da2-4207-a312-05c96821ffaf
-# ╟─526aad42-9def-46a4-82bd-e301b3f44188
-# ╟─8a05a323-32d9-4088-8822-0c24684526a4
-# ╟─d5b3aceb-1179-460b-992a-d58b29cec83f
-# ╟─00a764ff-88f8-4e70-8f52-1b31c84a8fd0
+# ╟─5ef703dc-f761-4b49-a2aa-c4d0b736f897
+# ╟─f6ef9aea-ce62-4968-9612-aa90644e85fd
+# ╟─dccaf968-7eef-47ac-9b5e-ecd6ddcb0e68
+# ╟─abf932d3-cd8b-42f2-b74a-8e4e42b9873e
 # ╟─53e373f3-1cfd-49c5-ad0c-409c1e9bb6f1
 # ╟─580feaab-480a-40ee-871c-fa6fd8d66e7b
 # ╟─18c70d80-e5a1-4723-a5c4-abedb813a1bd
@@ -4228,11 +4250,11 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─029b40b9-dbec-4123-88c1-2eb34e842a79
 # ╟─d9c5c3b6-1879-4dd5-b4c0-6ba182883577
 # ╟─fda4d4b4-c824-4f27-81e8-80f323643be9
-# ╟─9a27ada1-0df3-475c-a509-03318ef1c2fa
-# ╟─86e6478e-59f2-4c41-b207-64a5450bf35a
-# ╟─f0e3221b-7379-4ed4-b105-0e3bcc1d5cf0
-# ╟─e8ffd016-885f-4666-bc28-0a48a46f0f9e
-# ╟─cfea0467-748e-4415-86de-109b1a89671e
+# ╟─91e033e5-2d97-4c18-adbb-b2c21b46e0dd
+# ╟─497695cf-3e9e-48cc-9fbd-3caf1872fdc1
+# ╟─b174dfb3-8216-482c-bc24-9ed95c145c73
+# ╟─426eea8e-2d05-4ebd-8c31-5b06fb892d88
+# ╟─ef43acfb-123b-43d8-9c1a-124638ef1951
 # ╟─7276a59b-8d1e-4cd5-9aaa-827688769bdd
 # ╟─6af3525f-4738-453d-99ab-e492fc015315
 # ╟─cc784ba6-ab5a-4e5d-941b-6eab7a802573
@@ -4245,11 +4267,11 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─d744b733-4a46-4205-ba52-729a77287f5a
 # ╟─23d66072-6000-4e23-85e1-546310bdff73
 # ╟─89bbcfcb-cd64-430c-a27c-d9196bd6a89f
-# ╟─d3f774f8-63b1-44f7-b270-225f7f32cabd
-# ╟─f44b706b-999d-4e0d-ad98-1b5bda81a487
-# ╟─2a855ef0-9059-4f64-ad11-25691cc59af0
-# ╟─948fe72f-8c5c-4bd0-80ab-f178f6844515
-# ╟─6ae6cbe3-62cb-4465-ad96-9d017487b714
+# ╟─ba59f761-d4a4-4cbc-b8c0-c76c207a269f
+# ╟─0d23aa8b-be18-4b6c-b6f7-0f6b92d59bd9
+# ╟─da7226c5-fce2-4815-a563-33491eb61621
+# ╟─5492fd23-8d19-48e1-8955-2f2664230790
+# ╟─0a8e57e0-4e4a-4516-baf5-0a2e7d054980
 # ╟─14eeae09-0570-4fb5-a320-cbf8dca52f4b
 # ╟─771d170b-a71c-44ae-980b-101f9dca5bc4
 # ╟─1b43458f-e1a0-4f6b-aee5-bb845e678831
@@ -4263,17 +4285,17 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─ed0de60c-de58-4f40-89dd-77e100854325
 # ╟─a7340aeb-76bc-4819-9cbb-24547d29a3bf
 # ╟─5d0d7d02-4695-4cb6-93f6-8aa57e2e2b88
-# ╟─e39c8b3d-ee57-478c-a5ce-e381afb9e099
+# ╟─31e91938-1dc5-443f-9985-cb22e2756062
 # ╟─294e716b-31a0-4c27-8d9f-b1fe16c8debd
-# ╟─2fa4c973-6ded-4767-a679-bb5391927586
-# ╟─5dc17a34-dead-4c88-a14f-df65ef5a44c2
-# ╟─99d3a1e0-245f-4542-843c-4e7e97d6ef85
-# ╟─a4bf7efc-6438-4f2d-ae98-c68f08a7b488
-# ╟─dd158db3-a601-4b27-9211-1963bd0dc37d
-# ╟─2dd6034f-6468-412f-b75b-bc4c02131010
-# ╟─64912292-15a8-4cf6-bf1f-a34366546233
-# ╟─efc0e14f-b9f9-4f64-8e75-212e80942184
-# ╟─bb289d0e-ff44-489b-83ea-59ef05369a94
+# ╟─8114d008-f2e0-4402-a76e-d44dbfbdde3c
+# ╟─e4219247-acf7-41c5-a187-fd2621610e2b
+# ╟─d02de2e8-6224-4188-abfe-ab1194d9cb2a
+# ╟─9094960a-2465-47c5-8e35-084ff1402a2e
+# ╟─377906cd-3da9-40c7-b1aa-2b769f14ca5f
+# ╟─c8c27401-74bb-43d8-a96b-85a4f5a166a6
+# ╟─69ad0bb3-7839-4008-9302-3063fc28e3b7
+# ╟─638d2bcb-c09e-4e43-8532-97d33c004e75
+# ╟─c41f286b-5514-44f7-baa5-758ead8f8090
 # ╟─bc17b1d4-3fef-4e50-9527-74497fd925a7
 # ╟─a477ab78-ce11-4ce5-85b5-df7b18c48e92
 # ╟─277aa9c5-b50d-45e8-9a1f-309d0190b9cc
@@ -4286,8 +4308,9 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─82c1132a-3845-4b1c-9bff-eaed8d7082d8
 # ╟─6ae58e9e-55fe-4f9c-9596-a1a857808123
 # ╟─80a1c3e7-a9cd-4723-b354-5c0fea438f13
-# ╟─900794ac-6e9d-4daf-b2d3-960f189d0d4d
+# ╟─3b812d24-4707-42bb-9c29-de0475d27b2b
 # ╟─de949862-efbc-44a6-b95b-103c630e967a
+# ╟─61dc08ff-a7ee-4656-a44e-20795b4574e9
 # ╟─cb30455b-5fb5-4125-af4a-d5a3be97fcf5
 # ╟─378527c4-a316-423b-8ef7-6f5a5e8b81e6
 # ╟─d37179c2-e371-460d-88cd-1a28a3b33054
@@ -4299,8 +4322,8 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─9642d81b-cee3-425c-9b9c-d7089b2adeb3
 # ╟─a8caebc7-13e9-470c-90a7-c6f0797bbd78
 # ╟─0f8411f9-ba0f-4d53-aed8-d0a60a8adda0
-# ╟─68c83900-e9f8-4d78-9448-cd314bdadbcc
-# ╟─493305d1-44b0-46fa-b675-4601abbc5c1b
+# ╟─9ce10527-5cbd-41db-b7ac-80408e1677a6
+# ╟─585ac29e-ed5b-4762-893d-fa75d7805223
 # ╟─7bb1e678-2b40-46f5-a94b-4021195285e1
 # ╟─d4ed5f43-3a6d-40ca-bfc8-869938789d7e
 # ╟─03d72091-391f-4858-b7f8-969e47288be9

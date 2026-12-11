@@ -480,7 +480,7 @@ md"""
 # ╔═╡ b7c67c72-bf87-4e5d-8169-1fe73e977f9d
 md"""
 ### 2.3.1 - Motor CC
-### 2.3.1.2 - Ensaio em vazio para separação: $\; p_{\rm{mec+Fe}}$
+### 2.3.1.1 - Ensaio em vazio para separação: $\; p_{\rm{mec+Fe}}$
 """
 
 # ╔═╡ d015d7ea-8412-4bf3-8d4e-d8b895a5ee8f
@@ -516,7 +516,7 @@ md"""
 
 # ╔═╡ ced15987-9ff1-4214-b30d-78e3805d9212
 md"""
-Na literatura de máquinas eléctricas este vem descrito em [^3], o procedimento experimental para a determinação do momento de inércia de uma máquina.
+O procedimento experimental deste ensaio, para a determinação do momento de inércia de uma máquina, vem descrito na literatura de máquinas eléctricas em [^3].
 """
 
 # ╔═╡ 8359da3d-375d-4a74-a49d-adc8e4611bab

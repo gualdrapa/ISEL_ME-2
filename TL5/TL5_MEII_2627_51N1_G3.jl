@@ -49,7 +49,7 @@ $$\begin{align}
 
 # ╔═╡ 5828a368-e629-4c38-8d07-68fa4fcd6a69
 HTML("""
-<div style='text-align:center; font-family:monospace; line-height:1.8'>
+<div style='text-align:left; font-family:monospace; line-height:1.8'>
 <b>Link para o Notebook:</b> <a href="https://git.tiago.pt/ISEL_ME-2/TL5/TL5_MEII_2627_51N1_G3.jl">TL5_MEII_2627_51N1_G3.jl</a><br>
 <b>Relatórios de ME-II:</b> <a href="https://git.tiago.pt/ISEL_ME-2/">git.tiago.pt/ISEL_ME-2</a>
 </div>

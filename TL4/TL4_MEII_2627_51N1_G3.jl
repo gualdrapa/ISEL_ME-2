@@ -217,12 +217,6 @@ begin
 	ix_min_3 = 363   # mA, P = 3 kW
 end;
 
-# ╔═╡ f05da643-e79c-5a94-bcca-d2838f9617ce
-md"""
-!!! warning "Anomalia nos valores de excitação a 3 e 4,5 kW"
-	As curvas de 3 e 4,5 kW estão deslocadas para excitações muito mais baixas do que as de 0 e 1,5 kW. O mínimo devia deslocar-se para a direita quando ``P`` aumenta. Não ficou registada nenhuma mudança de aparelho ou de alcance durante o ensaio. Os valores mantêm-se aqui como foram anotados e a anomalia é analisada na [secção 4.3.2](#sec432).
-"""
-
 # ╔═╡ 3f681c15-504a-5467-b814-e065844bea5f
 begin
 	etapa = ["1. Carga de 2900 VAr", "2. Ajuste da tensão e de Q", "3. Carga de 5800 W, sem reactiva", "4. Correcção de Q para 0",
@@ -544,8 +538,8 @@ default(size=(720, 420), lw=2, framestyle=:box, legend=:best, markerstrokewidth=
 # ╔═╡ f0c11e0c-b218-5af3-9388-08d8632f9537
 begin
 	# Numeração automática de figuras e tabelas: a POSIÇÃO na lista define o número.
-	lista_figuras = [:fig_esq_rede, :fig_esq_mordey, :fig_esq_paralelo, :fig_chapas, :fig_mordey, :fig_painel, :fig_pq, :fig_vec4, :fig_vecpq,
-		:fig_escala, :fig_vteo, :fig_q, :fig_vecv, :fig_balanco, :fig_regulacao, :fig_reparticao]
+	lista_figuras = [:fig_alternador, :fig_esq_rede, :fig_esq_mordey, :fig_esq_paralelo, :fig_chapas, :fig_mordey, :fig_painel, :fig_pq, :fig_vec4, :fig_vecpq,
+		:fig_escala, :fig_mordey_aj, :fig_vteo, :fig_q, :fig_vecv, :fig_balanco, :fig_regulacao, :fig_reparticao]
 	lista_tabelas = [:tab_material, :tab_quad, :tab_mordey, :tab_paralelo, :tab_e0q, :tab_min, :tab_comp, :tab_balanco]
 
 	num_fig(id) = findfirst(==(id), lista_figuras)
@@ -557,6 +551,11 @@ begin
 	ref_fig(id) = HTML("<a href='#$(id)'>Figura $(num_fig(id))</a>")
 	ref_tab(id) = HTML("<a href='#$(id)'>Tabela $(num_tab(id))</a>")
 end;
+
+# ╔═╡ fc0bcda3-2449-5248-8fb8-dd0f6a9efbc3
+md"""
+**$(leg_fig(:fig_alternador))** Alternador síncrono trifásico Leroy-Somer da gama *Partner*, a mesma do alternador ensaiado na bancada 3.
+"""
 
 # ╔═╡ d9d51799-68f3-5072-a59c-becf977a681d
 md"""
@@ -652,6 +651,12 @@ md"""
 # ╔═╡ 6b0518bd-e102-5f35-9579-71e380ece477
 md"""
 **$(leg_fig(:fig_mordey))** Curvas de Mordey, ``I=f(I_{exc})``, com os valores tal como foram registados.
+"""
+
+# ╔═╡ f05da643-e79c-5a94-bcca-d2838f9617ce
+md"""
+!!! warning "Anomalia nos valores de excitação a 3 e 4,5 kW"
+	As curvas de 3 e 4,5 kW estão deslocadas para excitações muito mais baixas do que as de 0 e 1,5 kW. O mínimo devia deslocar-se para a direita quando ``P`` aumenta. Não ficou registada nenhuma mudança de aparelho ou de alcance durante o ensaio. Os valores mantêm-se aqui como foram anotados. A anomalia é analisada na [secção 4.3.2](#sec432), onde a $(ref_fig(:fig_mordey_aj)) mostra as curvas com a excitação ajustada.
 """
 
 # ╔═╡ 0d50cdac-0efc-5a48-9e82-67129ca3702a
@@ -811,6 +816,9 @@ begin
 	imagem(nome, alt; largura=600) = HTML("<div style='text-align:center'><img src='$(fonte_imagem(nome))' alt='$(alt)' style='max-width:100%; width:$(largura)px'></div>")
 end;
 
+# ╔═╡ 002e1044-9f21-5414-8c78-d39e6eaa79f3
+imagem("alternador_leroy-somer.jpg", "Alternador síncrono Leroy-Somer"; largura=380)
+
 # ╔═╡ 4008290a-96e6-5406-affe-ecf7309f5d82
 imagem("esquema_rede.png", "Máquina síncrona em paralelo com a rede"; largura=690)
 
@@ -896,6 +904,18 @@ P_{rel} = \frac{U^2}{2}\left(\frac{1}{X_q}-\frac{1}{X_d}\right)\sin 2\delta
 ```
 
 Para que ``P_{rel}`` chegue a 1,5 kW é preciso que ``X_q`` seja inferior a cerca de $(vg(Xq_max, 0)) Ω (desprezando o magnetismo remanescente), o que está de acordo com um rotor de pólos salientes. Pela mesma razão, o valor de ``X_s`` acima é uma aproximação por defeito de ``X_d``.
+"""
+
+# ╔═╡ 8e758af2-cda5-50ed-a2da-40167d1fd444
+md"""
+**$(leg_fig(:fig_mordey_aj))** Curvas de Mordey com a excitação das séries de 3 e 4,5 kW multiplicada por ``k`` = $(vg(k_exc)). As séries de 0 e 1,5 kW são as registadas.
+"""
+
+# ╔═╡ abedbe98-4d20-551f-bb4e-d950a623c536
+md"""
+Com o ajuste, as curvas tomam o aspecto esperado. Ficam encaixadas umas nas outras, com as de maior potência por cima, e o vértice desloca-se para a direita quando ``P`` aumenta: cerca de $(vg(ix_m1s[1], 0)) mA a 1,5 kW, $(vg(k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, 0)) mA a 3 kW e $(vg(k_exc * (ix_m4s[1] + ix_m4e[1]) / 2, 0)) mA a 4,5 kW. Os ramos sobreexcitados aproximam-se entre si para correntes altas, onde a componente reactiva domina.
+
+O factor é uma **hipótese**, deduzida dos próprios dados. A $(ref_fig(:fig_mordey)) mantém os valores registados, e as figuras seguintes que usam ``k`` indicam-no. Para excitações muito baixas o acordo é pior, porque aí o binário de relutância pesa e o modelo de pólos lisos atribui a ``E_0`` um valor superior ao real.
 """
 
 # ╔═╡ d8f785ad-433a-5a24-adb9-78d24f72a38b
@@ -984,6 +1004,16 @@ let p = plot(xlabel="Q (kvar)", ylabel="P (kW)", title="Diagrama P–Q", framest
 	annotate!(p, -1.0, 1.5, Plots.text("II: alternador\nsubexcitado", 9, :gray30))
 	annotate!(p, -1.0, -1.5, Plots.text("III: motor\nsubexcitado", 9, :gray30))
 	annotate!(p, 1.0, -1.5, Plots.text("IV: motor\nsobreexcitado", 9, :gray30))
+	p
+end
+
+# ╔═╡ 28453912-a502-5919-b387-0df20bbd3843
+let p = plot(xlabel="I_exc (mA)", ylabel="I (A)", title="Curvas de Mordey com I_exc ajustada", legend=:outerright, xlims=(0, 2150), ylims=(0, 13))
+	curva!(p, ix_m0, I_m0; k=1, label="P = 0")
+	curva!(p, vcat(reverse(ix_m1s), ix_m1e[2:end]), vcat(reverse(I_m1s), I_m1e[2:end]); k=2, label="P = 1,5 kW", marker=:square)
+	curva!(p, k_exc .* vcat(reverse(ix_m3s), ix_m3e), vcat(reverse(I_m3s), I_m3e); k=3, label="P = 3 kW (ajustada)", marker=:diamond)
+	curva!(p, k_exc .* vcat(reverse(ix_m4s), ix_m4e), vcat(reverse(I_m4s), I_m4e); k=4, label="P = 4,5 kW (ajustada)", marker=:utriangle)
+	hline!(p, [12]; color=:gray, ls=:dash, lw=1, label="I nominal")
 	p
 end
 
@@ -1135,7 +1165,7 @@ Os pontos de 0 e 1,5 kW definem a mesma curva, com um desvio eficaz de $(vg(rms_
 
 O factor que melhor leva cada série à curva comum é $(vg(k3)) a 3 kW e $(vg(k4)) a 4,5 kW. A própria folha de registo dá uma terceira estimativa. O mínimo a 1,5 kW aparece duas vezes, com $(ix_m1s[1]) mA na curva e $(ix_min_1) mA no «ponto mínimo (kvar = 0)», e a razão entre os dois é $(vg(k_min, 2)). As três estimativas apontam para um factor de 2,5.
 
-A explicação mais provável é uma mudança de aparelho, de alcance ou de ligação na medida de ``I_{exc}`` depois da curva de 1,5 kW. Como não ficou registada, o factor é uma **hipótese**: os dados da secção 3.2 mantêm-se sem correcção, e as figuras seguintes que usam ``k`` indicam-no. Para excitações muito baixas o acordo é pior, porque aí o binário de relutância pesa e o modelo de pólos lisos atribui a ``E_0`` um valor superior ao real.
+O desvio deve-se provavelmente a um erro no ensaio ou no registo dos dados, por exemplo uma mudança de aparelho, de alcance ou de ligação na medida de ``I_{exc}`` depois da curva de 1,5 kW que não foi anotada. A $(ref_fig(:fig_mordey_aj)) mostra o aspecto que as curvas teriam com esse factor corrigido.
 """
 
 # ╔═╡ 4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
@@ -1219,7 +1249,7 @@ O alternador da bancada 3 foi ligado à rede e operado como alternador, motor e 
 
 As curvas de Mordey têm a forma em V esperada, com o vértice 8 % abaixo de ``I=P/(\sqrt{3}\,U)``, desvio que se atribui a um erro sistemático de medida. O ponto quase sem excitação permitiu estimar ``X_s`` ≈ $(vg(Xs, 1)) Ω, valor próximo dos 22 Ω do TL5. Mostrou também que a máquina sustenta 1,5 kW só com binário de relutância, por ter pólos salientes.
 
-As correntes de excitação registadas a 3 e 4,5 kW são incompatíveis com as restantes. Três estimativas ($(vg(k3)); $(vg(k4)) e $(vg(k_min, 2))) indicam que estão reduzidas por um factor de cerca de 2,5, provavelmente por mudança de escala na medida. Sem registo dessa mudança, a correcção continua a ser uma hipótese, e só a repetição de alguns pontos a pode confirmar.
+As correntes de excitação registadas a 3 e 4,5 kW são incompatíveis com as restantes. Três estimativas ($(vg(k3)); $(vg(k4)) e $(vg(k_min, 2))) indicam que estão reduzidas por um factor de cerca de 2,5, provavelmente por um erro no ensaio ou no registo dos dados. Com esse ajuste as curvas ficam com o aspecto esperado, mas a correcção continua a ser uma hipótese, e só a repetição de alguns pontos a pode confirmar.
 
 No paralelo em rede isolada, a tensão e a frequência desceram com a carga e foram repostas actuando na excitação e na velocidade. Para mudar a repartição sem as alterar, os reguladores de duas máquinas tiveram de actuar em sentidos opostos. Os registos das três bancadas são coerentes entre si: a potência da terceira, calculada por diferença, concorda com as notas que tomou.
 
@@ -2511,6 +2541,8 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─6c25d464-dfa1-54d2-84ad-acec0fe2ca36
 # ╟─eed4d837-9e0d-5637-858e-d38519cc7b61
 # ╟─0eb13b30-79c4-5cd4-9b6e-e808a5d29b51
+# ╟─002e1044-9f21-5414-8c78-d39e6eaa79f3
+# ╟─fc0bcda3-2449-5248-8fb8-dd0f6a9efbc3
 # ╟─1e360611-b6f6-516e-a2cf-a86d9b3f4a91
 # ╟─829ae9c3-758e-53b1-8651-a27b4b0c9bfd
 # ╟─a60d0f17-cf14-5e1d-b696-479c0302fd32
@@ -2587,6 +2619,9 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─a57c6b7f-82d6-5cf8-9357-7f8f42c1f11b
 # ╟─75d665c0-65cd-5092-adba-40f3b27b44e8
 # ╟─d0d22447-e4c6-5246-bc1a-263b00c2da6d
+# ╟─28453912-a502-5919-b387-0df20bbd3843
+# ╟─8e758af2-cda5-50ed-a2da-40167d1fd444
+# ╟─abedbe98-4d20-551f-bb4e-d950a623c536
 # ╟─d8f785ad-433a-5a24-adb9-78d24f72a38b
 # ╟─4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
 # ╟─f1eff95d-51a3-5647-80d6-18f104317b48

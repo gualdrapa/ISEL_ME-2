@@ -256,7 +256,7 @@ Observações registadas durante o ensaio:
 # ╔═╡ 9946a265-91d7-5008-a0a8-dc2249a1820d
 md"""
 !!! warning "📌 Confirmar antes de entregar"
-	Falta o número da terceira bancada. Acrescentá-lo e apagar esta nota.
+	Falta o número da terceira bancada. Pelo conteúdo, o manuscrito a caneta é o da bancada 3 («nós recebemos toda a activa», enquanto outra folha diz «a activa foi toda para a bancada 3»). Confirmar esta atribuição e apagar a nota.
 """
 
 # ╔═╡ e9ebac7b-e64f-5245-b0b8-1d5f22962413

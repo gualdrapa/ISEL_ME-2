@@ -1163,10 +1163,7 @@ let
 	aj = series_mordey[3:4]
 	desvio(k) = √(sum(sum((E0_ref.(k .* s.x ./ 1000) .- s.E).^2) for s in aj) / sum(length(s.x) for s in aj))
 	titulo(k) = "3 e 4,5 kW multiplicados por $(vg(k, 2)) (desvio: $(vg(desvio(k), 0)) V)"
-	c = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2, metodo="update") do k
-		[attr(x=[k .* s.x ./ 1000 for s in aj]), Dict("annotations[1].text" => titulo(k)), [8, 9]]
-	end
-	plot(tr, moldura(altura=560, sliders=[c],
+	plot(tr, moldura(altura=475,
 		xaxis=eixo("I_exc (A)", [0, 2.1]; domain=[0, 0.45]), yaxis=eixo("E₀ (V/fase)", [0, 520]),
 		xaxis2=eixo("I_exc (A)", [0, 2.1]; domain=[0.55, 1], anchor="y2"), yaxis2=eixo("E₀ (V/fase)", [0, 520]; anchor="x2"),
 		annotations=[titulo_painel(0.225, 1, "Valores registados"), titulo_painel(0.775, 1, titulo(k_exc))]))
@@ -1191,13 +1188,10 @@ let
 		hovertemplate="I_exc = %{x:.3f} A<br>I medida = %{y:.1f} A") for s in series_mordey]
 	opt = scatter(x=x_opt, y=I_opt, mode="lines", name="excitação óptima", line=attr(color="black", dash="dash", width=1.5), hoverinfo="skip")
 	extra = scatter(x=xs, y=fill(NaN, length(xs)), mode="lines", name="curva adicional", line=attr(color="#444", width=3), hovertemplate="I_exc = %{x:.2f} A<br>I prevista = %{y:.1f} A")
-	c1 = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2) do k
-		[attr(x=[k .* s.x ./ 1000 for s in series_mordey[3:4]]), [6, 7]]
-	end
-	c2 = cursor(0:0.5:7, 0; nome="Curva adicional, P", un="kW", casas=1, linha=2) do P
+	c = cursor(0:0.5:7, 0; nome="Curva adicional, P", un="kW", casas=1) do P
 		[attr(y=[P == 0 ? fill(NaN, length(xs)) : I_teo.(P, xs)]), [10]]
 	end
-	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=690, titulo="Curvas de Mordey: medidas e previstas", sliders=[c1, c2],
+	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=605, titulo="Curvas de Mordey: medidas e previstas", sliders=[c],
 		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("I (A)", [0, 13])))
 end
 
@@ -1205,10 +1199,7 @@ end
 let
 	tr = [scatter(x=s.x ./ 1000 .* (s.aj ? k_exc : 1), y=s.Q, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
 		customdata=√3 .* U_N .* s.y ./ 1000, hovertemplate="I_exc = %{x:.3f} A<br>Q = %{y:.2f} kvar<br>S = %{customdata:.2f} kVA") for s in series_mordey]
-	c = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2) do k
-		[attr(x=[k .* s.x ./ 1000 for s in series_mordey[3:4]]), [2, 3]]
-	end
-	plot(tr, moldura(altura=570, titulo="Potência reactiva ao longo das curvas V", sliders=[c],
+	plot(tr, moldura(altura=485, titulo="Potência reactiva ao longo das curvas V",
 		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("Q (kvar)", [-8.5, 8.5]; zeroline=true, zerolinecolor="black", zerolinewidth=1)))
 end
 

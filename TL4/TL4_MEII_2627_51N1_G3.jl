@@ -317,7 +317,7 @@ Para cada ponto das curvas conhecem-se ``P`` e ``I``, logo também ``Q`` e ``E_0
 """
 
 # ╔═╡ 75d665c0-65cd-5092-adba-40f3b27b44e8
-k_exc = 2.5;   # factor adoptado para a excitação das séries de 3 e 4,5 kW
+k_exc = 2.5;   # factor sugerido pelos dados para as séries de 3 e 4,5 kW (usado só no texto e na tabela dos vértices)
 
 # ╔═╡ e3c944e2-1a52-5a6b-918d-e770a4f91960
 md"""
@@ -645,7 +645,7 @@ md"""
 # ╔═╡ f05da643-e79c-5a94-bcca-d2838f9617ce
 md"""
 !!! warning "Anomalia nos valores de excitação a 3 e 4,5 kW"
-	As curvas de 3 e 4,5 kW estão deslocadas para excitações muito mais baixas do que as de 0 e 1,5 kW. O mínimo devia deslocar-se para a direita quando ``P`` aumenta. Não ficou registada nenhuma mudança de aparelho ou de alcance durante o ensaio. Os valores mantêm-se aqui como foram anotados. A anomalia é analisada na [secção 4.3.2](#sec432), onde a $(ref_fig(:fig_mordey_aj)) mostra as curvas com a excitação ajustada.
+	As curvas de 3 e 4,5 kW estão deslocadas para excitações muito mais baixas do que as de 0 e 1,5 kW. O mínimo devia deslocar-se para a direita quando ``P`` aumenta. Não ficou registada nenhuma mudança de aparelho ou de alcance durante o ensaio. Os valores mantêm-se aqui como foram anotados. A anomalia é analisada na [secção 4.3.2](#sec432), onde o cursor da $(ref_fig(:fig_mordey_aj)) permite ver o efeito de um factor sobre a excitação.
 """
 
 # ╔═╡ 0d50cdac-0efc-5a48-9e82-67129ca3702a
@@ -718,31 +718,27 @@ Com ``P=0`` ($(ref_fig(:fig_vecpq))) os vectores ``\overline{U}``, ``jX_s\overli
 
 # ╔═╡ a57c6b7f-82d6-5cf8-9357-7f8f42c1f11b
 md"""
-**$(leg_fig(:fig_escala))** Força electromotriz calculada em função da excitação: com os valores registados (à esquerda) e com as séries de 3 e 4,5 kW multiplicadas pelo factor ``k`` (à direita).
+**$(leg_fig(:fig_escala))** Força electromotriz calculada em função da excitação, com os valores registados. O cursor multiplica a excitação das séries de 3 e 4,5 kW por um factor.
+"""
+
+# ╔═╡ 8e758af2-cda5-50ed-a2da-40167d1fd444
+md"""
+**$(leg_fig(:fig_mordey_aj))** Curvas de Mordey com a excitação das séries de 3 e 4,5 kW tal como foi registada (factor 1). O cursor multiplica-a por um factor entre 1 e 3,5; as séries de 0 e 1,5 kW não mudam.
 """
 
 # ╔═╡ 5b3045f9-7d21-56da-8aec-c1ccf0e5f511
 md"""
-**$(leg_fig(:fig_vteo))** Curvas de Mordey: pontos medidos (3 e 4,5 kW multiplicados por ``k``), curvas previstas pelo modelo de pólos lisos (linhas) e linha de excitação óptima, ``\cos\varphi=1``.
+**$(leg_fig(:fig_vteo))** Curvas de Mordey: pontos medidos, com a excitação registada, curvas previstas pelo modelo de pólos lisos (linhas) e linha de excitação óptima, ``\cos\varphi=1``. Os cursores aplicam o factor às séries de 3 e 4,5 kW e desenham a previsão para outra potência.
 """
 
 # ╔═╡ 8a8ed6da-4365-534c-8bf7-671fd87d74ea
 md"""
-**$(leg_tab(:tab_min))** Vértices das curvas de Mordey. A 3 e 4,5 kW, ``I_{exc}`` é a média dos dois pontos de menor corrente, multiplicada por ``k``.
-"""
-
-# ╔═╡ 76443dfa-45ca-5bb8-bb34-d4fc7c26118c
-md"""
-No vértice de cada curva ``Q=0`` e a corrente só tem componente activa, ``I=P/(\sqrt{3}\,U)``. As correntes mínimas da $(ref_tab(:tab_min)) ficam abaixo deste valor, o que a 400 V não é fisicamente possível, e a diferença é de 8 % nas três potências. Um desvio tão constante indica um erro sistemático: ou o amperímetro indicava cerca de 8 % a menos, ou a tensão era cerca de 8 % superior a 400 V, ou o medidor de ``P`` indicava a mais. No TL4.3 a corrente da bancada 3 mostra um desvio do mesmo sinal ([secção 4.4.1](#sec441)). A estimativa de ``X_s`` passaria para cerca de 20 Ω no primeiro caso e 23 Ω no segundo, e as conclusões não mudam.
-
-A linha de excitação óptima inclina-se para a direita: quanto maior for a potência activa, maior tem de ser ``E_0`` para manter ``\cos\varphi=1``, porque ``E_0^2=U_f^2+(X_sI)^2``. Com a correcção de escala, os vértices medidos seguem essa tendência. Sem ela, deslocar-se-iam para a esquerda.
-
-O ramo sobreexcitado de 3 e 4,5 kW fica próximo da previsão. O subexcitado afasta-se mais, sobretudo a 4,5 kW. Alguns pontos medidos vão além do limite em que as linhas do modelo terminam (``\delta=90°``). A máquina real manteve-se em sincronismo nessa zona, com a ajuda do binário de relutância que o modelo de pólos lisos ignora.
+**$(leg_tab(:tab_min))** Vértices das curvas de Mordey. A 3 e 4,5 kW, ``I_{exc}`` é a média dos dois pontos de menor corrente. A coluna «× 2,5» mostra o valor com o factor sugerido pelos dados.
 """
 
 # ╔═╡ 85a261a3-b25d-5e9e-8145-ca16e722f275
 md"""
-**$(leg_fig(:fig_q))** Potência reactiva calculada, ``Q=\pm\sqrt{S^2-P^2}``, em função da excitação (3 e 4,5 kW com o factor ``k``).
+**$(leg_fig(:fig_q))** Potência reactiva calculada, ``Q=\pm\sqrt{S^2-P^2}``, em função da excitação registada. O cursor aplica o factor às séries de 3 e 4,5 kW.
 """
 
 # ╔═╡ 8fd95037-fa2e-5a8d-8c15-0a294f3b2402
@@ -895,16 +891,11 @@ P_{rel} = \frac{U^2}{2}\left(\frac{1}{X_q}-\frac{1}{X_d}\right)\sin 2\delta
 Para que ``P_{rel}`` chegue a 1,5 kW é preciso que ``X_q`` seja inferior a cerca de $(vg(Xq_max, 0)) Ω (desprezando o magnetismo remanescente), o que está de acordo com um rotor de pólos salientes. Pela mesma razão, o valor de ``X_s`` acima é uma aproximação por defeito de ``X_d``.
 """
 
-# ╔═╡ 8e758af2-cda5-50ed-a2da-40167d1fd444
-md"""
-**$(leg_fig(:fig_mordey_aj))** Curvas de Mordey com a excitação das séries de 3 e 4,5 kW multiplicada por um factor. As séries de 0 e 1,5 kW são as registadas. O cursor permite alterar o factor; o valor inicial, $(vg(k_exc)), é o adoptado no texto.
-"""
-
 # ╔═╡ abedbe98-4d20-551f-bb4e-d950a623c536
 md"""
-Com o factor de $(vg(k_exc)), as curvas tomam o aspecto esperado. Ficam encaixadas umas nas outras, com as de maior potência por cima, e o vértice desloca-se para a direita quando ``P`` aumenta: cerca de $(vg(ix_m1s[1], 0)) mA a 1,5 kW, $(vg(k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, 0)) mA a 3 kW e $(vg(k_exc * (ix_m4s[1] + ix_m4e[1]) / 2, 0)) mA a 4,5 kW. Os ramos sobreexcitados aproximam-se entre si para correntes altas, onde a componente reactiva domina.
+Levando o cursor a $(vg(k_exc)), as curvas tomam o aspecto esperado. Ficam encaixadas umas nas outras, com as de maior potência por cima, e o vértice desloca-se para a direita quando ``P`` aumenta: cerca de $(vg(ix_m1s[1], 0)) mA a 1,5 kW, $(vg(k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, 0)) mA a 3 kW e $(vg(k_exc * (ix_m4s[1] + ix_m4e[1]) / 2, 0)) mA a 4,5 kW. Os ramos sobreexcitados aproximam-se entre si para correntes altas, onde a componente reactiva domina.
 
-O factor é uma **hipótese**, deduzida dos próprios dados. A $(ref_fig(:fig_mordey)) mantém os valores registados, e as figuras seguintes que usam ``k`` indicam-no. Para excitações muito baixas o acordo é pior, porque aí o binário de relutância pesa e o modelo de pólos lisos atribui a ``E_0`` um valor superior ao real.
+O factor é uma **hipótese**, deduzida dos próprios dados. A $(ref_fig(:fig_mordey)) e as que se seguem mostram os valores registados, e o factor só é aplicado quando se mexe no cursor. Para excitações muito baixas o acordo é pior, porque aí o binário de relutância pesa e o modelo de pólos lisos atribui a ``E_0`` um valor superior ao real.
 """
 
 # ╔═╡ d8f785ad-433a-5a24-adb9-78d24f72a38b
@@ -917,7 +908,16 @@ Com ``X_s`` e ``E_0=f(I_{exc})`` conhecidos, a curva V de qualquer potência pod
 \sin\delta = \frac{X_s P}{3 U_f E_0} \qquad I_a = \frac{P}{3U_f} \qquad I_r = \frac{E_0\cos\delta - U_f}{X_s} \qquad I = \sqrt{I_a^2 + I_r^2}
 ```
 
-As curvas de 0 e 1,5 kW serviram para o ajuste e por isso coincidem com os pontos quase por construção. As de 3 e 4,5 kW são uma verdadeira previsão, comparada com os pontos corrigidos por ``k`` = $(vg(k_exc)).
+As curvas de 0 e 1,5 kW serviram para o ajuste e por isso coincidem com os pontos quase por construção. As de 3 e 4,5 kW são uma verdadeira previsão, a comparar com os pontos medidos. Com os valores registados não coincidem; a comparação faz sentido com o cursor em $(vg(k_exc)).
+"""
+
+# ╔═╡ 76443dfa-45ca-5bb8-bb34-d4fc7c26118c
+md"""
+No vértice de cada curva ``Q=0`` e a corrente só tem componente activa, ``I=P/(\sqrt{3}\,U)``. As correntes mínimas da $(ref_tab(:tab_min)) ficam abaixo deste valor, o que a 400 V não é fisicamente possível, e a diferença é de 8 % nas três potências. Um desvio tão constante indica um erro sistemático: ou o amperímetro indicava cerca de 8 % a menos, ou a tensão era cerca de 8 % superior a 400 V, ou o medidor de ``P`` indicava a mais. No TL4.3 a corrente da bancada 3 mostra um desvio do mesmo sinal ([secção 4.4.1](#sec441)). A estimativa de ``X_s`` passaria para cerca de 20 Ω no primeiro caso e 23 Ω no segundo, e as conclusões não mudam.
+
+A linha de excitação óptima inclina-se para a direita: quanto maior for a potência activa, maior tem de ser ``E_0`` para manter ``\cos\varphi=1``, porque ``E_0^2=U_f^2+(X_sI)^2``. Os vértices registados deslocam-se no sentido contrário. Com o factor de $(vg(k_exc)) seguem a tendência prevista.
+
+Com esse factor, o ramo sobreexcitado de 3 e 4,5 kW fica próximo da previsão. O subexcitado afasta-se mais, sobretudo a 4,5 kW. Alguns pontos medidos vão além do limite em que as linhas do modelo terminam (``\delta=90°``). A máquina real manteve-se em sincronismo nessa zona, com a ajuda do binário de relutância que o modelo de pólos lisos ignora.
 """
 
 # ╔═╡ 1799becf-84b8-5e7f-990c-c3c7397fa597
@@ -952,47 +952,6 @@ Ao retirar a carga (etapa 8), os compensadores continuaram por instantes sobreex
 
 A última manobra mostra o limite do compensador. Quando se desligou a única turbina activa, os três alternadores pararam: um compensador síncrono regula a tensão, mas não fornece a potência activa que mantém a frequência.
 """
-
-# ╔═╡ 2fdde39f-94d4-5dce-9108-8b8b83485805
-begin
-	# Funções de apoio aos gráficos (PlutoPlotly)
-
-	# Índices das séries que um cursor altera. O PlutoPlotly converte vectores de números para um formato
-	# que o Plotly não aceita como lista de séries; este tipo mantém-nos como inteiros.
-	struct IndicesSeries
-		i::Vector{Int}
-	end
-	PlutoPlotly.PlotlyBase.JSON.lower(s::IndicesSeries) = s.i
-
-	eixo(t, lim; kw...) = attr(; title=t, range=lim, showline=true, mirror=true, linecolor="black", gridcolor="#e4e4e4", ticks="outside", zeroline=false, kw...)
-
-	function moldura(; altura, titulo="", sliders=[], kw...)
-		Layout(; height=altura, title=attr(text=titulo, x=0.5, font_size=16), sliders=sliders, separators=",.", hovermode="closest",
-			paper_bgcolor="white", plot_bgcolor="white", font=attr(color="black", size=12),
-			legend=(titulo == "" ? attr(orientation="h", x=0.5, xanchor="center", y=1 - 30 / altura, yanchor="top", yref="container") :
-				attr(orientation="h", x=0.5, xanchor="center", y=1, yanchor="bottom", bgcolor="rgba(0,0,0,0)")),
-			margin=attr(l=65, r=20, t=90, b=60 + 85 * length(sliders)), kw...)
-	end
-
-	ref(letra, i) = i == 1 ? letra : "$letra$i"     # nome dos eixos do painel i
-
-	titulo_painel(x, y, t) = attr(x=x, y=y, text=t, xref="paper", yref="paper", xanchor="center", yanchor="bottom", showarrow=false, font=attr(size=13))
-
-	# Cursor do Plotly: `accao(v)` devolve o que muda no gráfico em cada posição. As posições
-	# são todas calculadas em Julia, por isso o cursor funciona também na página HTML estática.
-	function cursor(accao, vals, ini; nome, un="", casas=1, metodo="restyle", linha=1, x=0, len=1)
-		attr(active=argmin(abs.(collect(vals) .- ini)) - 1, x=x, len=len, y=0, yanchor="top", pad=attr(t=55 + 85 * (linha - 1), b=5),
-			currentvalue=attr(prefix=nome * ": ", suffix=" " * un, font=attr(size=14)), transition=attr(duration=0),
-			steps=[(a = accao(v); attr(label=vg(Float64(v), casas), method=metodo, args=Any[a[1:end-1]..., IndicesSeries(a[end])])) for v in vals])
-	end
-
-	simbolos = Dict("circulo" => "circle", "quadrado" => "square", "losango" => "diamond", "triangulo" => "triangle-up")
-	marca(s) = attr(color=s.cor, symbol=simbolos[s.forma], size=8)
-	linha_mordey(s; k=1) = scatter(x=s.x .* (s.aj ? k : 1), y=s.y, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
-		hovertemplate="I_exc = %{x:.0f} mA<br>I = %{y:.1f} A")
-	nominal(xmax) = scatter(x=[0, xmax], y=[12, 12], mode="lines", name="I nominal", line=attr(color="gray", dash="dash", width=1), hoverinfo="skip")
-	ks_cursor = 1:0.05:3.5
-end;
 
 # ╔═╡ 502cff79-e3ea-5e47-bd59-37666daa111e
 begin
@@ -1047,11 +1006,11 @@ end;
 
 # ╔═╡ d0d22447-e4c6-5246-bc1a-263b00c2da6d
 md"""
-Os pontos de 0 e 1,5 kW definem a mesma curva, com um desvio eficaz de $(vg(rms_ref, 0)) V, incluindo a curvatura da saturação acima de cerca de 1 A. Os de 3 e 4,5 kW ficam fora dela (à esquerda na $(ref_fig(:fig_escala))): dariam mais de 400 V por fase com 0,7 A, quando a mesma excitação a 1,5 kW dá menos de 200 V. A máquina é a mesma, portanto o problema está na escala da leitura.
+Os pontos de 0 e 1,5 kW definem a mesma curva, com um desvio eficaz de $(vg(rms_ref, 0)) V, incluindo a curvatura da saturação acima de cerca de 1 A. Os de 3 e 4,5 kW, tal como foram registados, ficam fora dela, como mostra a $(ref_fig(:fig_escala)): dariam mais de 400 V por fase com 0,7 A, quando a mesma excitação a 1,5 kW dá menos de 200 V. A máquina é a mesma, portanto o problema está na escala da leitura.
 
-O factor que melhor leva cada série à curva comum é $(vg(k3)) a 3 kW e $(vg(k4)) a 4,5 kW. A própria folha de registo dá uma terceira estimativa. O mínimo a 1,5 kW aparece duas vezes, com $(ix_m1s[1]) mA na curva e $(ix_min_1) mA no «ponto mínimo (kvar = 0)», e a razão entre os dois é $(vg(k_min, 2)). As três estimativas apontam para um factor de 2,5.
+O factor que melhor leva cada série à curva comum é $(vg(k3)) a 3 kW e $(vg(k4)) a 4,5 kW. A própria folha de registo dá uma terceira estimativa. O mínimo a 1,5 kW aparece duas vezes, com $(ix_m1s[1]) mA na curva e $(ix_min_1) mA no «ponto mínimo (kvar = 0)», e a razão entre os dois é $(vg(k_min, 2)). As três estimativas apontam para um factor de 2,5. Com o cursor nesse valor, os pontos de todas as séries juntam-se à mesma curva.
 
-O desvio deve-se provavelmente a um erro no ensaio ou no registo dos dados, por exemplo uma mudança de aparelho, de alcance ou de ligação na medida de ``I_{exc}`` depois da curva de 1,5 kW que não foi anotada. A $(ref_fig(:fig_mordey_aj)) mostra o aspecto que as curvas teriam com esse factor corrigido.
+O desvio deve-se provavelmente a um erro no ensaio ou no registo dos dados, por exemplo uma mudança de aparelho, de alcance ou de ligação na medida de ``I_{exc}`` depois da curva de 1,5 kW que não foi anotada. A $(ref_fig(:fig_mordey_aj)) parte dos valores registados e permite aplicar o factor.
 """
 
 # ╔═╡ 4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
@@ -1078,9 +1037,10 @@ end;
 let
 	Pn = [1.5, 3.0, 4.5]
 	Imin = [2.0, 4.0, 6.0]
-	xm = [ix_m1s[1], k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, k_exc * (ix_m4s[1] + ix_m4e[1]) / 2] ./ 1000
+	xm = [ix_m1s[1], (ix_m3s[1] + ix_m3e[1]) / 2, (ix_m4s[1] + ix_m4e[1]) / 2] ./ 1000
 	tabela("P [kW]" => Pn, "I mínima medida [A]" => Imin, "P/(√3 U) [A]" => round.(Pn .* 1000 ./ (√3 * U_N), digits=2),
-		"I_exc no mínimo [A]" => round.(xm, digits=2), "I_exc óptima prevista [A]" => round.(iexc_opt.(Pn), digits=2))
+		"I_exc registada [A]" => round.(xm, digits=2), "I_exc × 2,5 [A]" => ["-", vg(k_exc * xm[2], 2), vg(k_exc * xm[3], 2)],
+		"I_exc óptima prevista [A]" => round.(iexc_opt.(Pn), digits=2))
 end
 
 # ╔═╡ 1b28e192-4b6c-5427-b35f-f3883ed6b279
@@ -1097,7 +1057,7 @@ end
 md"""
 Ao longo de uma curva V a potência activa não muda, porque o binário no veio está fixo. O que cresce para um lado e para o outro do vértice é ``Q``, e com ela ``S`` e a corrente. Na $(ref_tab(:tab_comp)), entre 2 e 11 A a potência aparente passa de 1,4 para 7,6 kVA e o factor de potência cai de 1 para 0,20, sem que a máquina converta mais energia.
 
-Na $(ref_fig(:fig_q)), ``Q`` aumenta sempre com ``I_{exc}`` e as quatro curvas quase se sobrepõem, a mesma relação entre excitação e reactiva já vista nos quatro quadrantes. A curva ``P=0`` é a do compensador síncrono: toda a corrente é reactiva, e a 2040 mA a máquina fornece cerca de $(vg(Q_ramo(0.0, 11.5, 1), 1)) kvar. O ramo subexcitado desta curva não foi registado.
+Na $(ref_fig(:fig_q)), ``Q`` aumenta sempre com ``I_{exc}``. As curvas de 0 e 1,5 kW quase se sobrepõem, e as de 3 e 4,5 kW juntam-se a elas com o factor de $(vg(k_exc)). É a mesma relação entre excitação e reactiva já vista nos quatro quadrantes. A curva ``P=0`` é a do compensador síncrono: toda a corrente é reactiva, e a 2040 mA a máquina fornece cerca de $(vg(Q_ramo(0.0, 11.5, 1), 1)) kvar. O ramo subexcitado desta curva não foi registado.
 
 A excitação disponível e a corrente nominal de 12 A limitam a zona útil. Com excitação alta o limite é térmico, e com excitação baixa junta-se o da estabilidade.
 """
@@ -1134,6 +1094,54 @@ begin
 		serie("P = 4,5 kW", cores[4], "triangulo", true, 4.5, vcat(reverse(ix_m4s), ix_m4e), vcat(reverse(I_m4s), I_m4e), ramos(I_m4s, I_m4e))]
 end;
 
+# ╔═╡ 2fdde39f-94d4-5dce-9108-8b8b83485805
+begin
+	# Funções de apoio aos gráficos (PlutoPlotly)
+
+	# Índices das séries que um cursor altera. O PlutoPlotly converte vectores de números para um formato
+	# que o Plotly não aceita como lista de séries; este tipo mantém-nos como inteiros.
+	struct IndicesSeries
+		i::Vector{Int}
+	end
+	PlutoPlotly.PlotlyBase.JSON.lower(s::IndicesSeries) = s.i
+
+	eixo(t, lim; kw...) = attr(; title=t, range=lim, showline=true, mirror=true, linecolor="black", gridcolor="#e4e4e4", ticks="outside", zeroline=false, kw...)
+
+	function moldura(; altura, titulo="", sliders=[], kw...)
+		Layout(; height=altura, title=attr(text=titulo, x=0.5, font_size=16), sliders=sliders, separators=",.", hovermode="closest",
+			paper_bgcolor="white", plot_bgcolor="white", font=attr(color="black", size=12),
+			legend=(titulo == "" ? attr(orientation="h", x=0.5, xanchor="center", y=1 - 30 / altura, yanchor="top", yref="container") :
+				attr(orientation="h", x=0.5, xanchor="center", y=1, yanchor="bottom", bgcolor="rgba(0,0,0,0)")),
+			margin=attr(l=65, r=20, t=90, b=60 + 85 * length(sliders)), kw...)
+	end
+
+	ref(letra, i) = i == 1 ? letra : "$letra$i"     # nome dos eixos do painel i
+
+	titulo_painel(x, y, t) = attr(x=x, y=y, text=t, xref="paper", yref="paper", xanchor="center", yanchor="bottom", showarrow=false, font=attr(size=13))
+
+	# Cursor do Plotly: `accao(v)` devolve o que muda no gráfico em cada posição. As posições
+	# são todas calculadas em Julia, por isso o cursor funciona também na página HTML estática.
+	function cursor(accao, vals, ini; nome, un="", casas=1, metodo="restyle", linha=1, x=0, len=1)
+		attr(active=argmin(abs.(collect(vals) .- ini)) - 1, x=x, len=len, y=0, yanchor="top", pad=attr(t=55 + 85 * (linha - 1), b=5),
+			currentvalue=attr(prefix=nome * ": ", suffix=" " * un, font=attr(size=14)), transition=attr(duration=0),
+			steps=[(a = accao(v); attr(label=vg(Float64(v), casas), method=metodo, args=Any[a[1:end-1]..., IndicesSeries(a[end])])) for v in vals])
+	end
+
+	simbolos = Dict("circulo" => "circle", "quadrado" => "square", "losango" => "diamond", "triangulo" => "triangle-up")
+	marca(s) = attr(color=s.cor, symbol=simbolos[s.forma], size=8)
+	linha_mordey(s) = scatter(x=s.x, y=s.y, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
+		hovertemplate="I_exc = %{x:.0f} mA<br>I = %{y:.1f} A")
+	nominal(xmax) = scatter(x=[0, xmax], y=[12, 12], mode="lines", name="I nominal", line=attr(color="gray", dash="dash", width=1), hoverinfo="skip")
+
+	# Cursor do factor sobre I_exc das séries de 3 e 4,5 kW; em 1 ficam os valores registados
+	estado(k) = k == 1 ? "valores registados" : "I_exc de 3 e 4,5 kW multiplicada por $(vg(k, 2))"
+	function cursor_factor(titulo, indices; escala=1)
+		cursor(1:0.05:3.5, 1; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2, metodo="update") do k
+			[attr(x=[k * escala .* s.x for s in series_mordey[3:4]]), Dict("title.text" => titulo(k)), indices]
+		end
+	end
+end;
+
 # ╔═╡ 8a772397-afa5-582c-84f8-4e15241f4333
 plot(vcat([linha_mordey(s) for s in series_mordey], nominal(2150)),
 	moldura(altura=470, titulo="Curvas de Mordey: valores registados", xaxis=eixo("I_exc registada (mA)", [0, 2150]), yaxis=eixo("I (A)", [0, 13])))
@@ -1156,50 +1164,45 @@ end
 # ╔═╡ d044bf67-b9be-523c-a3f0-c204d4040eb5
 let
 	xs = 0:0.02:2.1
-	ajuste(i) = scatter(x=xs, y=E0_ref.(xs), mode="lines", name="ajuste (0 e 1,5 kW)", line=attr(color="black", width=1.5, dash="dash"), hoverinfo="skip", legendgroup="ajuste", showlegend=(i == 1), xaxis=ref("x", i), yaxis=ref("y", i))
-	pts(s, i, k) = scatter(x=s.x ./ 1000 .* (s.aj ? k : 1), y=s.E, mode="markers", name=s.nome, legendgroup=s.nome, showlegend=(i == 1), marker=marca(s), xaxis=ref("x", i), yaxis=ref("y", i),
-		hovertemplate="I_exc = %{x:.3f} A<br>E₀ = %{y:.0f} V")
-	tr = vcat(ajuste(1), [pts(s, 1, 1) for s in series_mordey], ajuste(2), [pts(s, 2, k_exc) for s in series_mordey])
 	aj = series_mordey[3:4]
 	desvio(k) = √(sum(sum((E0_ref.(k .* s.x ./ 1000) .- s.E).^2) for s in aj) / sum(length(s.x) for s in aj))
-	titulo(k) = "3 e 4,5 kW multiplicados por $(vg(k, 2)) (desvio: $(vg(desvio(k), 0)) V)"
-	plot(tr, moldura(altura=475,
-		xaxis=eixo("I_exc (A)", [0, 2.1]; domain=[0, 0.45]), yaxis=eixo("E₀ (V/fase)", [0, 520]),
-		xaxis2=eixo("I_exc (A)", [0, 2.1]; domain=[0.55, 1], anchor="y2"), yaxis2=eixo("E₀ (V/fase)", [0, 520]; anchor="x2"),
-		annotations=[titulo_painel(0.225, 1, "Valores registados"), titulo_painel(0.775, 1, titulo(k_exc))]))
+	titulo(k) = "E₀ em função de I_exc<br><sup>$(estado(k)); desvio de 3 e 4,5 kW em relação ao ajuste: $(vg(desvio(k), 0)) V</sup>"
+	ajuste = scatter(x=xs, y=E0_ref.(xs), mode="lines", name="ajuste (0 e 1,5 kW)", line=attr(color="black", width=1.5, dash="dash"), hoverinfo="skip")
+	pts = [scatter(x=s.x ./ 1000, y=s.E, mode="markers", name=s.nome, marker=marca(s), hovertemplate="I_exc = %{x:.3f} A<br>E₀ = %{y:.0f} V") for s in series_mordey]
+	plot(vcat(ajuste, pts), moldura(altura=580, titulo=titulo(1), sliders=[cursor_factor(titulo, [3, 4]; escala=1/1000)],
+		xaxis=eixo("I_exc (A)", [0, 2.1]), yaxis=eixo("E₀ (V/fase)", [0, 520])))
 end
 
 # ╔═╡ 28453912-a502-5919-b387-0df20bbd3843
 let
 	v3, v4 = (ix_m3s[1] + ix_m3e[1]) / 2, (ix_m4s[1] + ix_m4e[1]) / 2
-	titulo(k) = "Curvas de Mordey com I_exc ajustada<br><sup>I_exc no vértice: $(ix_m1s[1]) mA a 1,5 kW; $(vg(k * v3, 0)) mA a 3 kW; $(vg(k * v4, 0)) mA a 4,5 kW</sup>"
-	c = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2, metodo="update") do k
-		[attr(x=[k .* s.x for s in series_mordey[3:4]]), Dict("title.text" => titulo(k)), [2, 3]]
-	end
-	plot(vcat([linha_mordey(s; k=k_exc) for s in series_mordey], nominal(2700)),
-		moldura(altura=580, titulo=titulo(k_exc), sliders=[c], xaxis=eixo("I_exc (mA)", [0, 2700]), yaxis=eixo("I (A)", [0, 13])))
+	titulo(k) = "Curvas de Mordey com factor ajustável<br><sup>$(estado(k)); I_exc no vértice: $(ix_m1s[1]) mA a 1,5 kW, $(vg(k * v3, 0)) mA a 3 kW, $(vg(k * v4, 0)) mA a 4,5 kW</sup>"
+	plot(vcat([linha_mordey(s) for s in series_mordey], nominal(2700)),
+		moldura(altura=580, titulo=titulo(1), sliders=[cursor_factor(titulo, [2, 3])], xaxis=eixo("I_exc (mA)", [0, 2700]), yaxis=eixo("I (A)", [0, 13])))
 end
 
 # ╔═╡ f1eff95d-51a3-5647-80d6-18f104317b48
 let
 	xs = collect(0:0.005:2.1)
+	titulo(k) = "Curvas de Mordey: medidas e previstas<br><sup>$(estado(k))</sup>"
 	teo = [scatter(x=xs, y=I_teo.(s.P, xs), mode="lines", line=attr(color=s.cor, width=1.5), legendgroup=s.nome, showlegend=false, hoverinfo="skip") for s in series_mordey]
-	pts = [scatter(x=s.x ./ 1000 .* (s.aj ? k_exc : 1), y=s.y, mode="markers", name=s.nome, legendgroup=s.nome, marker=marca(s),
+	pts = [scatter(x=s.x ./ 1000, y=s.y, mode="markers", name=s.nome, legendgroup=s.nome, marker=marca(s),
 		hovertemplate="I_exc = %{x:.3f} A<br>I medida = %{y:.1f} A") for s in series_mordey]
 	opt = scatter(x=x_opt, y=I_opt, mode="lines", name="excitação óptima", line=attr(color="black", dash="dash", width=1.5), hoverinfo="skip")
 	extra = scatter(x=xs, y=fill(NaN, length(xs)), mode="lines", name="curva adicional", line=attr(color="#444", width=3), hovertemplate="I_exc = %{x:.2f} A<br>I prevista = %{y:.1f} A")
-	c = cursor(0:0.5:7, 0; nome="Curva adicional, P", un="kW", casas=1) do P
+	c = cursor(0:0.5:7, 0; nome="Curva adicional, P", un="kW", casas=1, linha=2) do P
 		[attr(y=[P == 0 ? fill(NaN, length(xs)) : I_teo.(P, xs)]), [10]]
 	end
-	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=605, titulo="Curvas de Mordey: medidas e previstas", sliders=[c],
+	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=690, titulo=titulo(1), sliders=[cursor_factor(titulo, [6, 7]; escala=1/1000), c],
 		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("I (A)", [0, 13])))
 end
 
 # ╔═╡ 43219c17-798f-5b9d-b44d-4839af88ff2d
 let
-	tr = [scatter(x=s.x ./ 1000 .* (s.aj ? k_exc : 1), y=s.Q, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
+	titulo(k) = "Potência reactiva ao longo das curvas V<br><sup>$(estado(k))</sup>"
+	tr = [scatter(x=s.x ./ 1000, y=s.Q, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
 		customdata=√3 .* U_N .* s.y ./ 1000, hovertemplate="I_exc = %{x:.3f} A<br>Q = %{y:.2f} kvar<br>S = %{customdata:.2f} kVA") for s in series_mordey]
-	plot(tr, moldura(altura=485, titulo="Potência reactiva ao longo das curvas V",
+	plot(tr, moldura(altura=570, titulo=titulo(1), sliders=[cursor_factor(titulo, [2, 3]; escala=1/1000)],
 		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("Q (kvar)", [-8.5, 8.5]; zeroline=true, zerolinecolor="black", zerolinewidth=1)))
 end
 

@@ -747,17 +747,17 @@ md"""
 
 # ╔═╡ 1799becf-84b8-5e7f-990c-c3c7397fa597
 md"""
-**$(leg_tab(:tab_balanco))** Balanço de potências por etapa (kW e kvar), com a bancada 4 calculada por diferença.
+**$(leg_tab(:tab_balanco))** Balanço de potências por etapa (kW e kvar).
 """
 
 # ╔═╡ d2f8931d-8521-5d75-b9a3-ba2589326359
 md"""
-**$(leg_fig(:fig_balanco))** Repartição das potências activa e reactiva pelas três bancadas em cada etapa.
+**$(leg_fig(:fig_balanco))** Repartição das potências activa e reactiva pelas três bancadas em cada etapa. A bancada 4 está em tom mais claro (ver 4.4.1).
 """
 
 # ╔═╡ f0c5a8cc-b3a3-542a-9b53-92371b16fb0f
 md"""
-**$(leg_fig(:fig_transito))** Potências activa e reactiva de cada bancada em cada etapa, lado a lado, e o seu trânsito entre as máquinas, o barramento e a carga. O sentido das setas é o do trânsito e a espessura cresce com a potência. O cursor percorre as nove etapas.
+**$(leg_fig(:fig_transito))** Potências activa e reactiva de cada bancada em cada etapa, lado a lado, e o seu trânsito entre as máquinas, o barramento e a carga. O sentido das setas é o do trânsito e a espessura cresce com a potência. A bancada 4 está em tom mais claro (ver 4.4.1). O cursor percorre as nove etapas.
 """
 
 # ╔═╡ 9011898f-0f97-587c-a376-197939ece3e0
@@ -924,8 +924,8 @@ begin
 	P_b4 = round.(P_c .- P_b3 .- P_b5, digits=2) .+ 0.0
 	Q_b4 = round.(Q_c .- Q_b3 .- Q_b5, digits=2) .+ 0.0
 	Icalc_b3 = round.(hypot.(P_b3, Q_b3) .* 1000 ./ (√3 * U_N), digits=2)
-	tabela("Etapa" => etapa, "P carga [kW]" => P_c, "P B3" => P_b3, "P B4 (calc.)" => P_b4, "P B5" => P_b5,
-		"Q carga [kvar]" => Q_c, "Q B3" => Q_b3, "Q B4 (calc.)" => Q_b4, "Q B5" => Q_b5)
+	tabela("Etapa" => etapa, "P carga [kW]" => P_c, "P B3" => P_b3, "P B4" => P_b4, "P B5" => P_b5,
+		"Q carga [kvar]" => Q_c, "Q B3" => Q_b3, "Q B4" => Q_b4, "Q B5" => Q_b5)
 end
 
 # ╔═╡ 236aa4a8-bb05-5d5f-a36c-d0d18b99510d
@@ -1071,7 +1071,7 @@ As curvas de Mordey têm a forma em V esperada, com o vértice 8 % abaixo de ``I
 
 As correntes de excitação registadas a 3 e 4,5 kW são incompatíveis com as restantes. Três estimativas ($(vg(k3)); $(vg(k4)) e $(vg(k_min, 2))) indicam que estão reduzidas por um factor de cerca de 2,5, provavelmente por um erro no ensaio ou no registo dos dados. Com esse ajuste as curvas ficam com o aspecto esperado, mas a correcção continua a ser uma hipótese, e só a repetição de alguns pontos a pode confirmar.
 
-No paralelo em rede isolada, a tensão e a frequência desceram com a carga e foram repostas actuando na excitação e na velocidade. Para mudar a repartição sem as alterar, os reguladores de duas máquinas tiveram de actuar em sentidos opostos. Os registos das três bancadas são coerentes entre si: a potência da bancada 4, calculada por diferença, concorda com as notas que tomou.
+No paralelo em rede isolada, a tensão e a frequência desceram com a carga e foram repostas actuando na excitação e na velocidade. Para mudar a repartição sem as alterar, os reguladores de duas máquinas tiveram de actuar em sentidos opostos. Os registos das três bancadas são coerentes entre si: o balanço de potências concorda com as notas da bancada 4.
 
 Com duas máquinas em compensador síncrono, a bancada 3 forneceu 6,5 kW com factor de potência unitário e as outras asseguraram a reactiva, com um consumo próprio de cerca de 0,7 kW no conjunto.
 
@@ -1213,8 +1213,8 @@ end
 
 # ╔═╡ c2120411-9a41-5524-bd43-e2674cc32c02
 let
-	nomes = ["bancada 3", "bancada 4 (calculada)", "bancada 5"]
-	cor_b = cores[[1, 3, 2]]
+	nomes = ["bancada 3", "bancada 4", "bancada 5"]
+	cor_b = [cores[1], "#b1dbb8", cores[2]]     # bancada 4 em tom mais claro
 	barras(vals, i, un) = [bar(x=1:9, y=v, name=nomes[j], legendgroup=nomes[j], showlegend=(i == 1), marker_color=cor_b[j], xaxis=ref("x", i), yaxis=ref("y", i),
 		hovertext=etapa, hovertemplate="%{hovertext}<br>%{y:.2f} $un") for (j, v) in enumerate(vals)]
 	carga(v, i) = scatter(x=reduce(vcat, [[k - 0.42, k + 0.42, NaN] for k in 1:9]), y=reduce(vcat, [[c, c, NaN] for c in v]), mode="lines", name="carga", legendgroup="carga",
@@ -1229,28 +1229,29 @@ end
 
 # ╔═╡ 3c1f5419-ce3b-5b42-9db7-51eebf4fc143
 let
+	tom = [1, 0.4, 1, 1]     # bancada 4 em tom mais claro
 	corP, corQ = "#d62728", "#1f77b4"
-	nomes = ["bancada 3", "bancada 4<br>(calculada)", "bancada 5", "carga"]
+	nomes = ["bancada 3", "bancada 4", "bancada 5", "carga"]
 	Ps(i) = [P_b3[i], P_b4[i], P_b5[i], P_c[i]]
 	Qs(i) = [Q_b3[i], Q_b4[i], Q_b5[i], Q_c[i]]
 	valores(v) = [vg(x, 2) for x in v]
-	barra(v, nome, cor, un) = bar(x=nomes, y=v, name=nome, marker_color=cor, text=valores(v), textposition="outside", cliponaxis=false,
+	barra(v, nome, cor, un) = bar(x=nomes, y=v, name=nome, marker=attr(color=cor, opacity=tom), text=valores(v), textposition="outside", cliponaxis=false,
 		hovertemplate="%{x}: %{text} $(un)<extra></extra>")
 
 	# Seta entre as alturas ya e yb: o sentido é o do trânsito e a espessura cresce com a potência
-	function seta(x, ya, yb, v, cor)
+	function seta(x, ya, yb, v, cor, t)
 		a, b = v >= 0 ? (ya, yb) : (yb, ya)
 		attr(x=x, y=b, ax=x, ay=a, xref="x2", yref="y2", axref="x2", ayref="y2", text="", showarrow=true, arrowhead=2, arrowsize=0.7,
-			arrowwidth=1.5 + 1.1 * abs(v), arrowcolor=cor, opacity=(abs(v) < 0.05 ? 0 : 1))
+			arrowwidth=1.5 + 1.1 * abs(v), arrowcolor=cor, opacity=(abs(v) < 0.05 ? 0 : t))
 	end
-	nota(x, y, t; cor="black", tam=12, ancora="center") = attr(x=x, y=y, xref="x2", yref="y2", text=t, showarrow=false, xanchor=ancora, font=attr(color=cor, size=tam))
+	nota(x, y, t; cor="black", tam=12, ancora="center", tom=1) = attr(opacity=tom, x=x, y=y, xref="x2", yref="y2", text=t, showarrow=false, xanchor=ancora, font=attr(color=cor, size=tam))
 	function notas(i)
 		P, Q = Ps(i), Qs(i)
 		r = [titulo_painel(0.225, 1, "Potências"), titulo_painel(0.775, 1, "Trânsito de potências"), nota(0.02, 1.82, "barramento"; ancora="left")]
 		for (j, x, y1, y2, yn) in ((1, 0.7, 3.3, 2.1, 3.62), (2, 2.1, 3.3, 2.1, 3.62), (3, 3.5, 3.3, 2.1, 3.62), (4, 2.1, 1.9, 0.7, 0.45))
-			push!(r, seta(x - 0.14, y1, y2, P[j], corP), seta(x + 0.14, y1, y2, Q[j], corQ), nota(x, yn, "<b>$(nomes[j])</b>"; tam=13),
-				nota(x - 0.27, (y1 + y2) / 2, "$(vg(abs(P[j]), 2))<br>kW"; cor=corP, ancora="right"),
-				nota(x + 0.27, (y1 + y2) / 2, "$(vg(abs(Q[j]), 2))<br>kvar"; cor=corQ, ancora="left"))
+			push!(r, seta(x - 0.14, y1, y2, P[j], corP, tom[j]), seta(x + 0.14, y1, y2, Q[j], corQ, tom[j]), nota(x, yn, "<b>$(nomes[j])</b>"; tam=13),
+				nota(x - 0.27, (y1 + y2) / 2, "$(vg(abs(P[j]), 2))<br>kW"; cor=corP, ancora="right", tom=(tom[j] + 1) / 2),
+				nota(x + 0.27, (y1 + y2) / 2, "$(vg(abs(Q[j]), 2))<br>kvar"; cor=corQ, ancora="left", tom=(tom[j] + 1) / 2))
 		end
 		return r
 	end

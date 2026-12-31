@@ -10,11 +10,12 @@ using Markdown
 using InteractiveUtils
 
 # ╔═╡ 9025b7d8-e7cf-58fe-bc55-da78ccf6f915
-using PlutoUI, PlutoTeachingTools
+using PlutoUI, PlutoTeachingTools, PlutoPlotly
 #=
 Short packages description:
  - PlutoUI.jl, to add interactivity objects to notebook
  - PlutoTeachingTools.jl, to enhance the notebook
+ - PlutoPlotly.jl, interactive graphics written in Julia (Plotly)
 =#
 
 # ╔═╡ 97a94766-016b-52df-95ee-85a7b7466da5
@@ -520,7 +521,7 @@ md"""
 
 # ╔═╡ 4d9c8bb0-8200-5b31-be63-9da7a4f51ab2
 md"""
-Este relatório segue o formato dos *notebooks*[^RLuis_notebooks] da unidade curricular. Documentação das bibliotecas Julia utilizadas: [PlutoUI](https://featured.plutojl.org/basic/plutoui.jl), [PlutoTeachingTools](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html). Os gráficos são SVG com JavaScript próprio, gerados pela função `figura` no fim do *notebook*, para serem interactivos também na página publicada.
+Este relatório segue o formato dos *notebooks*[^RLuis_notebooks] da unidade curricular. Documentação das bibliotecas Julia utilizadas: [PlutoUI](https://featured.plutojl.org/basic/plutoui.jl), [PlutoTeachingTools](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html), [PlutoPlotly](https://github.com/JuliaPluto/PlutoPlotly.jl).
 """
 
 # ╔═╡ 0f0f9b75-7d95-5799-be46-90220ee834c1
@@ -952,176 +953,45 @@ Ao retirar a carga (etapa 8), os compensadores continuaram por instantes sobreex
 A última manobra mostra o limite do compensador. Quando se desligou a única turbina activa, os três alternadores pararam: um compensador síncrono regula a tensão, mas não fornece a potência activa que mantém a frequência.
 """
 
-# ╔═╡ 5751bea0-1e4e-5ea7-bfcb-9be89d4737b5
-js_base = raw"""
-// Biblioteca mínima de gráficos interactivos em SVG (sem dependências externas)
-const NS = "http://www.w3.org/2000/svg"
-const svg = raiz.querySelector("svg"), dica = raiz.querySelector(".dica"), info = raiz.querySelector(".info")
-const num = (x, d = 2) => (Object.is(Math.round(x * 10 ** d), -0) ? 0 : x).toFixed(d).replace(".", ",").replace("-", "−")
-const el = (pai, tipo, at = {}, texto) => {
-	const e = document.createElementNS(NS, tipo)
-	for (const a in at) if (at[a] !== undefined) e.setAttribute(a, at[a])
-	if (texto !== undefined) e.textContent = texto
-	pai.appendChild(e)
-	return e
-}
-const texto = (pai, x, y, s, at = {}) => el(pai, "text", {x, y, "font-size": 13, fill: "black", "text-anchor": "middle", ...at}, s)
-const marca = (pai, forma, cor, x, y, tip) => {
-	const g = el(pai, "g", {"data-dica": tip})
-	if (tip) el(g, "circle", {cx: x, cy: y, r: 11, fill: "transparent"})
-	const pol = {losango: [[0, -5.5], [5, 0], [0, 5.5], [-5, 0]], triangulo: [[0, -5.5], [5.2, 4], [-5.2, 4]], quadrado: [[-4, -4], [4, -4], [4, 4], [-4, 4]]}[forma]
-	if (pol) el(g, "polygon", {points: pol.map(q => (x + q[0]) + "," + (y + q[1])).join(" "), fill: cor})
-	else el(g, "circle", {cx: x, cy: y, r: 4.5, fill: cor})
-}
-let nclip = 0
-// Painel com eixos. o: {x, y, w, h, xl, yl, xt, yt, tx, ty, titulo, abs}
-const painel = o => {
-	const X = v => o.x + (v - o.xl[0]) / (o.xl[1] - o.xl[0]) * o.w
-	const Y = v => o.y + o.h - (v - o.yl[0]) / (o.yl[1] - o.yl[0]) * o.h
-	const rot = v => String(+(o.abs ? Math.abs(v) : v).toFixed(2)).replace(".", ",").replace("-", "−")
-	const escala = (lim, p) => { const r = []; for (let v = Math.ceil(lim[0] / p - 1e-9) * p; v <= lim[1] + 1e-9; v += p) r.push(v); return r }
-	for (const v of escala(o.xl, o.xt)) {
-		el(svg, "line", {x1: X(v), x2: X(v), y1: o.y, y2: o.y + o.h, stroke: "#e4e4e4"})
-		texto(svg, X(v), o.y + o.h + 18, o.nomes ? o.nomes[v] ?? "" : rot(v))
-	}
-	for (const v of escala(o.yl, o.yt)) {
-		el(svg, "line", {x1: o.x, x2: o.x + o.w, y1: Y(v), y2: Y(v), stroke: "#e4e4e4"})
-		texto(svg, o.x - 8, Y(v) + 4, String(+v.toFixed(2)).replace(".", ",").replace("-", "−"), {"text-anchor": "end"})
-	}
-	if (o.titulo) texto(svg, o.x + o.w / 2, o.y - 11, o.titulo, {"font-size": 15})
-	texto(svg, o.x + o.w / 2, o.y + o.h + 38, o.tx, {"font-size": 14})
-	texto(svg, 0, 0, o.ty, {"font-size": 14, transform: "translate(" + (o.x - 44) + "," + (o.y + o.h / 2) + ") rotate(-90)"})
-	const id = "recorte-" + Math.random().toString(36).slice(2) + nclip++
-	el(el(svg, "clipPath", {id}), "rect", {x: o.x, y: o.y, width: o.w, height: o.h})
-	const dentro = el(svg, "g", {"clip-path": "url(#" + id + ")"})
-	el(svg, "rect", {x: o.x, y: o.y, width: o.w, height: o.h, fill: "none", stroke: "black"})
-	const cima = el(svg, "g")
-	const linha = (xs, ys, cor, at = {}) => {
-		let d = "", nova = true
-		xs.forEach((x, i) => { const y = ys[i]; if (y === null || !isFinite(y)) { nova = true; return } d += (nova ? "M" : "L") + X(x).toFixed(1) + "," + Y(y).toFixed(1); nova = false })
-		if (d) el(dentro, "path", {d, fill: "none", stroke: cor, "stroke-width": 2, ...at})
-	}
-	const ponto = (forma, cor, x, y, tip) => { if (x >= o.xl[0] && x <= o.xl[1] && y >= o.yl[0] && y <= o.yl[1]) marca(cima, forma, cor, X(x), Y(y), tip) }
-	const seta = (a, b, cor, tip, at = {}) => {
-		const x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]), c = Math.hypot(x2 - x1, y2 - y1)
-		if (c < 1) return
-		const ux = (x2 - x1) / c, uy = (y2 - y1) / c, t = Math.min(10, c), g = el(cima, "g", {"data-dica": tip})
-		el(g, "line", {x1, y1, x2, y2, stroke: "transparent", "stroke-width": 14})
-		el(g, "line", {x1, y1, x2: x2 - ux * t * .8, y2: y2 - uy * t * .8, stroke: cor, "stroke-width": 2.2, ...at})
-		el(g, "polygon", {points: [[x2, y2], [x2 - ux * t - uy * t * .4, y2 - uy * t + ux * t * .4], [x2 - ux * t + uy * t * .4, y2 - uy * t - ux * t * .4]].map(q => q.join(",")).join(" "), fill: cor})
-	}
-	return {X, Y, dentro, cima, linha, ponto, seta}
-}
-// Legenda (liga e desliga séries) e cursores
-const visivel = {}
-for (const b of raiz.querySelectorAll(".legenda button")) {
-	const s = D.legenda[b.dataset.i], a = el(b.querySelector("svg"), "g")
-	visivel[s.nome] = true
-	el(a, "line", {x1: 0, x2: 28, y1: 8, y2: 8, stroke: s.cor, "stroke-width": s.forma == "barra" ? 9 : 2, "stroke-dasharray": s.traco})
-	if (s.forma && s.forma != "barra") marca(a, s.forma, s.cor, 14, 8)
-	b.addEventListener("click", () => { const v = visivel[s.nome] = !visivel[s.nome]; b.setAttribute("aria-pressed", v); b.style.opacity = v ? 1 : .4; b.style.textDecoration = v ? "none" : "line-through"; actualizar() })
-}
-const cursores = [...raiz.querySelectorAll("input[type=range]")]
-const actualizar = () => {
-	const v = {}
-	for (const c of cursores) { v[c.name] = Number(c.value); c.nextElementSibling.textContent = num(v[c.name], Number(c.dataset.casas)) + " " + c.dataset.un }
-	dica.style.display = "none"
-	svg.replaceChildren()
-	info.textContent = desenhar(v) ?? ""
-}
-for (const c of cursores) c.addEventListener("input", actualizar)
-for (const b of raiz.querySelectorAll("button[data-valores]")) b.addEventListener("click", () => {
-	const val = JSON.parse(b.dataset.valores)
-	for (const c of cursores) if (c.name in val) c.value = val[c.name]
-	actualizar()
-})
-const mostrar = ev => {
-	const g = ev.target.closest("[data-dica]")
-	if (!g) { dica.style.display = "none"; return }
-	dica.textContent = g.dataset.dica
-	dica.style.display = "block"
-	const q = raiz.getBoundingClientRect(), x = ev.clientX - q.left, m = dica.offsetWidth
-	dica.style.left = Math.max(0, Math.min(x + 12, q.width - m)) + "px"
-	dica.style.top = (ev.clientY - q.top - dica.offsetHeight - 10) + "px"
-}
-svg.addEventListener("pointermove", mostrar)
-svg.addEventListener("pointerdown", mostrar)
-svg.addEventListener("pointerleave", ev => { if (ev.pointerType == "mouse") dica.style.display = "none" })
-""";
-
-# ╔═╡ a40805d9-77a3-55fe-a9e5-1d096b41d95d
+# ╔═╡ 2fdde39f-94d4-5dce-9108-8b8b83485805
 begin
-	# Conversão de dados Julia para JavaScript
-	js(x::Bool) = string(x)
-	js(x::Real) = isfinite(x) ? string(x) : "null"
-	js(x::AbstractString) = repr(x)
-	js(x::AbstractVector) = "[" * join(js.(x), ",") * "]"
-	js(x::NamedTuple) = "{" * join(["\"$(k)\":" * js(v) for (k, v) in pairs(x)], ",") * "}"
+	# Funções de apoio aos gráficos (PlutoPlotly)
 
-	# Figura interactiva: dados (NamedTuple) + função JavaScript `desenhar(cursores)`.
-	# É SVG com JavaScript próprio, por isso funciona também na página HTML estática.
-	function figura(dados, corpo; altura, rotulo, controles=[], botoes=[])
-		leg = haskey(dados, :legenda) ? dados.legenda : []
-		h_leg = join(["<button type='button' data-i='$(i-1)' aria-pressed='true' style='display:inline-flex; gap:6px; align-items:center; background:none; border:0; color:inherit; font:inherit; cursor:pointer; padding:4px'><svg width='28' height='16' aria-hidden='true'></svg>$(l.nome)</button>" for (i, l) in enumerate(leg)])
-		h_ctl = join(["<label style='display:flex; flex-wrap:wrap; flex:1 1 340px; gap:4px 10px; align-items:center'><span>$(c.nome)</span><input type='range' name='$(c.id)' min='$(c.min)' max='$(c.max)' step='$(c.passo)' value='$(c.ini)' data-casas='$(c.casas)' data-un='$(c.un)' style='flex:1 1 130px; min-width:110px'><output style='min-width:4.6em; font-weight:bold; font-variant-numeric:tabular-nums'></output></label>" for c in controles])
-		h_bot = join(["<button type='button' data-valores='$(js(v))'>$(t)</button>" for (t, v) in botoes])
-		return HTML("<div class='fig-int' style='position:relative; max-width:820px; margin:auto; font-family:system-ui; text-align:left'><div style='overflow-x:auto; background:white'><svg viewBox='0 0 820 $(altura)' style='width:100%; min-width:600px; height:auto; display:block' role='img' aria-label='$(rotulo)'></svg></div><div class='legenda' style='display:flex; flex-wrap:wrap; gap:0 12px; justify-content:center'>$(h_leg)</div><div style='display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center'>$(h_ctl)$(h_bot)</div><div class='info' style='margin-top:6px; font-variant-numeric:tabular-nums'></div><div class='dica' style='display:none; position:absolute; z-index:5; pointer-events:none; max-width:320px; background:#222; color:white; font-size:13px; padding:5px 8px; border-radius:4px'></div></div><script>\nconst raiz = currentScript.parentElement.querySelector('.fig-int')\nconst D = $(js(dados))\n" * js_base * corpo * "\nactualizar()\n</script>")
+	# Índices das séries que um cursor altera. O PlutoPlotly converte vectores de números para um formato
+	# que o Plotly não aceita como lista de séries; este tipo mantém-nos como inteiros.
+	struct IndicesSeries
+		i::Vector{Int}
 	end
-end;
+	PlutoPlotly.PlotlyBase.JSON.lower(s::IndicesSeries) = s.i
 
-# ╔═╡ 656465d5-8124-5c20-9745-26b03d1e9ea3
-figura((P=P_q, Q=Q_q, Iexc=Iexc_q, I=I_q, modo=modo_q), raw"""
-const desenhar = () => {
-	const p = painel({x: 160, y: 34, w: 500, h: 500, xl: [-1.7, 1.7], yl: [-1.7, 1.7], xt: 0.5, yt: 0.5, tx: "Q (kvar)", ty: "P (kW)", titulo: "Diagrama P–Q"})
-	p.linha([-1.7, 1.7], [0, 0], "black", {"stroke-width": 1}); p.linha([0, 0], [-1.7, 1.7], "black", {"stroke-width": 1})
-	for (const [q, y, a, b] of [[1, 1.5, "I: alternador", "sobreexcitado"], [-1, 1.5, "II: alternador", "subexcitado"], [-1, -1.42, "III: motor", "subexcitado"], [1, -1.42, "IV: motor", "sobreexcitado"]]) {
-		texto(p.dentro, p.X(q), p.Y(y), a, {fill: "#555"}); texto(p.dentro, p.X(q), p.Y(y) + 15, b, {fill: "#555"})
-	}
-	D.P.forEach((P, i) => {
-		p.linha([0, D.Q[i]], [0, P], "gray", {"stroke-width": 1, "stroke-dasharray": "2 3"})
-		texto(p.cima, p.X(D.Q[i]) + 14, p.Y(P) - 10, i, {"font-size": 15})
-		p.ponto("circulo", "#009AFA", D.Q[i], P, "Ponto " + i + ": " + D.modo[i] + " | P = " + num(P, 0) + " kW | Q = " + num(D.Q[i], 0) + " kvar | I = " + num(D.I[i]) + " A | I_exc = " + num(D.Iexc[i], 3) + " A")
-	})
-}
-"""; altura=585, rotulo="Diagrama P-Q com os nove pontos de funcionamento")
+	eixo(t, lim; kw...) = attr(; title=t, range=lim, showline=true, mirror=true, linecolor="black", gridcolor="#e4e4e4", ticks="outside", zeroline=false, kw...)
 
-# ╔═╡ 9a1a551b-da35-5b3a-881d-edda205c57dc
-begin
-	# Diagrama vectorial (convenção de gerador), à escala; a corrente é multiplicada por K
-	js_vectores = raw"""
-const vectores = (o, P, Q, K) => {
-	const h = o.w * (o.yl[1] - o.yl[0]) / (o.xl[1] - o.xl[0])
-	const p = painel({...o, h, xt: 100, yt: 50, tx: "Re (V)", ty: "Im (V)"})
-	const Ia = P * 1000 / (3 * D.U), Ir = -Q * 1000 / (3 * D.U), E = [D.U - D.Xs * Ir, D.Xs * Ia]
-	const mod = Math.hypot(...E), del = Math.atan2(E[1], E[0]) * 180 / Math.PI, I = Math.hypot(Ia, Ir)
-	const fi = I < 1e-9 ? 0 : Math.atan2(Ir, Ia) * 180 / Math.PI
-	const col = Math.abs(P) < 1e-9
-	if (visivel["E₀"]) p.seta([0, 0], E, "green", "E₀ = " + num(mod, 0) + " V, δ = " + num(del, 1) + "°", col ? {"stroke-width": 7, opacity: .4} : {})
-	if (visivel["U"]) p.seta([0, 0], [D.U, 0], "blue", "U = " + num(D.U, 0) + " V")
-	if (visivel["jXₛI"]) p.seta([D.U, 0], E, "purple", "XₛI = " + num(D.Xs * I, 0) + " V")
-	if (visivel["I"]) p.seta([0, 0], [K * Ia, K * Ir], "red", "I = " + num(I) + " A, ângulo " + num(fi, 0) + "° (× " + K + " no desenho)")
-	return del
-}
-"""
-	# Dois alternadores em paralelo: a, b são as ordenadas em vazio [alt. 1, alt. 2] antes e depois
-	js_casa = raw"""
-const casa = (o, a, b, s, Xa, Xb, g, ux, uy) => {
-	const p = painel({...o, y: 34, w: 335, h: 320, xl: [-o.xm, o.xm], xt: 1, abs: true})
-	p.linha([0, 0], o.yl, "black", {"stroke-width": 1})
-	let y0
-	for (const [v, X, nome, at, cor] of [[a, Xa, "antes", {"stroke-dasharray": "6 4"}, "gray"], [b, Xb, "depois", {}, "black"]]) {
-		const y = (v[0] + v[1] - s * X) / 2, x1 = (v[0] - y) / s, x2 = (v[1] - y) / s
-		if (nome == "antes") y0 = y
-		if (!visivel[nome]) continue
-		p.linha([0, o.xm], [v[0], v[0] - s * o.xm], "#009AFA", at)
-		p.linha([0, -o.xm], [v[1], v[1] - s * o.xm], "#E36F47", at)
-		p.linha([-x2, x1], [y, y], cor, {...at, "stroke-width": 1.3})
-		p.ponto("circulo", cor, x1, y, "Alternador 1, " + nome + ": " + g + " = " + num(x1, 1) + ux + ", " + num(y, uy == " V" ? 0 : 2) + uy)
-		p.ponto("circulo", cor, -x2, y, "Alternador 2, " + nome + ": " + g + " = " + num(x2, 1) + ux + ", " + num(y, uy == " V" ? 0 : 2) + uy)
-	}
-	return y0
-}
-"""
+	function moldura(; altura, titulo="", sliders=[], kw...)
+		Layout(; height=altura, title=attr(text=titulo, x=0.5, font_size=16), sliders=sliders, separators=",.", hovermode="closest",
+			paper_bgcolor="white", plot_bgcolor="white", font=attr(color="black", size=12),
+			legend=(titulo == "" ? attr(orientation="h", x=0.5, xanchor="center", y=1 - 30 / altura, yanchor="top", yref="container") :
+				attr(orientation="h", x=0.5, xanchor="center", y=1, yanchor="bottom", bgcolor="rgba(0,0,0,0)")),
+			margin=attr(l=65, r=20, t=90, b=60 + 85 * length(sliders)), kw...)
+	end
+
+	ref(letra, i) = i == 1 ? letra : "$letra$i"     # nome dos eixos do painel i
+
+	titulo_painel(x, y, t) = attr(x=x, y=y, text=t, xref="paper", yref="paper", xanchor="center", yanchor="bottom", showarrow=false, font=attr(size=13))
+
+	# Cursor do Plotly: `accao(v)` devolve o que muda no gráfico em cada posição. As posições
+	# são todas calculadas em Julia, por isso o cursor funciona também na página HTML estática.
+	function cursor(accao, vals, ini; nome, un="", casas=1, metodo="restyle", linha=1, x=0, len=1)
+		attr(active=argmin(abs.(collect(vals) .- ini)) - 1, x=x, len=len, y=0, yanchor="top", pad=attr(t=55 + 85 * (linha - 1), b=5),
+			currentvalue=attr(prefix=nome * ": ", suffix=" " * un, font=attr(size=14)), transition=attr(duration=0),
+			steps=[(a = accao(v); attr(label=vg(Float64(v), casas), method=metodo, args=Any[a[1:end-1]..., IndicesSeries(a[end])])) for v in vals])
+	end
+
+	simbolos = Dict("circulo" => "circle", "quadrado" => "square", "losango" => "diamond", "triangulo" => "triangle-up")
+	marca(s) = attr(color=s.cor, symbol=simbolos[s.forma], size=8)
+	linha_mordey(s; k=1) = scatter(x=s.x .* (s.aj ? k : 1), y=s.y, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
+		hovertemplate="I_exc = %{x:.0f} mA<br>I = %{y:.1f} A")
+	nominal(xmax) = scatter(x=[0, xmax], y=[12, 12], mode="lines", name="I nominal", line=attr(color="gray", dash="dash", width=1), hoverinfo="skip")
+	ks_cursor = 1:0.05:3.5
 end;
 
 # ╔═╡ 502cff79-e3ea-5e47-bd59-37666daa111e
@@ -1186,6 +1056,13 @@ O desvio deve-se provavelmente a um erro no ensaio ou no registo dos dados, por 
 
 # ╔═╡ 4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
 begin
+	# I (A) previsto para P (kW) e Iexc (A); NaN para lá do limite de estabilidade do modelo
+	function I_teo(P, x)
+		E = E0_ref(x)
+		s = Xs * P * 1000 / (3 * U_f * E)
+		(E <= 0 || s > 1) && return NaN
+		return hypot(P * 1000 / (3U_f), (E * √(1 - s^2) - U_f) / Xs)
+	end
 	# Excitação óptima (Q = 0): E₀² = U² + (Xs·I)²
 	function iexc_opt(P)
 		E = hypot(U_f, Xs * P * 1000 / (3U_f))
@@ -1255,165 +1132,233 @@ begin
 		serie("P = 1,5 kW", cores[2], "quadrado", false, 1.5, vcat(reverse(ix_m1s), ix_m1e[2:end]), vcat(reverse(I_m1s), I_m1e[2:end]), ramos(I_m1s, I_m1e[2:end])),
 		serie("P = 3 kW", cores[3], "losango", true, 3.0, vcat(reverse(ix_m3s), ix_m3e), vcat(reverse(I_m3s), I_m3e), ramos(I_m3s, I_m3e)),
 		serie("P = 4,5 kW", cores[4], "triangulo", true, 4.5, vcat(reverse(ix_m4s), ix_m4e), vcat(reverse(I_m4s), I_m4e), ramos(I_m4s, I_m4e))]
-	leg_mordey = [(nome=s.nome, cor=s.cor, forma=s.forma) for s in series_mordey]
-	leg_mordey_pts = leg_mordey
-	leg_nominal = [(nome="I nominal", cor="gray", traco="6 4")]
-	leg_vectores = [(nome="E₀", cor="green"), (nome="U", cor="blue"), (nome="jXₛI", cor="purple"), (nome="I", cor="red")]
-	leg_casa = [(nome="antes", cor="gray", traco="6 4"), (nome="depois", cor="black")]
-	ctl_k(k) = (id="k", nome="Factor sobre I_exc (3 e 4,5 kW)", min=1, max=3.5, passo=0.05, ini=k, casas=2, un="")
-	botoes_k(k) = ["Valores registados" => (k=1,), "Mais plausível ($(vg(k)))" => (k=k,)]
 end;
 
 # ╔═╡ 8a772397-afa5-582c-84f8-4e15241f4333
-figura((series=series_mordey, legenda=vcat(leg_mordey, leg_nominal)), raw"""
-const desenhar = () => {
-	const p = painel({x: 62, y: 34, w: 740, h: 350, xl: [0, 2150], yl: [0, 13], xt: 500, yt: 2, tx: "I_exc registada (mA)", ty: "I (A)", titulo: "Curvas de Mordey: valores registados"})
-	if (visivel["I nominal"]) p.linha([0, 2150], [12, 12], "gray", {"stroke-dasharray": "6 4", "stroke-width": 1})
-	for (const s of D.series) if (visivel[s.nome]) {
-		p.linha(s.x, s.y, s.cor)
-		s.x.forEach((x, i) => p.ponto(s.forma, s.cor, x, s.y[i], s.nome + " | I_exc = " + x + " mA | I = " + num(s.y[i], 1) + " A"))
-	}
-}
-"""; altura=430, rotulo="Curvas de Mordey com os valores registados")
+plot(vcat([linha_mordey(s) for s in series_mordey], nominal(2150)),
+	moldura(altura=470, titulo="Curvas de Mordey: valores registados", xaxis=eixo("I_exc registada (mA)", [0, 2150]), yaxis=eixo("I (A)", [0, 13])))
 
-# ╔═╡ f346d016-0cd1-57a6-8ff1-6de423fba610
-figura((Xs=Xs, U=U_f, legenda=leg_vectores), js_vectores * raw"""
-const desenhar = v => {
-	const c = [["Ponto 8: alternador subexcitado", v.P, -v.Q], ["Ponto 5: alternador sobreexcitado", v.P, v.Q], ["Ponto 7: motor subexcitado", -v.P, -v.Q], ["Ponto 6: motor sobreexcitado", -v.P, v.Q]]
-	c.forEach(([t, P, Q], i) => vectores({x: 58 + 405 * (i % 2), y: 34 + 280 * Math.floor(i / 2), w: 340, xl: [-120, 320], yl: [-120, 120], titulo: t}, P, Q, 30))
-}
-"""; altura=560, rotulo="Diagramas vectoriais nos quatro quadrantes", controles=[
-	(id="P", nome="|P|", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kW"),
-	(id="Q", nome="|Q|", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=1, Q=1)])
-
-# ╔═╡ 4f33c3b2-f236-530c-8d67-242388049622
-figura((Xs=Xs, U=U_f, legenda=leg_vectores), js_vectores * raw"""
-const desenhar = v => {
-	const c = [["Ponto 4: alternador, cos φ = 1", v.P, 0], ["Ponto 3: motor, cos φ = 1", -v.P, 0], ["Ponto 2: compensador subexcitado", 0, -v.Q], ["Ponto 1: compensador sobreexcitado", 0, v.Q]]
-	c.forEach(([t, P, Q], i) => vectores({x: 58 + 405 * (i % 2), y: 34 + 280 * Math.floor(i / 2), w: 340, xl: [-120, 320], yl: [-120, 120], titulo: t}, P, Q, 30))
-}
-"""; altura=560, rotulo="Diagramas vectoriais com factor de potência unitário e como compensador", controles=[
-	(id="P", nome="|P| (pontos 3 e 4)", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kW"),
-	(id="Q", nome="|Q| (pontos 1 e 2)", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=1, Q=1)])
+# ╔═╡ 656465d5-8124-5c20-9745-26b03d1e9ea3
+let
+	raios = [scatter(x=[0, Q_q[k]], y=[0, P_q[k]], mode="lines", line=attr(color="gray", width=1, dash="dot"), hoverinfo="skip", showlegend=false) for k in 2:9]
+	pontos = scatter(x=Q_q, y=P_q, mode="markers+text", text=string.(0:8), textposition="top right", textfont=attr(size=15), showlegend=false,
+		marker=attr(color=cores[1], size=11),
+		hovertext=["Ponto $(k-1): $(modo_q[k])<br>I = $(vg(I_q[k])) A; I_exc = $(vg(Iexc_q[k])) A" for k in 1:9],
+		hovertemplate="%{hovertext}<br>P = %{y} kW; Q = %{x} kvar<extra></extra>")
+	nota(x, y, t) = attr(x=x, y=y, text=t, showarrow=false, font=attr(color="gray", size=12))
+	plot(vcat(raios, pontos), moldura(altura=580, titulo="Diagrama P–Q",
+		xaxis=eixo("Q (kvar)", [-1.7, 1.7]; dtick=0.5, zeroline=true, zerolinecolor="black", zerolinewidth=1, constrain="domain"),
+		yaxis=eixo("P (kW)", [-1.7, 1.7]; zeroline=true, zerolinecolor="black", zerolinewidth=1, scaleanchor="x", constrain="domain"),
+		annotations=[nota(1, 1.5, "I: alternador<br>sobreexcitado"), nota(-1, 1.5, "II: alternador<br>subexcitado"),
+			nota(-1, -1.5, "III: motor<br>subexcitado"), nota(1, -1.5, "IV: motor<br>sobreexcitado")]))
+end
 
 # ╔═╡ d044bf67-b9be-523c-a3f0-c204d4040eb5
-figura((series=series_mordey, c=c_ref, legenda=vcat(leg_mordey_pts, [(nome="ajuste (0 e 1,5 kW)", cor="black", traco="6 4")])), raw"""
-const desenhar = v => {
-	const E = x => D.c[0] + D.c[1] * x + D.c[2] * x ** 2 + D.c[3] * x ** 3
-	const xs = Array.from({length: 106}, (_, i) => i / 50)
-	let s2 = 0, n = 0
-	;[[1, 62, "Valores registados"], [v.k, 470, "3 e 4,5 kW multiplicados por " + num(v.k)]].forEach(([k, x0, t], j) => {
-		const p = painel({x: x0, y: 34, w: 335, h: 330, xl: [0, 2.1], yl: [0, 520], xt: 0.5, yt: 100, tx: "I_exc (A)", ty: "E₀ (V/fase)", titulo: t})
-		if (visivel["ajuste (0 e 1,5 kW)"]) p.linha(xs, xs.map(E), "black", {"stroke-dasharray": "6 4", "stroke-width": 1.5})
-		for (const s of D.series) s.x.forEach((x, i) => {
-			const xk = x / 1000 * (s.aj ? k : 1)
-			if (j && s.aj) { s2 += (E(xk) - s.E[i]) ** 2; n++ }
-			if (visivel[s.nome]) p.ponto(s.forma, s.cor, xk, s.E[i], s.nome + " | I_exc = " + num(xk, 3) + " A | E₀ = " + num(s.E[i], 0) + " V")
-		})
-	})
-	return "Desvio eficaz das séries de 3 e 4,5 kW em relação ao ajuste: " + num(Math.sqrt(s2 / n), 0) + " V."
-}
-"""; altura=410, rotulo="Força electromotriz em função da excitação", controles=[ctl_k(k_exc)], botoes=botoes_k(k_exc))
+let
+	xs = 0:0.02:2.1
+	ajuste(i) = scatter(x=xs, y=E0_ref.(xs), mode="lines", name="ajuste (0 e 1,5 kW)", line=attr(color="black", width=1.5, dash="dash"), hoverinfo="skip", legendgroup="ajuste", showlegend=(i == 1), xaxis=ref("x", i), yaxis=ref("y", i))
+	pts(s, i, k) = scatter(x=s.x ./ 1000 .* (s.aj ? k : 1), y=s.E, mode="markers", name=s.nome, legendgroup=s.nome, showlegend=(i == 1), marker=marca(s), xaxis=ref("x", i), yaxis=ref("y", i),
+		hovertemplate="I_exc = %{x:.3f} A<br>E₀ = %{y:.0f} V")
+	tr = vcat(ajuste(1), [pts(s, 1, 1) for s in series_mordey], ajuste(2), [pts(s, 2, k_exc) for s in series_mordey])
+	aj = series_mordey[3:4]
+	desvio(k) = √(sum(sum((E0_ref.(k .* s.x ./ 1000) .- s.E).^2) for s in aj) / sum(length(s.x) for s in aj))
+	titulo(k) = "3 e 4,5 kW multiplicados por $(vg(k, 2)) (desvio: $(vg(desvio(k), 0)) V)"
+	c = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2, metodo="update") do k
+		[attr(x=[k .* s.x ./ 1000 for s in aj]), Dict("annotations[1].text" => titulo(k)), [8, 9]]
+	end
+	plot(tr, moldura(altura=560, sliders=[c],
+		xaxis=eixo("I_exc (A)", [0, 2.1]; domain=[0, 0.45]), yaxis=eixo("E₀ (V/fase)", [0, 520]),
+		xaxis2=eixo("I_exc (A)", [0, 2.1]; domain=[0.55, 1], anchor="y2"), yaxis2=eixo("E₀ (V/fase)", [0, 520]; anchor="x2"),
+		annotations=[titulo_painel(0.225, 1, "Valores registados"), titulo_painel(0.775, 1, titulo(k_exc))]))
+end
 
 # ╔═╡ 28453912-a502-5919-b387-0df20bbd3843
-figura((series=series_mordey, v3=(ix_m3s[1] + ix_m3e[1]) / 2, v4=(ix_m4s[1] + ix_m4e[1]) / 2, v1=ix_m1s[1], legenda=vcat(leg_mordey, leg_nominal)), raw"""
-const desenhar = v => {
-	const p = painel({x: 62, y: 34, w: 740, h: 350, xl: [0, 2700], yl: [0, 13], xt: 500, yt: 2, tx: "I_exc (mA)", ty: "I (A)", titulo: "Curvas de Mordey com I_exc ajustada"})
-	if (visivel["I nominal"]) p.linha([0, 2700], [12, 12], "gray", {"stroke-dasharray": "6 4", "stroke-width": 1})
-	for (const s of D.series) if (visivel[s.nome]) {
-		const xs = s.x.map(x => x * (s.aj ? v.k : 1))
-		p.linha(xs, s.y, s.cor)
-		xs.forEach((x, i) => p.ponto(s.forma, s.cor, x, s.y[i], s.nome + " | I_exc = " + num(x, 0) + " mA" + (s.aj ? " (registado: " + s.x[i] + ")" : "") + " | I = " + num(s.y[i], 1) + " A"))
-	}
-	return "I_exc no vértice: " + D.v1 + " mA a 1,5 kW; " + num(D.v3 * v.k, 0) + " mA a 3 kW; " + num(D.v4 * v.k, 0) + " mA a 4,5 kW."
-}
-"""; altura=430, rotulo="Curvas de Mordey com a corrente de excitação ajustável", controles=[ctl_k(k_exc)], botoes=botoes_k(k_exc))
+let
+	v3, v4 = (ix_m3s[1] + ix_m3e[1]) / 2, (ix_m4s[1] + ix_m4e[1]) / 2
+	titulo(k) = "Curvas de Mordey com I_exc ajustada<br><sup>I_exc no vértice: $(ix_m1s[1]) mA a 1,5 kW; $(vg(k * v3, 0)) mA a 3 kW; $(vg(k * v4, 0)) mA a 4,5 kW</sup>"
+	c = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2, metodo="update") do k
+		[attr(x=[k .* s.x for s in series_mordey[3:4]]), Dict("title.text" => titulo(k)), [2, 3]]
+	end
+	plot(vcat([linha_mordey(s; k=k_exc) for s in series_mordey], nominal(2700)),
+		moldura(altura=580, titulo=titulo(k_exc), sliders=[c], xaxis=eixo("I_exc (mA)", [0, 2700]), yaxis=eixo("I (A)", [0, 13])))
+end
 
 # ╔═╡ f1eff95d-51a3-5647-80d6-18f104317b48
-figura((series=series_mordey, c=c_ref, Xs=Xs, U=U_f, xo=x_opt, Io=I_opt, legenda=vcat(leg_mordey_pts, [(nome="excitação óptima", cor="black", traco="6 4")], leg_nominal)), raw"""
-const teo = (P, x) => {
-	const E = D.c[0] + D.c[1] * x + D.c[2] * x ** 2 + D.c[3] * x ** 3, sd = D.Xs * P * 1000 / (3 * D.U * E)
-	return E <= 0 || sd > 1 ? NaN : Math.hypot(P * 1000 / (3 * D.U), (E * Math.sqrt(1 - sd * sd) - D.U) / D.Xs)
-}
-const xs = Array.from({length: 1051}, (_, i) => i / 500)
-const desenhar = v => {
-	const p = painel({x: 62, y: 34, w: 740, h: 370, xl: [0, 2.15], yl: [0, 13], xt: 0.5, yt: 2, tx: "I_exc (A)", ty: "I (A)", titulo: "Curvas de Mordey: medidas e previstas"})
-	if (visivel["I nominal"]) p.linha([0, 2.15], [12, 12], "gray", {"stroke-dasharray": "2 3", "stroke-width": 1})
-	if (visivel["excitação óptima"]) p.linha(D.xo, D.Io, "black", {"stroke-dasharray": "6 4", "stroke-width": 1.5})
-	if (v.P > 0) p.linha(xs, xs.map(x => teo(v.P, x)), "#444", {"stroke-width": 3})
-	for (const s of D.series) if (visivel[s.nome]) {
-		p.linha(xs, xs.map(x => teo(s.P, x)), s.cor, {"stroke-width": 1.5})
-		s.x.forEach((x, i) => { const xk = x / 1000 * (s.aj ? v.k : 1); p.ponto(s.forma, s.cor, xk, s.y[i], s.nome + " | I_exc = " + num(xk, 3) + " A | I medida = " + num(s.y[i], 1) + " A | I prevista = " + (isNaN(teo(s.P, xk)) ? "fora do limite do modelo" : num(teo(s.P, xk), 1) + " A")) })
-	}
-	return v.P > 0 ? "Curva adicional (cinzento): previsão do modelo para " + num(v.P, 1) + " kW; corrente mínima " + num(v.P * 1000 / (3 * D.U), 1) + " A." : ""
-}
-"""; altura=450, rotulo="Curvas de Mordey medidas e previstas", controles=[ctl_k(k_exc), (id="P", nome="Curva adicional, P", min=0, max=7, passo=0.5, ini=0, casas=1, un="kW")], botoes=botoes_k(k_exc))
+let
+	xs = collect(0:0.005:2.1)
+	teo = [scatter(x=xs, y=I_teo.(s.P, xs), mode="lines", line=attr(color=s.cor, width=1.5), legendgroup=s.nome, showlegend=false, hoverinfo="skip") for s in series_mordey]
+	pts = [scatter(x=s.x ./ 1000 .* (s.aj ? k_exc : 1), y=s.y, mode="markers", name=s.nome, legendgroup=s.nome, marker=marca(s),
+		hovertemplate="I_exc = %{x:.3f} A<br>I medida = %{y:.1f} A") for s in series_mordey]
+	opt = scatter(x=x_opt, y=I_opt, mode="lines", name="excitação óptima", line=attr(color="black", dash="dash", width=1.5), hoverinfo="skip")
+	extra = scatter(x=xs, y=fill(NaN, length(xs)), mode="lines", name="curva adicional", line=attr(color="#444", width=3), hovertemplate="I_exc = %{x:.2f} A<br>I prevista = %{y:.1f} A")
+	c1 = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2) do k
+		[attr(x=[k .* s.x ./ 1000 for s in series_mordey[3:4]]), [6, 7]]
+	end
+	c2 = cursor(0:0.5:7, 0; nome="Curva adicional, P", un="kW", casas=1, linha=2) do P
+		[attr(y=[P == 0 ? fill(NaN, length(xs)) : I_teo.(P, xs)]), [10]]
+	end
+	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=690, titulo="Curvas de Mordey: medidas e previstas", sliders=[c1, c2],
+		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("I (A)", [0, 13])))
+end
 
 # ╔═╡ 43219c17-798f-5b9d-b44d-4839af88ff2d
-figura((series=series_mordey, legenda=leg_mordey), raw"""
-const desenhar = v => {
-	const p = painel({x: 62, y: 34, w: 740, h: 350, xl: [0, 2.15], yl: [-8.5, 8.5], xt: 0.5, yt: 2, tx: "I_exc (A)", ty: "Q (kvar)", titulo: "Potência reactiva ao longo das curvas V"})
-	p.linha([0, 2.15], [0, 0], "black", {"stroke-width": 1})
-	for (const s of D.series) if (visivel[s.nome]) {
-		const xs = s.x.map(x => x / 1000 * (s.aj ? v.k : 1))
-		p.linha(xs, s.Q, s.cor)
-		xs.forEach((x, i) => p.ponto(s.forma, s.cor, x, s.Q[i], s.nome + " | I_exc = " + num(x, 3) + " A | Q = " + num(s.Q[i]) + " kvar | S = " + num(Math.sqrt(3) * 0.4 * s.y[i]) + " kVA"))
-	}
-}
-"""; altura=430, rotulo="Potência reactiva em função da excitação", controles=[ctl_k(k_exc)], botoes=botoes_k(k_exc))
-
-# ╔═╡ 9c419827-dbc1-520e-a383-379bc4ba5746
-figura((Xs=Xs, U=U_f, I=I_m1s, sub=ix_m1s, sobre=ix_m1e, legenda=leg_vectores), js_vectores * raw"""
-const desenhar = v => {
-	const i = D.I.indexOf(v.I), Q = Math.sqrt((Math.sqrt(3) * 0.4 * v.I) ** 2 - 1.5 ** 2)
-	const c = [["Subexcitado, " + D.sub[i] + " mA", -Q], ["Óptimo, " + D.sub[0] + " mA", 0], ["Sobreexcitado, " + D.sobre[i] + " mA", Q]]
-	const d = c.map(([t, q], j) => vectores({x: 130, y: 34 + 285 * j, w: 560, xl: [-20, 410], yl: [-82, 82], titulo: t}, 1.5, q, 10))
-	return "Com I = " + v.I + " A: δ = " + num(d[0], 0) + "° no ponto subexcitado, " + num(d[1], 0) + "° no óptimo e " + num(d[2], 0) + "° no sobreexcitado."
-}
-"""; altura=865, rotulo="Diagramas vectoriais em três pontos da curva de 1,5 kW", controles=[(id="I", nome="Corrente nos pontos sub e sobreexcitado", min=3, max=8, passo=1, ini=4, casas=0, un="A")], botoes=["Repor 4 A" => (I=4,)])
+let
+	tr = [scatter(x=s.x ./ 1000 .* (s.aj ? k_exc : 1), y=s.Q, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
+		customdata=√3 .* U_N .* s.y ./ 1000, hovertemplate="I_exc = %{x:.3f} A<br>Q = %{y:.2f} kvar<br>S = %{customdata:.2f} kVA") for s in series_mordey]
+	c = cursor(ks_cursor, k_exc; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2) do k
+		[attr(x=[k .* s.x ./ 1000 for s in series_mordey[3:4]]), [2, 3]]
+	end
+	plot(tr, moldura(altura=570, titulo="Potência reactiva ao longo das curvas V", sliders=[c],
+		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("Q (kvar)", [-8.5, 8.5]; zeroline=true, zerolinecolor="black", zerolinewidth=1)))
+end
 
 # ╔═╡ d2f8931d-8521-5d75-b9a3-ba2589326359
-figura((etapa=etapa, P=[P_b3, P_b5, P_bx], Q=[Q_b3, Q_b5, Q_bx], Pc=P_c, Qc=Q_c, legenda=[(nome="bancada 3", cor=cores[1], forma="barra"), (nome="bancada 5", cor=cores[2], forma="barra"), (nome="3.ª bancada (calculada)", cor=cores[3], forma="barra"), (nome="carga", cor="black")]), raw"""
-const desenhar = () => {
-	for (const [y0, dados, carga, yl, yt, ty, t, un] of [[34, D.P, D.Pc, [-1.3, 7.5], 2, "P (kW)", "Potência activa", " kW"], [350, D.Q, D.Qc, [-3, 3.5], 1, "Q (kvar)", "Potência reactiva", " kvar"]]) {
-		const p = painel({x: 62, y: y0, w: 740, h: 230, xl: [0.4, 9.6], yl, xt: 1, yt, tx: "Etapa", ty, titulo: t})
-		p.linha([0.4, 9.6], [0, 0], "black", {"stroke-width": 1})
-		dados.forEach((d, j) => { const s = D.legenda[j]; if (visivel[s.nome]) d.forEach((v, i) => {
-			const g = el(p.cima, "g", {"data-dica": D.etapa[i] + " | " + s.nome + ": " + num(v) + un}), x = p.X(i + 1 + 0.27 * (j - 1)) - 10
-			el(g, "rect", {x, y: Math.min(p.Y(v), p.Y(0)) - 5, width: 20, height: Math.abs(p.Y(v) - p.Y(0)) + 10, fill: "transparent"})
-			el(g, "rect", {x, y: Math.min(p.Y(v), p.Y(0)), width: 20, height: Math.abs(p.Y(v) - p.Y(0)), fill: s.cor})
-		}) })
-		if (visivel["carga"]) carga.forEach((v, i) => p.linha([i + 0.58, i + 1.42], [v, v], "black", {"stroke-width": 2.5}))
-	}
-}
-"""; altura=625, rotulo="Repartição das potências pelas três bancadas")
+let
+	nomes = ["bancada 3", "bancada 5", "3.ª bancada (calculada)"]
+	barras(vals, i, un) = [bar(x=1:9, y=v, name=nomes[j], legendgroup=nomes[j], showlegend=(i == 1), marker_color=cores[j], xaxis=ref("x", i), yaxis=ref("y", i),
+		hovertext=etapa, hovertemplate="%{hovertext}<br>%{y:.2f} $un") for (j, v) in enumerate(vals)]
+	carga(v, i) = scatter(x=reduce(vcat, [[k - 0.42, k + 0.42, NaN] for k in 1:9]), y=reduce(vcat, [[c, c, NaN] for c in v]), mode="lines", name="carga", legendgroup="carga",
+		showlegend=(i == 1), line=attr(color="black", width=2.5), xaxis=ref("x", i), yaxis=ref("y", i), hovertemplate="%{y:.1f}")
+	ex(i) = eixo("Etapa", [0.4, 9.6]; dtick=1, anchor=ref("y", i))
+	plot(vcat(barras([P_b3, P_b5, P_bx], 1, "kW"), carga(P_c, 1), barras([Q_b3, Q_b5, Q_bx], 2, "kvar"), carga(Q_c, 2)),
+		moldura(altura=680, barmode="group", xaxis=ex(1), xaxis2=ex(2),
+			yaxis=eixo("P (kW)", [-1.3, 7.5]; domain=[0.58, 1], anchor="x", zeroline=true, zerolinecolor="black", zerolinewidth=1),
+			yaxis2=eixo("Q (kvar)", [-3, 3.5]; domain=[0, 0.42], anchor="x2", zeroline=true, zerolinecolor="black", zerolinewidth=1),
+			annotations=[titulo_painel(0.5, 1, "Potência activa"), titulo_painel(0.5, 0.42, "Potência reactiva")]))
+end
+
+# ╔═╡ 007d1792-2d79-5054-8910-dffc21cf09ba
+begin
+	# Dois alternadores em paralelo. f(P) e u(Q) devolvem as ordenadas em vazio (alt. 1, alt. 2) antes e depois, e a carga total
+	function casa(a, b, X, s, xm, i, un)
+		tr = GenericTrace[]
+		for (o, nome, cor, traco) in ((a, "antes", "gray", "dash"), (b, "depois", "black", "solid"))
+			y = (o[1] + o[2] - s * X) / 2
+			x1, x2 = (o[1] - y) / s, (o[2] - y) / s
+			comum = (; legendgroup=nome, xaxis=ref("x", i), yaxis=ref("y", i))
+			push!(tr, scatter(; x=[0, xm], y=[o[1], o[1] - s * xm], mode="lines", line=attr(color=cores[1], dash=traco), showlegend=false, hoverinfo="skip", comum...))
+			push!(tr, scatter(; x=[0, -xm], y=[o[2], o[2] - s * xm], mode="lines", line=attr(color=cores[2], dash=traco), showlegend=false, hoverinfo="skip", comum...))
+			push!(tr, scatter(; x=[-x2, x1], y=[y, y], mode="lines+markers", name=nome, showlegend=(i == 1), line=attr(color=cor, dash=traco, width=1.3), marker=attr(color=cor, size=9),
+				hovertext=["alternador 2: ", "alternador 1: "] .* [vg(x2, 2), vg(x1, 2)] .* " " .* un[1], hovertemplate="%{hovertext}<br>%{y:.2f} $(un[2])", comum...))
+		end
+		return tr
+	end
+
+	function paralelo(f, u, tf, tu; P0, Q0, Ps, Qs, nP, nQ, yf)
+		pf(P) = casa(f(P)..., s_f, 6, 1, ("kW", "Hz"))
+		pu(Q) = casa(u(Q)..., s_u, 4, 2, ("kvar", "V"))
+		muda(tr, n, t, idx) = [attr(x=[c[:x] for c in tr], y=[c[:y] for c in tr], hovertext=[something(get(c.fields, :hovertext, nothing), "") for c in tr]), Dict("annotations[$n].text" => t), idx]
+		c1 = cursor(P -> muda(pf(P), 0, tf(P), collect(0:5)), Ps, P0; nome=nP, un="kW", metodo="update", len=0.45)
+		c2 = cursor(Q -> muda(pu(Q), 1, tu(Q), collect(6:11)), Qs, Q0; nome=nQ, un="kvar", metodo="update", x=0.55, len=0.45)
+		ex(t, m, i, d) = eixo(t, [-m, m]; domain=d, anchor=ref("y", i), tickvals=collect(-m:m), ticktext=string.(abs.(-m:m)), zeroline=true, zerolinecolor="black", zerolinewidth=1)
+		plot(vcat(pf(P0), pu(Q0)), moldura(altura=570, sliders=[c1, c2], margin=attr(l=65, r=20, t=90, b=145),
+			xaxis=ex("P alt. 2  |  P alt. 1 (kW)", 6, 1, [0, 0.45]), xaxis2=ex("Q alt. 2  |  Q alt. 1 (kvar)", 4, 2, [0.55, 1]),
+			yaxis=eixo("f (Hz)", yf), yaxis2=eixo("U (V)", [365, 425]; anchor="x2"),
+			annotations=[titulo_painel(0.225, 1, tf(P0)), titulo_painel(0.775, 1, tu(Q0))]))
+	end
+end;
 
 # ╔═╡ ac183084-0489-5d3f-bd0f-889c7f571d53
-figura((sf=s_f, su=s_u, legenda=leg_casa), js_casa * raw"""
-const desenhar = v => {
-	const f = casa({x: 62, titulo: "Frequência: ligação de " + num(v.P, 1) + " kW", tx: "P alt. 2  |  P alt. 1 (kW)", ty: "f (Hz)", xm: 6, yl: [48, 51.5], yt: 0.5}, [50, 50], [50 + D.sf * v.P / 2, 50 + D.sf * v.P / 2], D.sf, v.P, v.P, "P", " kW", " Hz")
-	const u = casa({x: 472, titulo: "Tensão: ligação de " + num(v.Q, 1) + " kvar", tx: "Q alt. 2  |  Q alt. 1 (kvar)", ty: "U (V)", xm: 4, yl: [365, 425], yt: 10}, [400, 400], [400 + D.su * v.Q / 2, 400 + D.su * v.Q / 2], D.su, v.Q, v.Q, "Q", " kvar", " V")
-	return "Sem actuar nos reguladores: f = " + num(f, 2) + " Hz e U = " + num(u, 0) + " V. Depois da regulação: 50 Hz e 400 V."
-}
-"""; altura=410, rotulo="Regulação da frequência e da tensão", controles=[
-	(id="P", nome="Carga activa ligada", min=0, max=7, passo=0.1, ini=5.8, casas=1, un="kW"),
-	(id="Q", nome="Carga reactiva ligada", min=0, max=4, passo=0.1, ini=2.9, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=5.8, Q=2.9)])
+let
+	f(P) = ((50, 50), (50 + s_f * P / 2, 50 + s_f * P / 2), P)
+	u(Q) = ((400, 400), (400 + s_u * Q / 2, 400 + s_u * Q / 2), Q)
+	tf(P) = "Ligação de $(vg(P, 1)) kW: sem regulação, f = $(vg(50 - s_f * P / 2, 2)) Hz"
+	tu(Q) = "Ligação de $(vg(Q, 1)) kvar: sem regulação, U = $(vg(400 - s_u * Q / 2, 0)) V"
+	paralelo(f, u, tf, tu; P0=5.8, Q0=2.9, Ps=0:0.2:7, Qs=0:0.1:4, nP="Carga activa ligada", nQ="Carga reactiva ligada", yf=[48, 51.5])
+end
 
 # ╔═╡ 1c2fe7d4-0a83-55db-a319-673eae090c91
-figura((sf=s_f, su=s_u, legenda=leg_casa), js_casa * raw"""
-const desenhar = v => {
-	casa({x: 62, titulo: "Activa: a partir da etapa 4", tx: "P alt. 2  |  P alt. 1 (kW)", ty: "f (Hz)", xm: 6, yl: [48, 52], yt: 0.5}, [50 + 1.5 * D.sf, 50 + 4.3 * D.sf], [50 + v.P * D.sf, 50 + (5.8 - v.P) * D.sf], D.sf, 5.8, 5.8, "P", " kW", " Hz")
-	casa({x: 472, titulo: "Reactiva: a partir da etapa 1", tx: "Q alt. 2  |  Q alt. 1 (kvar)", ty: "U (V)", xm: 4, yl: [365, 425], yt: 10}, [400, 400 + 2.9 * D.su], [400 + v.Q * D.su, 400 + (2.9 - v.Q) * D.su], D.su, 2.9, 2.9, "Q", " kvar", " V")
-	return "Alternador 1: " + num(v.P, 1) + " kW e " + num(v.Q, 1) + " kvar. Alternador 2: " + num(5.8 - v.P, 1) + " kW e " + num(2.9 - v.Q, 1) + " kvar. Para lá chegar, as características em vazio deslocam-se " + num((v.P - 1.5) * D.sf, 2) + " Hz no alternador 1 e " + num((1.5 - v.P) * D.sf, 2) + " Hz no 2."
-}
-"""; altura=410, rotulo="Repartição de carga com frequência e tensão constantes", controles=[
-	(id="P", nome="P final do alternador 1", min=0, max=5.8, passo=0.1, ini=2.9, casas=1, un="kW"),
-	(id="Q", nome="Q final do alternador 1", min=0, max=2.9, passo=0.1, ini=1, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=2.9, Q=1)])
+let
+	f(P) = ((50 + 1.5s_f, 50 + 4.3s_f), (50 + P * s_f, 50 + (5.8 - P) * s_f), 5.8)
+	u(Q) = ((400, 400 + 2.9s_u), (400 + Q * s_u, 400 + (2.9 - Q) * s_u), 2.9)
+	tf(P) = "Activa: $(vg(P, 1)) kW no alt. 1 e $(vg(5.8 - P, 1)) kW no alt. 2"
+	tu(Q) = "Reactiva: $(vg(Q, 1)) kvar no alt. 1 e $(vg(2.9 - Q, 1)) kvar no alt. 2"
+	paralelo(f, u, tf, tu; P0=2.9, Q0=1.0, Ps=0:0.1:5.8, Qs=0:0.1:2.9, nP="P final do alternador 1", nQ="Q final do alternador 1", yf=[48, 52])
+end
 
 # ╔═╡ 7f0c1f72-e8ac-5076-9de6-14fb048cae34
 md"""
 Nos três diagramas da $(ref_fig(:fig_vecv)) a extremidade de ``\overline{E}_0`` está à mesma altura, porque ``E_0\sin\delta`` é proporcional a ``P``. Do primeiro para o terceiro ``E_0`` aumenta, ``\delta`` diminui e a corrente roda de adiantada para atrasada. A corrente é a mesma no primeiro e no terceiro, mas não a margem de estabilidade: o ângulo de carga é $(vg(rad2deg(angle(fem(1.5, Q_ramo(1.5, 4, -1)))), 0))° no ponto subexcitado e $(vg(rad2deg(angle(fem(1.5, Q_ramo(1.5, 4, 1)))), 0))° no sobreexcitado.
 """
+
+# ╔═╡ bb98bbad-47ad-52b4-85ec-3498da43ccfa
+begin
+	# Vectores E₀, U e jXₛI de um painel i (três séries), convenção de gerador
+	function vectores(P, Q, i)
+		E = fem(P, Q)
+		v(a, b, nome, cor; kw...) = scatter(; x=[real(a), real(b)], y=[imag(a), imag(b)], mode="lines+markers", name=nome, legendgroup=nome, showlegend=(i == 1),
+			line=attr(color=cor, width=2.5), marker=attr(color=cor, symbol="arrow", angleref="previous", size=[0, 13]), xaxis=ref("x", i), yaxis=ref("y", i),
+			hovertemplate="extremidade: %{x:.0f} + j(%{y:.0f}) V", kw...)
+		return [P == 0 ? v(0, E, "E₀", "green"; opacity=0.45, line=attr(color="green", width=8)) : v(0, E, "E₀", "green"), v(0, U_f, "U", "blue"), v(U_f, E, "jXₛI", "purple")]
+	end
+
+	# A corrente, multiplicada por K, é uma seta com legenda própria
+	function seta_I(P, Q, i, K)
+		I = K * corrente(P, Q)
+		return attr(x=real(I), y=imag(I), ax=0, ay=0, xref=ref("x", i), yref=ref("y", i), axref=ref("x", i), ayref=ref("y", i), showarrow=true, arrowhead=2, arrowwidth=2.5, arrowcolor="red",
+			text="", standoff=0)
+	end
+	legenda_I(K) = scatter(x=[NaN], y=[NaN], mode="lines", name="I (× $K)", line=attr(color="red", width=2.5), hoverinfo="skip")
+
+	# Quatro diagramas com cursores para |P| e |Q|. casos: (título, sinal de P, sinal de Q).
+	# P só altera as ordenadas de E₀ e a abcissa de I; Q só altera as abcissas de E₀ e a ordenada de I.
+	function vectores_PQ(casos; K=30)
+		tr = reduce(vcat, [vectores(p, q, i) for (i, (_, p, q)) in enumerate(casos)])
+		dx, dy = ([0, 0.45], [0.55, 1]), ([0.6, 1], [0, 0.4])
+		notas = vcat([titulo_painel(isodd(i) ? 0.225 : 0.775, i <= 2 ? 1 : 0.4, c[1]) for (i, c) in enumerate(casos)], [seta_I(p, q, i, K) for (i, (_, p, q)) in enumerate(casos)])
+		idx = reduce(vcat, [[3i, 3i + 2] for i in 0:3])
+		function muda(v, qual)
+			dados, lay = [], Dict{String,Any}()
+			for (i, (_, sp, sq)) in enumerate(casos)
+				E, I = fem(sp * v, sq * v), K * corrente(sp * v, sq * v)
+				append!(dados, qual == :P ? [[0, imag(E)], [0, imag(E)]] : [[0, real(E)], [U_f, real(E)]])
+				lay["annotations[$(i+3)].$(qual == :P ? "x" : "y")"] = qual == :P ? real(I) : imag(I)
+			end
+			return [qual == :P ? attr(y=dados) : attr(x=dados), lay, idx]
+		end
+		vals = 0:0.1:2.5
+		c1 = cursor(v -> muda(v, :P), vals, 1; nome="|P|", un="kW", metodo="update", len=0.45)
+		c2 = cursor(v -> muda(v, :Q), vals, 1; nome="|Q|", un="kvar", metodo="update", x=0.55, len=0.45)
+		ex(i) = eixo("Re (V)", [-120, 320]; domain=dx[isodd(i) ? 1 : 2], anchor=ref("y", i), constrain="domain")
+		ey(i) = eixo("Im (V)", [-120, 120]; domain=dy[i <= 2 ? 1 : 2], anchor=ref("x", i), scaleanchor=ref("x", i), constrain="domain")
+		plot(vcat(tr, legenda_I(K)), moldura(altura=760, sliders=[c1, c2], margin=attr(l=65, r=20, t=90, b=145), annotations=notas,
+			xaxis=ex(1), xaxis2=ex(2), xaxis3=ex(3), xaxis4=ex(4), yaxis=ey(1), yaxis2=ey(2), yaxis3=ey(3), yaxis4=ey(4)))
+	end
+end;
+
+# ╔═╡ f346d016-0cd1-57a6-8ff1-6de423fba610
+vectores_PQ([("Ponto 8: alternador subexcitado", 1, -1), ("Ponto 5: alternador sobreexcitado", 1, 1),
+	("Ponto 7: motor subexcitado", -1, -1), ("Ponto 6: motor sobreexcitado", -1, 1)])
+
+# ╔═╡ 4f33c3b2-f236-530c-8d67-242388049622
+vectores_PQ([("Ponto 4: alternador, cos φ = 1", 1, 0), ("Ponto 3: motor, cos φ = 1", -1, 0),
+	("Ponto 2: compensador subexcitado", 0, -1), ("Ponto 1: compensador sobreexcitado", 0, 1)])
+
+# ╔═╡ 9c419827-dbc1-520e-a383-379bc4ba5746
+let
+	K = 10
+	Is = 3:8
+	pos(I) = findfirst(==(I), I_m1s)
+	reactivas(I) = (q = Q_ramo(1.5, I, 1); (-q, 0.0, q))
+	titulos(I) = ("Subexcitado, $(ix_m1s[pos(I)]) mA", "Óptimo, $(ix_m1s[1]) mA", "Sobreexcitado, $(ix_m1e[pos(I)]) mA")
+	com_δ(I) = [t * " (δ = $(vg(rad2deg(angle(fem(1.5, q))), 0))°)" for (t, q) in zip(titulos(I), reactivas(I))]
+	dom = [[0.73, 1.0], [0.365, 0.635], [0.0, 0.27]]
+	tr = reduce(vcat, [vectores(1.5, q, i) for (i, q) in enumerate(reactivas(4))])
+	notas = vcat([titulo_painel(0.5, dom[i][2], com_δ(4)[i]) for i in 1:3], [seta_I(1.5, q, i, K) for (i, q) in enumerate(reactivas(4))])
+	c = cursor(Is, 4; nome="Corrente nos pontos sub e sobreexcitado", un="A", casas=0, metodo="update") do I
+		Es = [fem(1.5, q) for q in reactivas(I)]
+		lay = Dict{String,Any}()
+		for i in 1:3
+			lay["annotations[$(i-1)].text"] = com_δ(I)[i]
+			lay["annotations[$(i+2)].x"] = K * real(corrente(1.5, reactivas(I)[i]))
+			lay["annotations[$(i+2)].y"] = K * imag(corrente(1.5, reactivas(I)[i]))
+		end
+		[attr(x=reduce(vcat, [[[0, real(E)], [U_f, real(E)]] for E in Es]), y=reduce(vcat, [[[0, imag(E)], [0, imag(E)]] for E in Es])), lay, reduce(vcat, [[3i, 3i + 2] for i in 0:2])]
+	end
+	ex(i) = eixo("Re (V)", [-20, 410]; anchor=ref("y", i), constrain="domain")
+	ey(i) = eixo("Im (V)", [-82, 82]; domain=dom[i], anchor=ref("x", i), scaleanchor=ref("x", i), constrain="domain")
+	plot(vcat(tr, legenda_I(K)), moldura(altura=1000, sliders=[c], annotations=notas, xaxis=ex(1), xaxis2=ex(2), xaxis3=ex(3), yaxis=ey(1), yaxis2=ey(2), yaxis3=ey(3)))
+end
 
 # ╔═╡ f3f6d668-ef7b-5557-83ac-45d09264364d
 begin
@@ -1439,10 +1384,12 @@ md"""
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
 Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
+PlutoPlotly = "8e989ff0-3d88-8e9f-f020-2b208a939ff0"
 PlutoTeachingTools = "661c6b06-c737-4d37-b85c-46df65de6f69"
 PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 
 [compat]
+PlutoPlotly = "~0.6.6"
 PlutoTeachingTools = "~0.4.7"
 PlutoUI = "~0.7.83"
 """
@@ -1453,7 +1400,7 @@ PLUTO_MANIFEST_TOML_CONTENTS = """
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "5d531b5a463db049cfb57d6908be69db8da85f83"
+project_hash = "1d71c2840ede6062a2533044c7fd97289db21606"
 
 [[deps.AbstractPlutoDingetjes]]
 git-tree-sha1 = "e71ee7b4aa06b045259a7d6101e1cb45ad140bce"
@@ -1473,16 +1420,43 @@ version = "1.11.0"
 uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
 version = "1.11.0"
 
+[[deps.ColorSchemes]]
+deps = ["ColorTypes", "ColorVectorSpace", "Colors", "FixedPointNumbers", "PrecompileTools", "Random"]
+git-tree-sha1 = "060adaf7a5c2e14bca025edf0eea0206ffdebd87"
+registries = "General"
+uuid = "35d6a980-a343-548e-a6ea-1d62b119f2f4"
+version = "3.32.0"
+
 [[deps.ColorTypes]]
 deps = ["FixedPointNumbers", "Random"]
-git-tree-sha1 = "67e11ee83a43eb71ddc950302c53bf33f0690dfe"
+git-tree-sha1 = "328c4f9901e3459ccab4065b0037448ff154ef5b"
 registries = "General"
 uuid = "3da002f7-5984-5a60-b8a6-cbb66c0b333f"
-version = "0.12.1"
+version = "0.12.6"
 weakdeps = ["StyledStrings"]
 
     [deps.ColorTypes.extensions]
     StyledStringsExt = "StyledStrings"
+
+[[deps.ColorVectorSpace]]
+deps = ["ColorTypes", "FixedPointNumbers", "LinearAlgebra", "Requires", "Statistics", "TensorCore"]
+git-tree-sha1 = "1b26bfe1e23b0fbf350ef5e37a8608caeeafd9de"
+registries = "General"
+uuid = "c3611d14-8923-5661-9e6a-0046d554d3a4"
+version = "0.11.3"
+
+    [deps.ColorVectorSpace.extensions]
+    SpecialFunctionsExt = "SpecialFunctions"
+
+    [deps.ColorVectorSpace.weakdeps]
+    SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+
+[[deps.Colors]]
+deps = ["ColorTypes", "FixedPointNumbers", "LinearAlgebra", "Reexport"]
+git-tree-sha1 = "0903cd92ebbdfb16cc69f8722bdc77012fe159c7"
+registries = "General"
+uuid = "5ae59095-9a9b-59fe-a467-6f913c188581"
+version = "0.13.5"
 
 [[deps.CompilerSupportLibraries_jll]]
 deps = ["Artifacts", "Libdl"]
@@ -1493,6 +1467,19 @@ version = "1.5.5+2"
 deps = ["Printf"]
 uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
 version = "1.11.0"
+
+[[deps.DelimitedFiles]]
+deps = ["Mmap"]
+git-tree-sha1 = "9e2f36d3c96a820c678f2f1f1782582fcf685bae"
+registries = "General"
+uuid = "8bb1440f-4735-579b-a4ab-409b98df4dab"
+version = "1.9.1"
+
+[[deps.DocStringExtensions]]
+git-tree-sha1 = "7442a5dfe1ebb773c29cc2962a8980f47221d76c"
+registries = "General"
+uuid = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
+version = "0.9.5"
 
 [[deps.Downloads]]
 deps = ["ArgTools", "FileWatching", "LibCURL", "NetworkOptions"]
@@ -1517,11 +1504,17 @@ uuid = "1fa38f19-a742-5d3f-a2b9-30dd87b9d5f8"
 version = "1.3.7"
 
 [[deps.Ghostscript_jll]]
-deps = ["Artifacts", "JLLWrappers", "JpegTurbo_jll", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "38044a04637976140074d0b0621c1edf0eb531fd"
+deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
+git-tree-sha1 = "73190d819f1186be47cf524e91799468d2c24fa1"
 registries = "General"
 uuid = "61579ee1-b43e-5ca0-a5da-69d92c66a64b"
-version = "9.55.1+0"
+version = "10.8.0+0"
+
+[[deps.HashArrayMappedTries]]
+git-tree-sha1 = "2eaa69a7cab70a52b9687c8bf950a5a93ec895ae"
+registries = "General"
+uuid = "076d061b-32b6-4027-95e0-9a2c6f6d7e74"
+version = "0.2.0"
 
 [[deps.Hyperscript]]
 deps = ["Test"]
@@ -1556,12 +1549,20 @@ registries = "General"
 uuid = "692b3bcd-3c85-4b1f-b108-f13ce0eb3210"
 version = "1.8.0"
 
-[[deps.JpegTurbo_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "037babc10853eeb8e585418922246cb97b8e5b74"
+[[deps.JSON]]
+deps = ["Dates", "Logging", "Parsers", "PrecompileTools", "StructUtils", "UUIDs", "Unicode"]
+git-tree-sha1 = "20bd8fbd8f6c9ec2e6d7e6f5ce31230016d7582c"
 registries = "General"
-uuid = "aacddb02-875f-59d6-b918-886e6ef4fbf8"
-version = "3.2.0+1"
+uuid = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+version = "1.15.0"
+
+    [deps.JSON.extensions]
+    JSONArrowExt = ["ArrowTypes"]
+    JSONSerializationExt = ["Serialization"]
+
+    [deps.JSON.weakdeps]
+    ArrowTypes = "31f734f8-188a-4ce0-8406-c8a06bd891cd"
+    Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
 
 [[deps.JuliaSyntaxHighlighting]]
 deps = ["StyledStrings"]
@@ -1576,10 +1577,10 @@ version = "1.4.1"
 
 [[deps.Latexify]]
 deps = ["Format", "Ghostscript_jll", "InteractiveUtils", "LaTeXStrings", "MacroTools", "Markdown", "OrderedCollections", "Requires"]
-git-tree-sha1 = "df7566479bd64f20bd16b09960145e70160ffb3b"
+git-tree-sha1 = "c4a2d15187970812e9fa58e7128a6a1f2d86b26c"
 registries = "General"
 uuid = "23fbe1c1-3f47-55db-b15f-69d7ec21a316"
-version = "0.16.12"
+version = "0.16.18"
 
     [deps.Latexify.extensions]
     DataFramesExt = "DataFrames"
@@ -1602,6 +1603,16 @@ version = "1.0.0"
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "LibSSH2_jll", "Libdl", "OpenSSL_jll", "Zlib_jll", "Zstd_jll", "nghttp2_jll"]
 uuid = "deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
 version = "8.22.0+0"
+
+[[deps.LibGit2]]
+deps = ["LibGit2_jll", "NetworkOptions", "Printf", "SHA"]
+uuid = "76f85450-5226-5b5a-8eaa-529ad045b433"
+version = "1.11.0"
+
+[[deps.LibGit2_jll]]
+deps = ["Artifacts", "CompilerSupportLibraries_jll", "LibSSH2_jll", "Libdl", "OpenSSL_jll", "PCRE2_jll", "Zlib_jll"]
+uuid = "e37daf67-58a4-590a-8e99-b0245dd2ffc5"
+version = "1.9.7+0"
 
 [[deps.LibSSH2_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl", "OpenSSL_jll", "Zlib_jll"]
@@ -1628,14 +1639,18 @@ uuid = "6c6e2e6c-3030-632d-7369-2d6c69616d65"
 version = "1.1.0"
 
 [[deps.MacroTools]]
-git-tree-sha1 = "1e0228a030642014fe5cfe68c2c0a818f9e3f522"
+git-tree-sha1 = "8411b920f59d8c0e5bab56748e0619275dc13bbb"
 registries = "General"
 uuid = "1914dd2f-81c6-5fcd-8719-6d5c9610ff09"
-version = "0.5.16"
+version = "0.5.17"
 
 [[deps.Markdown]]
 deps = ["Base64", "JuliaSyntaxHighlighting", "StyledStrings"]
 uuid = "d6f4376e-aef5-505a-96c1-9c027394607a"
+version = "1.11.0"
+
+[[deps.Mmap]]
+uuid = "a63ad114-7e13-5084-954f-fe012c677804"
 version = "1.11.0"
 
 [[deps.MozillaCACerts_jll]]
@@ -1657,10 +1672,72 @@ uuid = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
 version = "3.5.8+0"
 
 [[deps.OrderedCollections]]
-git-tree-sha1 = "05f45c2e0de6259db764adbfd2f1dc6d3f8de13c"
+git-tree-sha1 = "94ba93778373a53bfd5a0caaf7d809c445292ff4"
 registries = "General"
 uuid = "bac558e1-5e72-5ebc-8fee-abe8a469f55d"
-version = "2.0.1"
+version = "1.8.2"
+
+[[deps.PCRE2_jll]]
+deps = ["Artifacts", "Libdl"]
+uuid = "efcefdf7-47ab-520b-bdef-62a2eaa19f15"
+version = "10.47.0+0"
+
+[[deps.Parameters]]
+deps = ["OrderedCollections", "UnPack"]
+git-tree-sha1 = "34c0e9ad262e5f7fc75b10a9952ca7692cfc5fbe"
+registries = "General"
+uuid = "d96e819e-fc66-5662-9728-84c9c7592b0a"
+version = "0.12.3"
+
+[[deps.Parsers]]
+deps = ["Dates", "PrecompileTools"]
+git-tree-sha1 = "e5ae52d1f4f19a9591d615cb0f1ef8d415b40933"
+registries = "General"
+uuid = "69de0a69-1ddd-5017-9359-2bf0b02dc9f0"
+version = "3.0.6"
+
+[[deps.Pkg]]
+deps = ["Artifacts", "Dates", "Downloads", "FileWatching", "LibGit2", "Libdl", "Logging", "Markdown", "Printf", "Random", "SHA", "TOML", "Tar", "UUIDs", "Zstd_jll", "p7zip_jll"]
+uuid = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
+version = "1.13.0"
+weakdeps = ["REPL"]
+
+    [deps.Pkg.extensions]
+    REPLExt = "REPL"
+
+[[deps.PlotlyBase]]
+deps = ["ColorSchemes", "Colors", "Dates", "DelimitedFiles", "DocStringExtensions", "JSON", "LaTeXStrings", "Logging", "Parameters", "Pkg", "REPL", "Requires", "Statistics", "UUIDs"]
+git-tree-sha1 = "6256ab3ee24ef079b3afa310593817e069925eeb"
+registries = "General"
+uuid = "a03496cd-edff-5a9b-9e67-9cda94a718b5"
+version = "0.8.23"
+
+    [deps.PlotlyBase.extensions]
+    DataFramesExt = "DataFrames"
+    DistributionsExt = "Distributions"
+    IJuliaExt = "IJulia"
+    JSON3Ext = "JSON3"
+
+    [deps.PlotlyBase.weakdeps]
+    DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+    Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
+    IJulia = "7073ff75-c697-5162-941a-fcdaad2a7d2a"
+    JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+
+[[deps.PlutoPlotly]]
+deps = ["AbstractPlutoDingetjes", "Artifacts", "ColorSchemes", "Colors", "Dates", "Downloads", "HypertextLiteral", "InteractiveUtils", "LaTeXStrings", "Markdown", "Pkg", "PlotlyBase", "PrecompileTools", "Reexport", "ScopedValues", "Scratch", "TOML"]
+git-tree-sha1 = "2b9e3d771adfe535a4fdda855f4741fdaacd3f7f"
+registries = "General"
+uuid = "8e989ff0-3d88-8e9f-f020-2b208a939ff0"
+version = "0.6.6"
+
+    [deps.PlutoPlotly.extensions]
+    PlotlyKaleidoExt = "PlotlyKaleido"
+    UnitfulExt = "Unitful"
+
+    [deps.PlutoPlotly.weakdeps]
+    PlotlyKaleido = "f2990250-8cf9-495f-b13a-cce12b45703c"
+    Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 
 [[deps.PlutoTeachingTools]]
 deps = ["Downloads", "HypertextLiteral", "Latexify", "Markdown", "PlutoUI"]
@@ -1676,16 +1753,28 @@ registries = "General"
 uuid = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 version = "0.7.83"
 
+[[deps.PrecompileTools]]
+deps = ["Preferences"]
+git-tree-sha1 = "1e697ad6f68af89cd3651bbe9b4a7b5d800adf5a"
+registries = "General"
+uuid = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
+version = "1.4.0"
+
 [[deps.Preferences]]
 deps = ["TOML"]
-git-tree-sha1 = "5005266de4bfe50e53ff44a5cb5c540b6e47a254"
+git-tree-sha1 = "aef1987d90dcc2e2cbd919ad10b2d25bcce4f418"
 registries = "General"
 uuid = "21216c6a-2e73-6563-6e65-726566657250"
-version = "1.6.0"
+version = "1.6.1"
 
 [[deps.Printf]]
 deps = ["Unicode"]
 uuid = "de0858da-6303-5e67-8744-51eddeeeb8d7"
+version = "1.11.0"
+
+[[deps.REPL]]
+deps = ["Base64", "Dates", "FileWatching", "InteractiveUtils", "JuliaSyntaxHighlighting", "Markdown", "Sockets", "StyledStrings", "Unicode"]
+uuid = "3fa0cd96-eef1-5676-8a61-b3b8758bbffb"
 version = "1.11.0"
 
 [[deps.Random]]
@@ -1710,8 +1799,26 @@ version = "1.3.1"
 uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 version = "1.0.0"
 
+[[deps.ScopedValues]]
+deps = ["HashArrayMappedTries", "Logging"]
+git-tree-sha1 = "67a144433c4ce877ee6d1ada69a124d6b1ecf7be"
+registries = "General"
+uuid = "7e506255-f358-4e82-b7e4-beb19740aa63"
+version = "1.6.2"
+
+[[deps.Scratch]]
+deps = ["Dates"]
+git-tree-sha1 = "9b81b8393e50b7d4e6d0a9f14e192294d3b7c109"
+registries = "General"
+uuid = "6c6a2e73-6563-6170-7368-637461726353"
+version = "1.3.0"
+
 [[deps.Serialization]]
 uuid = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
+version = "1.11.0"
+
+[[deps.Sockets]]
+uuid = "6462fe0b-24de-5631-8697-dd941f90decc"
 version = "1.11.0"
 
 [[deps.Statistics]]
@@ -1727,6 +1834,29 @@ version = "1.11.5"
     [deps.Statistics.weakdeps]
     SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 
+[[deps.StructUtils]]
+deps = ["Dates", "UUIDs"]
+git-tree-sha1 = "e55e357772dd3b17e104c5a121e525c6f2173586"
+registries = "General"
+uuid = "ec057cc2-7a8d-4b58-b3b3-92acb9f63b42"
+version = "2.13.1"
+
+    [deps.StructUtils.extensions]
+    StructUtilsDBInterfaceExt = ["DBInterface", "Tables"]
+    StructUtilsDataFramesExt = ["DataFrames"]
+    StructUtilsLazilyInitializedFieldsExt = ["LazilyInitializedFields"]
+    StructUtilsMeasurementsExt = ["Measurements"]
+    StructUtilsStaticArraysCoreExt = ["StaticArraysCore"]
+    StructUtilsTablesExt = ["Tables"]
+
+    [deps.StructUtils.weakdeps]
+    DBInterface = "a10d1c49-ce27-4219-8d33-6db1a4562965"
+    DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+    LazilyInitializedFields = "0e77f7df-68c5-4e49-93ce-4cd80f5598bf"
+    Measurements = "eff96d63-e80a-5855-80a2-b1b0885c5ab7"
+    StaticArraysCore = "1e83bf80-4336-4d27-bf5d-d5a4f845583c"
+    Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
+
 [[deps.StyledStrings]]
 uuid = "f489334b-da3d-4c2e-b8f0-e476e12c162b"
 version = "1.11.0"
@@ -1735,6 +1865,18 @@ version = "1.11.0"
 deps = ["Dates"]
 uuid = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 version = "1.0.3"
+
+[[deps.Tar]]
+deps = ["ArgTools", "SHA"]
+uuid = "a4e569a6-e804-4fa4-b0f3-eef7a1d5b13e"
+version = "1.10.0"
+
+[[deps.TensorCore]]
+deps = ["LinearAlgebra"]
+git-tree-sha1 = "1feb45f88d133a655e001435632f019a9a1bcdb6"
+registries = "General"
+uuid = "62fd8b95-f654-4bbd-a8a5-9c27f68ccd50"
+version = "0.1.1"
 
 [[deps.Test]]
 deps = ["InteractiveUtils", "Logging", "Random", "Serialization"]
@@ -1748,15 +1890,22 @@ uuid = "410a4b4d-49e4-4fbc-ab6d-cb71b17b3775"
 version = "0.1.13"
 
 [[deps.URIs]]
-git-tree-sha1 = "908fec9df6c5de98548ead82a468c95ccf6cd263"
+deps = ["Serialization"]
+git-tree-sha1 = "0a90f22045ab5e6a76b04698c74588ccd96de0a8"
 registries = "General"
 uuid = "5c2747f8-b7ea-4ff2-ba2e-563bfd36b1d4"
-version = "1.7.0"
+version = "1.8.1"
 
 [[deps.UUIDs]]
 deps = ["Random", "SHA"]
 uuid = "cf7118a7-6976-5b1a-9a39-7adc72f591a4"
 version = "1.11.0"
+
+[[deps.UnPack]]
+git-tree-sha1 = "387c1f73762231e86e0c9c5443ce3b4a0a9a0c2b"
+registries = "General"
+uuid = "3a884ed6-31ef-47d7-9d2a-63182c4928ed"
+version = "1.0.2"
 
 [[deps.Unicode]]
 uuid = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
@@ -1781,6 +1930,11 @@ version = "5.15.0+0"
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "8e850ede-7688-5339-a07c-302acd2aaf8d"
 version = "1.70.0+0"
+
+[[deps.p7zip_jll]]
+deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
+uuid = "3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
+version = "17.8.5+0"
 
 [registries.General]
 url = "https://github.com/JuliaRegistries/General.git"
@@ -1925,9 +2079,9 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─06e98509-07ed-51c8-baab-588e3cd17508
 # ╟─97a94766-016b-52df-95ee-85a7b7466da5
 # ╟─2325514c-fd64-5b0a-9bcf-db2007c94082
-# ╟─a40805d9-77a3-55fe-a9e5-1d096b41d95d
-# ╟─5751bea0-1e4e-5ea7-bfcb-9be89d4737b5
-# ╟─9a1a551b-da35-5b3a-881d-edda205c57dc
+# ╟─2fdde39f-94d4-5dce-9108-8b8b83485805
+# ╟─bb98bbad-47ad-52b4-85ec-3498da43ccfa
+# ╟─007d1792-2d79-5054-8910-dffc21cf09ba
 # ╟─502cff79-e3ea-5e47-bd59-37666daa111e
 # ╟─f3f6d668-ef7b-5557-83ac-45d09264364d
 # ╟─86dee2e5-6113-548d-a5b8-f9827cb6d033

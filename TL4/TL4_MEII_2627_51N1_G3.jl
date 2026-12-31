@@ -125,7 +125,7 @@ Nesta secção apresentam-se os esquemas de ligações, o material utilizado e a
 # ╔═╡ b1f6a699-3391-5c82-a555-3792c9e88d6f
 aside((md"""
 !!! info "Bancada"
-	Foi utilizada a **bancada n.º 3**, a mesma do TL5. No TL4.3 participaram também a bancada n.º 5 e uma terceira bancada.
+	Foi utilizada a **bancada n.º 3**, a mesma do TL5. No TL4.3 participaram também as bancadas n.º 4 e n.º 5.
 """), v_offset=80)
 
 # ╔═╡ e48f383c-434a-5ebb-89cf-7cffca4d5314
@@ -208,7 +208,7 @@ end;
 # ╔═╡ 3f681c15-504a-5467-b814-e065844bea5f
 begin
 	etapa = ["1. Carga de 2900 VAr", "2. Ajuste da tensão e de Q", "3. Carga de 5800 W, sem reactiva", "4. Correcção de Q para 0",
-		"5. Repartição de P", "6. Mais 2900 VAr; P na B3", "7. B5 e 3.ª sem turbina", "8. Toda a carga retirada", "9. Q corrigida para 0"]
+		"5. Repartição de P", "6. Mais 2900 VAr; P na B3", "7. B4 e B5 sem turbina", "8. Toda a carga retirada", "9. Q corrigida para 0"]
 	# Bancada 3 (convenção de gerador; o sinal de Q na etapa 8 resulta do balanço, ver 4.4)
 	P_b3 = [-0.25, 0.1, 1.25, 1.5, 2.9, 6.5, 6.5, 1.0, 0.75]      # kW
 	Q_b3 = [0.0, 1.0, 0.9, 0.0, 0.0, 0.0, 0.0, -2.5, 0.0]         # kvar
@@ -232,62 +232,56 @@ Observações registadas durante o ensaio:
 - na etapa 6 a velocidade da bancada 3 foi levada até ao máximo do variador e a excitação foi reduzida para baixar a tensão;
 - ao retirar a carga (etapa 8) a tensão aumentou muito, e foi preciso baixar a velocidade e a excitação;
 - a leitura de 8,75 A da etapa 6 está pouco legível no manuscrito e podia ser 5,75 A. Adoptou-se 8,75 A, porque 6,5 kW a 400 V com ``Q=0`` correspondem a 9,4 A;
-- a carga resistiva aparece como 5800 W nas notas da terceira bancada e como 5900 W nas da bancada 5. Usou-se 5800 W (2 × 2900 W).
+- a carga resistiva aparece como 5800 W nas notas da bancada 4 e como 5900 W nas da bancada 5. Usou-se 5800 W (2 × 2900 W).
 """
 
 # ╔═╡ 9946a265-91d7-5008-a0a8-dc2249a1820d
-md"""
-!!! warning "📌 Confirmar antes de entregar"
-	Falta o número da terceira bancada. Acrescentá-lo e apagar esta nota.
-"""
+
 
 # ╔═╡ e9ebac7b-e64f-5245-b0b8-1d5f22962413
-
-
-# ╔═╡ 46e89530-cceb-5884-b155-2fc82bc837ff
 md"""
 # 4 - Análise de resultados
 """
 
-# ╔═╡ 11a05060-b746-592a-bbb7-cc4cbce38b64
+# ╔═╡ 46e89530-cceb-5884-b155-2fc82bc837ff
 md"""
 ## 4.1 - Condições de sincronização
 
 O interruptor só pode fechar quando a tensão aos seus terminais é praticamente nula nas três fases. Para isso são precisas a mesma sequência de fases, igual valor eficaz, igual frequência e desfasamento nulo. O painel mostra as quatro condições: o duplo voltímetro compara as tensões, o duplo frequencímetro as frequências, e as lâmpadas e o sincronoscópio o desfasamento.
 """
 
+# ╔═╡ ec18cb40-7995-533b-b407-32c81e3ed672
+
+
 # ╔═╡ eea0200a-225f-5f61-a826-cbcf162496d7
-
-
-# ╔═╡ 0e715864-100f-5a47-ae87-42d52b0e2aed
 md"""
 ## 4.2 - Funcionamento nos quatro quadrantes
 
 ### 4.2.1 - Diagrama P–Q
 """
 
-# ╔═╡ 2f48ee02-7dd5-5e73-8636-78eb0ad55e53
+# ╔═╡ f6fc0a40-d362-52a1-ba69-885c2a23a453
 md"""
 ### 4.2.3 - Diagramas vectoriais
 
 Os diagramas seguintes estão à escala de tensões, com ``\overline{U}`` na origem das fases. A corrente foi multiplicada por 30 para ser visível. Os cursores alteram ``|P|`` e ``|Q|``; os valores iniciais, 1 kW e 1 kvar, são os do ensaio. A convenção é sempre a de gerador: no funcionamento como motor, a corrente surge no semiplano esquerdo. Com a convenção de motor, ``\overline{E}_0=\overline{U}-jX_s\overline{I}_{motor}``, o diagrama de tensões é o mesmo.
 """
 
+# ╔═╡ b0f4f4cf-50ff-5332-b744-16a1daa585bc
+
+
 # ╔═╡ f17d9f83-94f3-5ad3-84f4-c23022490106
-
-
-# ╔═╡ 9f832c84-e7d8-5928-94ed-0c693ee0c765
 html"<span id='sec43'></span>"
 
-# ╔═╡ e008e960-d00e-5688-8e85-716d93d4d0a5
+# ╔═╡ 9f832c84-e7d8-5928-94ed-0c693ee0c765
 md"""
 ## 4.3 - Curvas de Mordey
 """
 
-# ╔═╡ d463a45e-9286-51df-bcce-33ac86d63a46
+# ╔═╡ e008e960-d00e-5688-8e85-716d93d4d0a5
 html"<span id='sec431'></span>"
 
-# ╔═╡ 849ed166-1ed3-5a81-9253-248c75a06da9
+# ╔═╡ d463a45e-9286-51df-bcce-33ac86d63a46
 md"""
 ### 4.3.1 - Estimativa da reactância síncrona
 
@@ -298,7 +292,7 @@ Q = -\sqrt{(\sqrt{3}\,U\,I)^2 - P^2} \qquad\qquad X_s \approx \frac{U^2}{|Q|}
 ```
 """
 
-# ╔═╡ 70e39bf6-6899-55ff-bee0-35faa8407da1
+# ╔═╡ 849ed166-1ed3-5a81-9253-248c75a06da9
 begin
 	S_x  = √3 * U_N * I_m1s[end]              # VA
 	Q_x  = √(S_x^2 - 1500^2)                  # VAr absorvidos com Iexc ≈ 0
@@ -306,47 +300,47 @@ begin
 	Xq_max = 1 / (1500 / (U_N^2 / 2) + 1 / Xs)   # Ω, limite para sustentar 1,5 kW só com binário de relutância
 end;
 
-# ╔═╡ d268b767-84f1-597a-8ca0-23dbfc9ec029
+# ╔═╡ 3ad6279e-3a5b-5e7d-a2d5-d2aaf92d1518
 html"<span id='sec432'></span>"
 
-# ╔═╡ bf7abfc7-13c1-5cc2-8965-0a125108477d
+# ╔═╡ d268b767-84f1-597a-8ca0-23dbfc9ec029
 md"""
 ### 4.3.2 - Anomalia da excitação a 3 e 4,5 kW
 
 Para cada ponto das curvas conhecem-se ``P`` e ``I``, logo também ``Q`` e ``E_0``. Como ``E_0`` depende só da excitação, todos os pontos, de todas as potências, deviam cair sobre uma única curva ``E_0=f(I_{exc})``. Esta é a forma mais directa de testar os valores registados. A curva de referência é um polinómio de 3.º grau ajustado aos pontos de 0 e 1,5 kW.
 """
 
-# ╔═╡ 75d665c0-65cd-5092-adba-40f3b27b44e8
+# ╔═╡ a57c6b7f-82d6-5cf8-9357-7f8f42c1f11b
 k_exc = 2.5;   # factor sugerido pelos dados para as séries de 3 e 4,5 kW (usado só no texto e na tabela dos vértices)
 
-# ╔═╡ e3c944e2-1a52-5a6b-918d-e770a4f91960
+# ╔═╡ 76443dfa-45ca-5bb8-bb34-d4fc7c26118c
 md"""
 ### 4.3.4 - Componentes activa, reactiva e aparente
 """
 
-# ╔═╡ e7e74d52-164c-55af-b526-9932c0976c99
+# ╔═╡ 7d65585c-0aaf-5baa-9abb-42d8d102c849
 md"""
 ### 4.3.5 - Diagramas vectoriais sobre a curva de 1,5 kW
 
 Escolheram-se três pontos da curva de 1,5 kW: 4 A subexcitado (633 mA), o vértice (842 mA) e 4 A sobreexcitado (1186 mA).
 """
 
+# ╔═╡ 7f0c1f72-e8ac-5076-9de6-14fb048cae34
+
+
 # ╔═╡ b5764984-fafa-5bac-bbe1-db184bfe3bf2
-
-
-# ╔═╡ d98acb90-41c0-57f5-afca-ae2b8dd28731
 html"<span id='sec441'></span>"
 
-# ╔═╡ ac1c163d-fa80-5931-8318-7352607aaa06
+# ╔═╡ d98acb90-41c0-57f5-afca-ae2b8dd28731
 md"""
 ## 4.4 - Paralelo de alternadores em rede isolada
 
 ### 4.4.1 - Balanço de potências
 
-Numa rede isolada, a soma das potências das três máquinas tem de ser igual à da carga. Conhecidas as bancadas 3 e 5 e a carga ligada, as potências da terceira, ``P_x`` e ``Q_x``, obtêm-se por diferença e podem ser comparadas com as notas que essa bancada escreveu:
+Numa rede isolada, a soma das potências das três máquinas tem de ser igual à da carga. Conhecidas as bancadas 3 e 5 e a carga ligada, as potências da bancada 4 obtêm-se por diferença e podem ser comparadas com as notas que essa bancada escreveu:
 
 ```math
-P_x = P_{carga} - P_{B3} - P_{B5} \qquad\qquad Q_x = Q_{carga} - Q_{B3} - Q_{B5}
+P_{B4} = P_{carga} - P_{B3} - P_{B5} \qquad\qquad Q_{B4} = Q_{carga} - Q_{B3} - Q_{B5}
 ```
 """
 
@@ -367,7 +361,7 @@ Ao retirar a carga (etapa 8) aconteceu o inverso. A excitação estava regulada 
 md"""
 Da etapa 4 para a 5, a bancada 3 aumentou a velocidade e passou de 1,5 para 2,9 kW, enquanto as outras duas, em conjunto, desceram de 4,3 para 2,9 kW. A nota «aumentou-se a frequência e depois baixou-se» mostra o que acontece quando uma máquina avança antes de as outras recuarem. Da etapa 1 para a 2 fez-se o mesmo com a excitação, e os 2,9 kvar ficaram divididos em partes quase iguais.
 
-A etapa 3 mostra uma repartição de reactiva mal ajustada. A carga era puramente resistiva, mas as bancadas 3 e 5 forneciam 0,9 e 0,7 kvar, absorvidos pela terceira. Era uma corrente de circulação entre alternadores, que ocupa os enrolamentos sem servir a carga. Desapareceu quando a terceira bancada aumentou a excitação e a bancada 3 a reduziu.
+A etapa 3 mostra uma repartição de reactiva mal ajustada. A carga era puramente resistiva, mas as bancadas 3 e 5 forneciam 0,9 e 0,7 kvar, absorvidos pela bancada 4. Era uma corrente de circulação entre alternadores, que ocupa os enrolamentos sem servir a carga. Desapareceu quando a bancada 4 aumentou a excitação e a bancada 3 a reduziu.
 """
 
 # ╔═╡ df41d1eb-8b96-5b57-be18-211fe5bb0ec4
@@ -528,7 +522,7 @@ Este relatório segue o formato dos *notebooks*[^RLuis_notebooks] da unidade cur
 begin
 	# Numeração automática de figuras e tabelas: a POSIÇÃO na lista define o número.
 	lista_figuras = [:fig_alternador, :fig_esq_rede, :fig_esq_mordey, :fig_esq_paralelo, :fig_chapas, :fig_mordey, :fig_painel, :fig_pq, :fig_vec4, :fig_vecpq,
-		:fig_escala, :fig_mordey_aj, :fig_vteo, :fig_q, :fig_vecv, :fig_balanco, :fig_regulacao, :fig_reparticao]
+		:fig_escala, :fig_mordey_aj, :fig_vteo, :fig_q, :fig_vecv, :fig_balanco, :fig_transito, :fig_regulacao, :fig_reparticao]
 	lista_tabelas = [:tab_material, :tab_quad, :tab_mordey, :tab_paralelo, :tab_e0q, :tab_min, :tab_comp, :tab_balanco]
 
 	num_fig(id) = findfirst(==(id), lista_figuras)
@@ -652,20 +646,20 @@ md"""
 md"""
 ## 3.3 - TL4.3: paralelo de alternadores em rede isolada
 
-A $(ref_tab(:tab_paralelo)) junta os registos das bancadas 3 e 5, ordenados pela sequência de manobras. A terceira bancada registou as manobras por escrito e os valores em fotografia, pelo que só se conhecem os valores que constam das notas.
+A $(ref_tab(:tab_paralelo)) junta os registos das bancadas 3 e 5, ordenados pela sequência de manobras. A bancada 4 registou as manobras por escrito e os valores em fotografias a que não se teve acesso. Dela só se conhecem os valores escritos nas notas.
 """
 
 # ╔═╡ 54de772f-5081-5a85-81db-962c33680885
 md"""
-**$(leg_tab(:tab_paralelo))** Paralelo de três alternadores: registos das bancadas 3 (B3) e 5 (B5) e notas da terceira bancada. ``P<0`` significa que a máquina absorve potência activa.
+**$(leg_tab(:tab_paralelo))** Paralelo de três alternadores: registos das bancadas 3 (B3) e 5 (B5) e notas da bancada 4 (B4). ``P<0`` significa que a máquina absorve potência activa.
 """
 
-# ╔═╡ fb99b647-b974-5d59-b0de-72414a6dd396
+# ╔═╡ 76f4c86f-68dd-581a-8aa4-79c3963a3cbd
 md"""
 **$(leg_fig(:fig_painel))** Painel de sincronização com as lâmpadas ligadas em focos girantes: fora do sincronismo (à esquerda) e muito perto dele (à direita).
 """
 
-# ╔═╡ ec18cb40-7995-533b-b407-32c81e3ed672
+# ╔═╡ fb99b647-b974-5d59-b0de-72414a6dd396
 md"""
 Nas duas fotografias da $(ref_fig(:fig_painel)) as tensões são iguais, perto de 400 V, e as frequências rondam os 50 Hz. A diferença está na fase. À esquerda o ponteiro do sincronoscópio aponta para baixo e a lâmpada ``L_1``, ligada entre fases homólogas, está acesa: as tensões estão quase em oposição. À direita ``L_1`` está apagada, ``L_2`` e ``L_3`` (ligadas entre fases trocadas) brilham por igual e o ponteiro está quase no topo. O fecho faz-se quando o ponteiro passa na vertical, com rotação lenta.
 
@@ -680,34 +674,34 @@ No pior caso, ``\delta = 180°``, ``\Delta U`` é o dobro da tensão por fase, $
 Se as tensões e as frequências fossem acertadas sem verificar a sequência de fases, uma das fases podia estar em concordância, mas as outras duas ficariam a 120°. Nessas fases teríamos ``\Delta U = \sqrt{3}\,U_f = `` $(round(Int, √3*U_f)) V, e nenhum instante serviria para fechar o interruptor. As lâmpadas denunciam o erro: na montagem de focos girantes passam a acender e a apagar as três ao mesmo tempo, em vez de rodarem.
 """
 
-# ╔═╡ 697a9395-80c6-5541-9bef-2b0c4b5ec86e
+# ╔═╡ 656465d5-8124-5c20-9745-26b03d1e9ea3
 md"""
 **$(leg_fig(:fig_pq))** Pontos de funcionamento do TL4.1 no diagrama P–Q (numeração da $(ref_tab(:tab_quad))).
 """
 
-# ╔═╡ afad9be9-8d46-5c8c-9595-f4cba61e3721
+# ╔═╡ 697a9395-80c6-5541-9bef-2b0c4b5ec86e
 md"""
 Os nove pontos da $(ref_fig(:fig_pq)) cobrem os quatro quadrantes, os dois eixos e a origem. No eixo horizontal (pontos 1 e 2) ``P=0`` e a máquina trabalha como compensador síncrono. No eixo vertical (pontos 3 e 4) o factor de potência é unitário. Na origem (ponto 0) a máquina flutua na rede: ``E_0\approx U`` e a corrente devia ser nula. Os 0,5 A medidos correspondem a cerca de $(round(Int, √3*U_N*0.5)) VA, abaixo do que os medidores de ``P`` e ``Q`` permitiram distinguir de zero.
 
 A excitação acompanha ``Q``. Os três pontos com ``Q=+1`` kvar têm ``I_{exc}`` entre 0,924 e 0,968 A, os três com ``Q=0`` entre 0,769 e 0,823 A, e os três com ``Q=-1`` kvar entre 0,643 e 0,698 A. As gamas não se sobrepõem, ou seja, ``I_{exc}`` controla a potência reactiva quer a máquina seja motor, quer seja alternador ou compensador.
 """
 
-# ╔═╡ 5e93e7bb-1f45-585d-adfc-786783c36898
+# ╔═╡ 9abd3464-d95f-5613-b0b5-87d1c5b6b4d4
 md"""
 **$(leg_tab(:tab_e0q))** Corrente calculada a partir de ``P`` e ``Q``, força electromotriz e ângulo de carga nos nove pontos.
 """
 
-# ╔═╡ dd33b6f9-1357-56e0-b317-f0b331c140be
+# ╔═╡ f346d016-0cd1-57a6-8ff1-6de423fba610
 md"""
 **$(leg_fig(:fig_vec4))** Diagramas vectoriais nos quatro quadrantes (pontos 5 a 8), dispostos como no diagrama P–Q.
 """
 
-# ╔═╡ 851b5df4-ade8-5019-b87e-af7b588a8172
+# ╔═╡ 4f33c3b2-f236-530c-8d67-242388049622
 md"""
 **$(leg_fig(:fig_vecpq))** Diagramas vectoriais com factor de potência unitário (pontos 3 e 4) e como compensador síncrono (pontos 1 e 2).
 """
 
-# ╔═╡ b0f4f4cf-50ff-5332-b744-16a1daa585bc
+# ╔═╡ 851b5df4-ade8-5019-b87e-af7b588a8172
 md"""
 Na $(ref_fig(:fig_vec4)) a posição vertical da extremidade de ``\overline{E}_0`` é dada por ``E_0\sin\delta = X_s P/(3U_f)`` e a horizontal por ``E_0\cos\delta - U_f = X_s Q/(3U_f)``. Mudar de alternador para motor inverte ``\delta`` sem alterar ``E_0``. Mudar de sub para sobreexcitado alonga ``\overline{E}_0`` para lá da vertical da extremidade de ``\overline{U}``.
 
@@ -716,7 +710,7 @@ O carácter da corrente depende de quem se toma como referência. Sobreexcitada,
 Com ``P=0`` ($(ref_fig(:fig_vecpq))) os vectores ``\overline{U}``, ``jX_s\overline{I}`` e ``\overline{E}_0`` são colineares e a corrente fica a ±90° da tensão. O ponto 1 é sobreexcitado e o ponto 2 subexcitado, quer se parta do funcionamento como alternador, quer como motor.
 """
 
-# ╔═╡ a57c6b7f-82d6-5cf8-9357-7f8f42c1f11b
+# ╔═╡ d044bf67-b9be-523c-a3f0-c204d4040eb5
 md"""
 **$(leg_fig(:fig_escala))** Força electromotriz calculada em função da excitação, com os valores registados. O cursor multiplica a excitação das séries de 3 e 4,5 kW por um factor.
 """
@@ -726,39 +720,44 @@ md"""
 **$(leg_fig(:fig_mordey_aj))** Curvas de Mordey com a excitação das séries de 3 e 4,5 kW tal como foi registada (factor 1). O cursor multiplica-a por um factor entre 1 e 3,5; as séries de 0 e 1,5 kW não mudam.
 """
 
-# ╔═╡ 5b3045f9-7d21-56da-8aec-c1ccf0e5f511
+# ╔═╡ f1eff95d-51a3-5647-80d6-18f104317b48
 md"""
 **$(leg_fig(:fig_vteo))** Curvas de Mordey: pontos medidos, com a excitação registada, curvas previstas pelo modelo de pólos lisos (linhas) e linha de excitação óptima, ``\cos\varphi=1``. Os cursores aplicam o factor às séries de 3 e 4,5 kW e desenham a previsão para outra potência.
 """
 
-# ╔═╡ 8a8ed6da-4365-534c-8bf7-671fd87d74ea
+# ╔═╡ 94cd83cd-0412-5c64-a46a-cb8d108e8805
 md"""
 **$(leg_tab(:tab_min))** Vértices das curvas de Mordey. A 3 e 4,5 kW, ``I_{exc}`` é a média dos dois pontos de menor corrente. A coluna «× 2,5» mostra o valor com o factor sugerido pelos dados.
 """
 
-# ╔═╡ 85a261a3-b25d-5e9e-8145-ca16e722f275
+# ╔═╡ 43219c17-798f-5b9d-b44d-4839af88ff2d
 md"""
 **$(leg_fig(:fig_q))** Potência reactiva calculada, ``Q=\pm\sqrt{S^2-P^2}``, em função da excitação registada. O cursor aplica o factor às séries de 3 e 4,5 kW.
 """
 
-# ╔═╡ 8fd95037-fa2e-5a8d-8c15-0a294f3b2402
+# ╔═╡ 1b28e192-4b6c-5427-b35f-f3883ed6b279
 md"""
 **$(leg_tab(:tab_comp))** Decomposição da potência ao longo da curva de 1,5 kW. A 2 A, ``S`` calculada é inferior a ``P``, pelo desvio sistemático discutido na secção 4.3.3, e considerou-se ``Q=0``.
 """
 
-# ╔═╡ 4f307958-54e1-5550-a0df-f471c7778c38
+# ╔═╡ 9c419827-dbc1-520e-a383-379bc4ba5746
 md"""
 **$(leg_fig(:fig_vecv))** Diagramas vectoriais em três pontos da curva de Mordey de 1,5 kW (corrente multiplicada por 10). O cursor percorre os pontos medidos entre 3 e 8 A; o texto refere-se aos de 4 A.
 """
 
-# ╔═╡ c2120411-9a41-5524-bd43-e2674cc32c02
+# ╔═╡ 1799becf-84b8-5e7f-990c-c3c7397fa597
 md"""
-**$(leg_tab(:tab_balanco))** Balanço de potências por etapa (kW e kvar), com a terceira bancada calculada por diferença.
+**$(leg_tab(:tab_balanco))** Balanço de potências por etapa (kW e kvar), com a bancada 4 calculada por diferença.
+"""
+
+# ╔═╡ d2f8931d-8521-5d75-b9a3-ba2589326359
+md"""
+**$(leg_fig(:fig_balanco))** Repartição das potências activa e reactiva pelas três bancadas em cada etapa.
 """
 
 # ╔═╡ f0c5a8cc-b3a3-542a-9b53-92371b16fb0f
 md"""
-**$(leg_fig(:fig_balanco))** Repartição das potências activa e reactiva pelas três bancadas em cada etapa.
+**$(leg_fig(:fig_transito))** Potências activa e reactiva de cada bancada em cada etapa, lado a lado, e o seu trânsito entre as máquinas, o barramento e a carga. O sentido das setas é o do trânsito e a espessura cresce com a potência. O cursor percorre as nove etapas.
 """
 
 # ╔═╡ 9011898f-0f97-587c-a376-197939ece3e0
@@ -822,7 +821,7 @@ HTML("""
 </div>
 """)
 
-# ╔═╡ 76f4c86f-68dd-581a-8aa4-79c3963a3cbd
+# ╔═╡ 11a05060-b746-592a-bbb7-cc4cbce38b64
 HTML("""
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
     <img src='$(fonte_imagem("painel_fora_sincronismo.jpg"))' alt='Painel fora do sincronismo' style='max-width: 49%; width: auto;'>
@@ -863,9 +862,9 @@ end
 
 # ╔═╡ 3efe78b7-a553-5c26-b0d3-f7409bfe810f
 tabela("Etapa" => etapa, "P B3 [kW]" => P_b3, "Q B3 [kvar]" => Q_b3, "I B3 [A]" => I_b3,
-	"P B5 [kW]" => P_b5, "Q B5 [kvar]" => Q_b5, "Notas da 3.ª bancada" => nota_b)
+	"P B5 [kW]" => P_b5, "Q B5 [kvar]" => Q_b5, "Notas da B4" => nota_b)
 
-# ╔═╡ 94f12a78-ac82-5711-8218-c53715c7b251
+# ╔═╡ afad9be9-8d46-5c8c-9595-f4cba61e3721
 md"""
 ### 4.2.2 - Verificação dos valores e força electromotriz
 
@@ -878,7 +877,7 @@ Com o modelo de pólos lisos e ``R\approx 0``, como sugere o enunciado, a corren
 Usa-se ``X_s`` = $(vg(Xs, 1)) Ω, valor obtido das curvas de Mordey na [secção 4.3.1](#sec431).
 """
 
-# ╔═╡ 3ad6279e-3a5b-5e7d-a2d5-d2aaf92d1518
+# ╔═╡ 70e39bf6-6899-55ff-bee0-35faa8407da1
 md"""
 Obtém-se uma potência reactiva absorvida de $(vg(Q_x, 0)) VAr e uma reactância ``X_s`` ≈ $(vg(Xs, 1)) Ω. No TL5, a corrente permanente do curto-circuito deu ``X_d`` ≈ 22 Ω para o mesmo alternador. Os dois ensaios são independentes e concordam.
 
@@ -898,7 +897,7 @@ Levando o cursor a $(vg(k_exc)), as curvas tomam o aspecto esperado. Ficam encai
 O factor é uma **hipótese**, deduzida dos próprios dados. A $(ref_fig(:fig_mordey)) e as que se seguem mostram os valores registados, e o factor só é aplicado quando se mexe no cursor. Para excitações muito baixas o acordo é pior, porque aí o binário de relutância pesa e o modelo de pólos lisos atribui a ``E_0`` um valor superior ao real.
 """
 
-# ╔═╡ d8f785ad-433a-5a24-adb9-78d24f72a38b
+# ╔═╡ d0d22447-e4c6-5246-bc1a-263b00c2da6d
 md"""
 ### 4.3.3 - Curvas medidas e curvas teóricas
 
@@ -911,7 +910,7 @@ Com ``X_s`` e ``E_0=f(I_{exc})`` conhecidos, a curva V de qualquer potência pod
 As curvas de 0 e 1,5 kW serviram para o ajuste e por isso coincidem com os pontos quase por construção. As de 3 e 4,5 kW são uma verdadeira previsão, a comparar com os pontos medidos. Com os valores registados não coincidem; a comparação faz sentido com o cursor em $(vg(k_exc)).
 """
 
-# ╔═╡ 76443dfa-45ca-5bb8-bb34-d4fc7c26118c
+# ╔═╡ 8a8ed6da-4365-534c-8bf7-671fd87d74ea
 md"""
 No vértice de cada curva ``Q=0`` e a corrente só tem componente activa, ``I=P/(\sqrt{3}\,U)``. As correntes mínimas da $(ref_tab(:tab_min)) ficam abaixo deste valor, o que a 400 V não é fisicamente possível, e a diferença é de 8 % nas três potências. Um desvio tão constante indica um erro sistemático: ou o amperímetro indicava cerca de 8 % a menos, ou a tensão era cerca de 8 % superior a 400 V, ou o medidor de ``P`` indicava a mais. No TL4.3 a corrente da bancada 3 mostra um desvio do mesmo sinal ([secção 4.4.1](#sec441)). A estimativa de ``X_s`` passaria para cerca de 20 Ω no primeiro caso e 23 Ω no segundo, e as conclusões não mudam.
 
@@ -920,20 +919,20 @@ A linha de excitação óptima inclina-se para a direita: quanto maior for a pot
 Com esse factor, o ramo sobreexcitado de 3 e 4,5 kW fica próximo da previsão. O subexcitado afasta-se mais, sobretudo a 4,5 kW. Alguns pontos medidos vão além do limite em que as linhas do modelo terminam (``\delta=90°``). A máquina real manteve-se em sincronismo nessa zona, com a ajuda do binário de relutância que o modelo de pólos lisos ignora.
 """
 
-# ╔═╡ 1799becf-84b8-5e7f-990c-c3c7397fa597
+# ╔═╡ ac1c163d-fa80-5931-8318-7352607aaa06
 begin
-	P_bx = round.(P_c .- P_b3 .- P_b5, digits=2) .+ 0.0
-	Q_bx = round.(Q_c .- Q_b3 .- Q_b5, digits=2) .+ 0.0
+	P_b4 = round.(P_c .- P_b3 .- P_b5, digits=2) .+ 0.0
+	Q_b4 = round.(Q_c .- Q_b3 .- Q_b5, digits=2) .+ 0.0
 	Icalc_b3 = round.(hypot.(P_b3, Q_b3) .* 1000 ./ (√3 * U_N), digits=2)
-	tabela("Etapa" => etapa, "P carga [kW]" => P_c, "P B3" => P_b3, "P B5" => P_b5, "P 3.ª (calc.)" => P_bx,
-		"Q carga [kvar]" => Q_c, "Q B3" => Q_b3, "Q B5" => Q_b5, "Q 3.ª (calc.)" => Q_bx)
+	tabela("Etapa" => etapa, "P carga [kW]" => P_c, "P B3" => P_b3, "P B4 (calc.)" => P_b4, "P B5" => P_b5,
+		"Q carga [kvar]" => Q_c, "Q B3" => Q_b3, "Q B4 (calc.)" => Q_b4, "Q B5" => Q_b5)
 end
 
 # ╔═╡ 236aa4a8-bb05-5d5f-a36c-d0d18b99510d
 md"""
-Os valores calculados na $(ref_tab(:tab_balanco)) concordam com o que a terceira bancada anotou. Na etapa 2 obtém-se $(vg(Q_bx[2])) kvar, contra os 1000 VAr escritos. Na etapa 3 o cálculo dá $(vg(Q_bx[3])) kvar, e a nota diz «Q capacitiva». Na etapa 5 obtém-se $(vg(P_bx[5])) kW, contra os 1500 W pretendidos.
+Os valores calculados na $(ref_tab(:tab_balanco)) concordam com o que a bancada 4 anotou. Na etapa 2 obtém-se $(vg(Q_b4[2])) kvar, contra os 1000 VAr escritos. Na etapa 3 o cálculo dá $(vg(Q_b4[3])) kvar, e a nota diz «Q capacitiva». Na etapa 5 obtém-se $(vg(P_b4[5])) kW, contra os 1500 W pretendidos.
 
-A etapa 6 é a que fecha pior: sobram $(vg(abs(P_bx[6]))) kW. A carga é resistiva, e o seu consumo cresce com o quadrado da tensão. Como a tensão estava acima de 400 V (foi preciso baixar a excitação), os 5,8 kW nominais subestimam a carga. Uma tensão 5 % acima bastaria para a levar a $(vg(5.8*1.05^2, 1)) kW.
+A etapa 6 é a que fecha pior: sobram $(vg(abs(P_b4[6]))) kW. A carga é resistiva, e o seu consumo cresce com o quadrado da tensão. Como a tensão estava acima de 400 V (foi preciso baixar a excitação), os 5,8 kW nominais subestimam a carga. Uma tensão 5 % acima bastaria para a levar a $(vg(5.8*1.05^2, 1)) kW.
 
 Na bancada 3 a corrente medida ficou sempre abaixo da calculada a 400 V a partir de ``P`` e ``Q``: por exemplo, 8,5 A contra $(vg(Icalc_b3[7])) A na etapa 7 e 4 A contra $(vg(Icalc_b3[5])) A na etapa 5. O desvio tem sempre o mesmo sinal, o que sugere um erro sistemático de leitura ou uma tensão superior a 400 V. A tensão não foi registada em cada etapa, pelo que não é possível decidir.
 """
@@ -944,7 +943,7 @@ md"""
 
 Na etapa 6 toda a potência activa passou para a bancada 3 e as outras duas ficaram apenas com a reactiva. Na etapa 7 desligaram as respectivas turbinas e continuaram em sincronismo, como motores síncronos em vazio sobreexcitados. A bancada 5 passou de 0 para −0,4 kW e manteve os 1,6 kvar. O medidor mudou de indutivo para capacitivo: uma máquina que absorve ``P`` e fornece ``Q`` é vista pela rede como um condensador com perdas.
 
-O custo desta função é pequeno. Na etapa 7 a bancada 3 fornecia 6,5 kW para uma carga de 5,8 kW. Os $(vg(P_b3[7] - P_c[7], 1)) kW de diferença alimentavam as perdas dos dois compensadores, 0,4 kW na bancada 5 e cerca de $(vg(abs(P_bx[7]))) kW na terceira. No fim, sem carga, a bancada 3 ainda fornecia 0,75 kW: «é o que as outras bancadas estão a consumir».
+O custo desta função é pequeno. Na etapa 7 a bancada 3 fornecia 6,5 kW para uma carga de 5,8 kW. Os $(vg(P_b3[7] - P_c[7], 1)) kW de diferença alimentavam as perdas dos dois compensadores, 0,4 kW na bancada 5 e cerca de $(vg(abs(P_b4[7]))) kW na bancada 4. No fim, sem carga, a bancada 3 ainda fornecia 0,75 kW: «é o que as outras bancadas estão a consumir».
 
 Libertada da reactiva, a bancada 3 trabalhou com ``\cos\varphi=1`` e pôde entregar 6,5 kW, perto dos 7 kW da chapa. Se tivesse também de fornecer os 2,9 kvar, a potência aparente subiria para $(vg(hypot(6.5, 2.9), 1)) kVA.
 
@@ -961,7 +960,7 @@ begin
 
 end;
 
-# ╔═╡ 9abd3464-d95f-5613-b0b5-87d1c5b6b4d4
+# ╔═╡ 94f12a78-ac82-5711-8218-c53715c7b251
 begin
 	Icalc_q = @. hypot(P_q, Q_q) * 1000 / (√3 * U_N)
 	E0_q    = [abs(fem(P_q[k], Q_q[k])) for k in 1:9]
@@ -971,14 +970,14 @@ begin
 		"E₀/I_exc [V/A]" => round.(Int, E0_q ./ Iexc_q))
 end
 
-# ╔═╡ f6fc0a40-d362-52a1-ba69-885c2a23a453
+# ╔═╡ 5e93e7bb-1f45-585d-adfc-786783c36898
 md"""
 Na $(ref_tab(:tab_e0q)) a corrente medida fica, em quase todos os pontos, acima da calculada, até $(vg(maximum(I_q .- Icalc_q), 2)) A. ``P`` e ``Q`` foram acertados para valores redondos (0 ou ±1), e um desvio de 0,3 a 0,4 kW ou kvar nas leituras chega para explicar esta diferença.
 
 A razão ``E_0/I_{exc}`` varia pouco, entre $(round(Int, minimum(E0_q ./ Iexc_q))) e $(round(Int, maximum(E0_q ./ Iexc_q))) V/A. A força electromotriz calculada só a partir de ``P`` e ``Q`` é, portanto, quase proporcional à excitação medida, como seria de esperar numa zona pouco saturada. O ângulo de carga é positivo como alternador, negativo como motor e nulo quando ``P=0``.
 """
 
-# ╔═╡ 97e0d163-3deb-5533-b311-a46da9ba1c14
+# ╔═╡ bf7abfc7-13c1-5cc2-8965-0a125108477d
 begin
 	# Q (kvar) e E₀ (V/fase) a partir de P (kW), I (A) e do ramo (+1 sobreexcitado, −1 subexcitado)
 	Q_ramo(P, I, s) = s * √max((√3 * U_N * I / 1000)^2 - P^2, 0.0)
@@ -1004,7 +1003,7 @@ begin
 	k_min = ix_m1s[1] / ix_min_1        # razão entre as duas leituras do mínimo a 1,5 kW
 end;
 
-# ╔═╡ d0d22447-e4c6-5246-bc1a-263b00c2da6d
+# ╔═╡ 75d665c0-65cd-5092-adba-40f3b27b44e8
 md"""
 Os pontos de 0 e 1,5 kW definem a mesma curva, com um desvio eficaz de $(vg(rms_ref, 0)) V, incluindo a curvatura da saturação acima de cerca de 1 A. Os de 3 e 4,5 kW, tal como foram registados, ficam fora dela, como mostra a $(ref_fig(:fig_escala)): dariam mais de 400 V por fase com 0,7 A, quando a mesma excitação a 1,5 kW dá menos de 200 V. A máquina é a mesma, portanto o problema está na escala da leitura.
 
@@ -1013,7 +1012,7 @@ O factor que melhor leva cada série à curva comum é $(vg(k3)) a 3 kW e $(vg(k
 O desvio deve-se provavelmente a um erro no ensaio ou no registo dos dados, por exemplo uma mudança de aparelho, de alcance ou de ligação na medida de ``I_{exc}`` depois da curva de 1,5 kW que não foi anotada. A $(ref_fig(:fig_mordey_aj)) parte dos valores registados e permite aplicar o factor.
 """
 
-# ╔═╡ 4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
+# ╔═╡ d8f785ad-433a-5a24-adb9-78d24f72a38b
 begin
 	# I (A) previsto para P (kW) e Iexc (A); NaN para lá do limite de estabilidade do modelo
 	function I_teo(P, x)
@@ -1033,7 +1032,7 @@ begin
 	I_opt = P_opt .* 1000 ./ (3U_f)
 end;
 
-# ╔═╡ 94cd83cd-0412-5c64-a46a-cb8d108e8805
+# ╔═╡ 5b3045f9-7d21-56da-8aec-c1ccf0e5f511
 let
 	Pn = [1.5, 3.0, 4.5]
 	Imin = [2.0, 4.0, 6.0]
@@ -1043,7 +1042,7 @@ let
 		"I_exc óptima prevista [A]" => round.(iexc_opt.(Pn), digits=2))
 end
 
-# ╔═╡ 1b28e192-4b6c-5427-b35f-f3883ed6b279
+# ╔═╡ 85a261a3-b25d-5e9e-8145-ca16e722f275
 let
 	Ii = [2, 5, 8, 11]
 	S = √3 .* U_N .* Ii ./ 1000
@@ -1053,7 +1052,7 @@ let
 		"I_exc sub [mA]" => [ix_m1s[findfirst(==(i), I_m1s)] for i in Ii], "I_exc sobre [mA]" => [ix_m1e[findfirst(==(i), I_m1e)] for i in Ii])
 end
 
-# ╔═╡ 7d65585c-0aaf-5baa-9abb-42d8d102c849
+# ╔═╡ 8fd95037-fa2e-5a8d-8c15-0a294f3b2402
 md"""
 Ao longo de uma curva V a potência activa não muda, porque o binário no veio está fixo. O que cresce para um lado e para o outro do vértice é ``Q``, e com ela ``S`` e a corrente. Na $(ref_tab(:tab_comp)), entre 2 e 11 A a potência aparente passa de 1,4 para 7,6 kVA e o factor de potência cai de 1 para 0,20, sem que a máquina converta mais energia.
 
@@ -1072,7 +1071,7 @@ As curvas de Mordey têm a forma em V esperada, com o vértice 8 % abaixo de ``I
 
 As correntes de excitação registadas a 3 e 4,5 kW são incompatíveis com as restantes. Três estimativas ($(vg(k3)); $(vg(k4)) e $(vg(k_min, 2))) indicam que estão reduzidas por um factor de cerca de 2,5, provavelmente por um erro no ensaio ou no registo dos dados. Com esse ajuste as curvas ficam com o aspecto esperado, mas a correcção continua a ser uma hipótese, e só a repetição de alguns pontos a pode confirmar.
 
-No paralelo em rede isolada, a tensão e a frequência desceram com a carga e foram repostas actuando na excitação e na velocidade. Para mudar a repartição sem as alterar, os reguladores de duas máquinas tiveram de actuar em sentidos opostos. Os registos das três bancadas são coerentes entre si: a potência da terceira, calculada por diferença, concorda com as notas que tomou.
+No paralelo em rede isolada, a tensão e a frequência desceram com a carga e foram repostas actuando na excitação e na velocidade. Para mudar a repartição sem as alterar, os reguladores de duas máquinas tiveram de actuar em sentidos opostos. Os registos das três bancadas são coerentes entre si: a potência da bancada 4, calculada por diferença, concorda com as notas que tomou.
 
 Com duas máquinas em compensador síncrono, a bancada 3 forneceu 6,5 kW com factor de potência unitário e as outras asseguraram a reactiva, com um consumo próprio de cerca de 0,7 kW no conjunto.
 
@@ -1129,12 +1128,19 @@ begin
 
 	simbolos = Dict("circulo" => "circle", "quadrado" => "square", "losango" => "diamond", "triangulo" => "triangle-up")
 	marca(s) = attr(color=s.cor, symbol=simbolos[s.forma], size=8)
-	linha_mordey(s) = scatter(x=s.x, y=s.y, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
-		hovertemplate="I_exc = %{x:.0f} mA<br>I = %{y:.1f} A")
+	linha_mordey(s; extra="") = scatter(x=s.x, y=s.y, hovertext=string.(s.x) .* " mA", mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
+		hovertemplate="I_exc = %{x:.0f} mA<br>I = %{y:.1f} A" * extra)
 	nominal(xmax) = scatter(x=[0, xmax], y=[12, 12], mode="lines", name="I nominal", line=attr(color="gray", dash="dash", width=1), hoverinfo="skip")
 
 	# Cursor do factor sobre I_exc das séries de 3 e 4,5 kW; em 1 ficam os valores registados
-	estado(k) = k == 1 ? "valores registados" : "I_exc de 3 e 4,5 kW multiplicada por $(vg(k, 2))"
+	# e o subtítulo indica a excitação resultante (gama e vértice)
+	function estado(k)
+		gama(sub, sobre) = "$(vg(k * minimum(sub), 0)) a $(vg(k * maximum(sobre), 0)) mA (vértice $(vg(k * (sub[1] + sobre[1]) / 2, 0)) mA)"
+		return (k == 1 ? "Factor 1: valores registados" : "Factor $(vg(k, 2)) sobre a I_exc de 3 e 4,5 kW") *
+			"<br>I_exc a 3 kW: $(gama(ix_m3s, ix_m3e));  a 4,5 kW: $(gama(ix_m4s, ix_m4e))"
+	end
+	registada(s) = string.(s.x) .* " mA"
+	margem_factor(n=1) = attr(l=65, r=20, t=125, b=60 + 85n)
 	function cursor_factor(titulo, indices; escala=1)
 		cursor(1:0.05:3.5, 1; nome="Factor sobre I_exc (3 e 4,5 kW)", casas=2, metodo="update") do k
 			[attr(x=[k * escala .* s.x for s in series_mordey[3:4]]), Dict("title.text" => titulo(k)), indices]
@@ -1146,7 +1152,7 @@ end;
 plot(vcat([linha_mordey(s) for s in series_mordey], nominal(2150)),
 	moldura(altura=470, titulo="Curvas de Mordey: valores registados", xaxis=eixo("I_exc registada (mA)", [0, 2150]), yaxis=eixo("I (A)", [0, 13])))
 
-# ╔═╡ 656465d5-8124-5c20-9745-26b03d1e9ea3
+# ╔═╡ 0e715864-100f-5a47-ae87-42d52b0e2aed
 let
 	raios = [scatter(x=[0, Q_q[k]], y=[0, P_q[k]], mode="lines", line=attr(color="gray", width=1, dash="dot"), hoverinfo="skip", showlegend=false) for k in 2:9]
 	pontos = scatter(x=Q_q, y=P_q, mode="markers+text", text=string.(0:8), textposition="top right", textfont=attr(size=15), showlegend=false,
@@ -1161,64 +1167,103 @@ let
 			nota(-1, -1.5, "III: motor<br>subexcitado"), nota(1, -1.5, "IV: motor<br>sobreexcitado")]))
 end
 
-# ╔═╡ d044bf67-b9be-523c-a3f0-c204d4040eb5
+# ╔═╡ 97e0d163-3deb-5533-b311-a46da9ba1c14
 let
 	xs = 0:0.02:2.1
 	aj = series_mordey[3:4]
 	desvio(k) = √(sum(sum((E0_ref.(k .* s.x ./ 1000) .- s.E).^2) for s in aj) / sum(length(s.x) for s in aj))
-	titulo(k) = "E₀ em função de I_exc<br><sup>$(estado(k)); desvio de 3 e 4,5 kW em relação ao ajuste: $(vg(desvio(k), 0)) V</sup>"
+	titulo(k) = "E₀ em função de I_exc<br><sup>$(estado(k))<br>Desvio de 3 e 4,5 kW em relação ao ajuste: $(vg(desvio(k), 0)) V</sup>"
 	ajuste = scatter(x=xs, y=E0_ref.(xs), mode="lines", name="ajuste (0 e 1,5 kW)", line=attr(color="black", width=1.5, dash="dash"), hoverinfo="skip")
-	pts = [scatter(x=s.x ./ 1000, y=s.E, mode="markers", name=s.nome, marker=marca(s), hovertemplate="I_exc = %{x:.3f} A<br>E₀ = %{y:.0f} V") for s in series_mordey]
-	plot(vcat(ajuste, pts), moldura(altura=580, titulo=titulo(1), sliders=[cursor_factor(titulo, [3, 4]; escala=1/1000)],
+	pts = [scatter(x=s.x ./ 1000, y=s.E, mode="markers", name=s.nome, marker=marca(s), hovertext=registada(s), hovertemplate="I_exc = %{x:.3f} A (registada: %{hovertext})<br>E₀ = %{y:.0f} V") for s in series_mordey]
+	plot(vcat(ajuste, pts), moldura(altura=670, margin=attr(l=65, r=20, t=185, b=145), titulo=titulo(1), sliders=[cursor_factor(titulo, [3, 4]; escala=1/1000)],
 		xaxis=eixo("I_exc (A)", [0, 2.1]), yaxis=eixo("E₀ (V/fase)", [0, 520])))
 end
 
 # ╔═╡ 28453912-a502-5919-b387-0df20bbd3843
 let
-	v3, v4 = (ix_m3s[1] + ix_m3e[1]) / 2, (ix_m4s[1] + ix_m4e[1]) / 2
-	titulo(k) = "Curvas de Mordey com factor ajustável<br><sup>$(estado(k)); I_exc no vértice: $(ix_m1s[1]) mA a 1,5 kW, $(vg(k * v3, 0)) mA a 3 kW, $(vg(k * v4, 0)) mA a 4,5 kW</sup>"
-	plot(vcat([linha_mordey(s) for s in series_mordey], nominal(2700)),
-		moldura(altura=580, titulo=titulo(1), sliders=[cursor_factor(titulo, [2, 3])], xaxis=eixo("I_exc (mA)", [0, 2700]), yaxis=eixo("I (A)", [0, 13])))
+	titulo(k) = "Curvas de Mordey com factor ajustável<br><sup>$(estado(k))</sup>"
+	plot(vcat([linha_mordey(s; extra="<br>I_exc registada = %{hovertext}") for s in series_mordey], nominal(2700)),
+		moldura(altura=615, margin=margem_factor(), titulo=titulo(1), sliders=[cursor_factor(titulo, [2, 3])], xaxis=eixo("I_exc (mA)", [0, 2700]), yaxis=eixo("I (A)", [0, 13])))
 end
 
-# ╔═╡ f1eff95d-51a3-5647-80d6-18f104317b48
+# ╔═╡ 4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
 let
 	xs = collect(0:0.005:2.1)
 	titulo(k) = "Curvas de Mordey: medidas e previstas<br><sup>$(estado(k))</sup>"
 	teo = [scatter(x=xs, y=I_teo.(s.P, xs), mode="lines", line=attr(color=s.cor, width=1.5), legendgroup=s.nome, showlegend=false, hoverinfo="skip") for s in series_mordey]
 	pts = [scatter(x=s.x ./ 1000, y=s.y, mode="markers", name=s.nome, legendgroup=s.nome, marker=marca(s),
-		hovertemplate="I_exc = %{x:.3f} A<br>I medida = %{y:.1f} A") for s in series_mordey]
+		hovertext=registada(s), hovertemplate="I_exc = %{x:.3f} A (registada: %{hovertext})<br>I medida = %{y:.1f} A") for s in series_mordey]
 	opt = scatter(x=x_opt, y=I_opt, mode="lines", name="excitação óptima", line=attr(color="black", dash="dash", width=1.5), hoverinfo="skip")
 	extra = scatter(x=xs, y=fill(NaN, length(xs)), mode="lines", name="curva adicional", line=attr(color="#444", width=3), hovertemplate="I_exc = %{x:.2f} A<br>I prevista = %{y:.1f} A")
 	c = cursor(0:0.5:7, 0; nome="Curva adicional, P", un="kW", casas=1, linha=2) do P
 		[attr(y=[P == 0 ? fill(NaN, length(xs)) : I_teo.(P, xs)]), [10]]
 	end
-	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=690, titulo=titulo(1), sliders=[cursor_factor(titulo, [6, 7]; escala=1/1000), c],
+	plot(vcat(teo, pts, opt, nominal(2.15), extra), moldura(altura=725, margin=margem_factor(2), titulo=titulo(1), sliders=[cursor_factor(titulo, [6, 7]; escala=1/1000), c],
 		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("I (A)", [0, 13])))
 end
 
-# ╔═╡ 43219c17-798f-5b9d-b44d-4839af88ff2d
+# ╔═╡ e3c944e2-1a52-5a6b-918d-e770a4f91960
 let
 	titulo(k) = "Potência reactiva ao longo das curvas V<br><sup>$(estado(k))</sup>"
 	tr = [scatter(x=s.x ./ 1000, y=s.Q, mode="lines+markers", name=s.nome, line=attr(color=s.cor), marker=marca(s),
-		customdata=√3 .* U_N .* s.y ./ 1000, hovertemplate="I_exc = %{x:.3f} A<br>Q = %{y:.2f} kvar<br>S = %{customdata:.2f} kVA") for s in series_mordey]
-	plot(tr, moldura(altura=570, titulo=titulo(1), sliders=[cursor_factor(titulo, [2, 3]; escala=1/1000)],
+		customdata=√3 .* U_N .* s.y ./ 1000, hovertext=registada(s), hovertemplate="I_exc = %{x:.3f} A (registada: %{hovertext})<br>Q = %{y:.2f} kvar<br>S = %{customdata:.2f} kVA") for s in series_mordey]
+	plot(tr, moldura(altura=605, margin=margem_factor(), titulo=titulo(1), sliders=[cursor_factor(titulo, [2, 3]; escala=1/1000)],
 		xaxis=eixo("I_exc (A)", [0, 2.15]), yaxis=eixo("Q (kvar)", [-8.5, 8.5]; zeroline=true, zerolinecolor="black", zerolinewidth=1)))
 end
 
-# ╔═╡ d2f8931d-8521-5d75-b9a3-ba2589326359
+# ╔═╡ c2120411-9a41-5524-bd43-e2674cc32c02
 let
-	nomes = ["bancada 3", "bancada 5", "3.ª bancada (calculada)"]
-	barras(vals, i, un) = [bar(x=1:9, y=v, name=nomes[j], legendgroup=nomes[j], showlegend=(i == 1), marker_color=cores[j], xaxis=ref("x", i), yaxis=ref("y", i),
+	nomes = ["bancada 3", "bancada 4 (calculada)", "bancada 5"]
+	cor_b = cores[[1, 3, 2]]
+	barras(vals, i, un) = [bar(x=1:9, y=v, name=nomes[j], legendgroup=nomes[j], showlegend=(i == 1), marker_color=cor_b[j], xaxis=ref("x", i), yaxis=ref("y", i),
 		hovertext=etapa, hovertemplate="%{hovertext}<br>%{y:.2f} $un") for (j, v) in enumerate(vals)]
 	carga(v, i) = scatter(x=reduce(vcat, [[k - 0.42, k + 0.42, NaN] for k in 1:9]), y=reduce(vcat, [[c, c, NaN] for c in v]), mode="lines", name="carga", legendgroup="carga",
 		showlegend=(i == 1), line=attr(color="black", width=2.5), xaxis=ref("x", i), yaxis=ref("y", i), hovertemplate="%{y:.1f}")
 	ex(i) = eixo("Etapa", [0.4, 9.6]; dtick=1, anchor=ref("y", i))
-	plot(vcat(barras([P_b3, P_b5, P_bx], 1, "kW"), carga(P_c, 1), barras([Q_b3, Q_b5, Q_bx], 2, "kvar"), carga(Q_c, 2)),
+	plot(vcat(barras([P_b3, P_b4, P_b5], 1, "kW"), carga(P_c, 1), barras([Q_b3, Q_b4, Q_b5], 2, "kvar"), carga(Q_c, 2)),
 		moldura(altura=680, barmode="group", xaxis=ex(1), xaxis2=ex(2),
 			yaxis=eixo("P (kW)", [-1.3, 7.5]; domain=[0.58, 1], anchor="x", zeroline=true, zerolinecolor="black", zerolinewidth=1),
 			yaxis2=eixo("Q (kvar)", [-3, 3.5]; domain=[0, 0.42], anchor="x2", zeroline=true, zerolinecolor="black", zerolinewidth=1),
 			annotations=[titulo_painel(0.5, 1, "Potência activa"), titulo_painel(0.5, 0.42, "Potência reactiva")]))
+end
+
+# ╔═╡ 3c1f5419-ce3b-5b42-9db7-51eebf4fc143
+let
+	corP, corQ = "#d62728", "#1f77b4"
+	nomes = ["bancada 3", "bancada 4<br>(calculada)", "bancada 5", "carga"]
+	Ps(i) = [P_b3[i], P_b4[i], P_b5[i], P_c[i]]
+	Qs(i) = [Q_b3[i], Q_b4[i], Q_b5[i], Q_c[i]]
+	valores(v) = [vg(x, 2) for x in v]
+	barra(v, nome, cor, un) = bar(x=nomes, y=v, name=nome, marker_color=cor, text=valores(v), textposition="outside", cliponaxis=false,
+		hovertemplate="%{x}: %{text} $(un)<extra></extra>")
+
+	# Seta entre as alturas ya e yb: o sentido é o do trânsito e a espessura cresce com a potência
+	function seta(x, ya, yb, v, cor)
+		a, b = v >= 0 ? (ya, yb) : (yb, ya)
+		attr(x=x, y=b, ax=x, ay=a, xref="x2", yref="y2", axref="x2", ayref="y2", text="", showarrow=true, arrowhead=2, arrowsize=0.7,
+			arrowwidth=1.5 + 1.1 * abs(v), arrowcolor=cor, opacity=(abs(v) < 0.05 ? 0 : 1))
+	end
+	nota(x, y, t; cor="black", tam=12, ancora="center") = attr(x=x, y=y, xref="x2", yref="y2", text=t, showarrow=false, xanchor=ancora, font=attr(color=cor, size=tam))
+	function notas(i)
+		P, Q = Ps(i), Qs(i)
+		r = [titulo_painel(0.225, 1, "Potências"), titulo_painel(0.775, 1, "Trânsito de potências"), nota(0.02, 1.82, "barramento"; ancora="left")]
+		for (j, x, y1, y2, yn) in ((1, 0.7, 3.3, 2.1, 3.62), (2, 2.1, 3.3, 2.1, 3.62), (3, 3.5, 3.3, 2.1, 3.62), (4, 2.1, 1.9, 0.7, 0.45))
+			push!(r, seta(x - 0.14, y1, y2, P[j], corP), seta(x + 0.14, y1, y2, Q[j], corQ), nota(x, yn, "<b>$(nomes[j])</b>"; tam=13),
+				nota(x - 0.27, (y1 + y2) / 2, "$(vg(abs(P[j]), 2))<br>kW"; cor=corP, ancora="right"),
+				nota(x + 0.27, (y1 + y2) / 2, "$(vg(abs(Q[j]), 2))<br>kvar"; cor=corQ, ancora="left"))
+		end
+		return r
+	end
+	titulo(i) = "Etapa $(etapa[i])"
+	c = cursor(1:9, 1; nome="Etapa", casas=0, metodo="update") do i
+		[attr(y=[Ps(i), Qs(i)], text=[valores(Ps(i)), valores(Qs(i))]), Dict("annotations" => notas(i), "title.text" => titulo(i)), [0, 1]]
+	end
+	barramento = scatter(x=[0, 4.2], y=[2, 2], mode="lines", line=attr(color="black", width=5), hoverinfo="skip", showlegend=false, xaxis="x2", yaxis="y2")
+	plot([barra(Ps(1), "P (kW)", corP, "kW"), barra(Qs(1), "Q (kvar)", corQ, "kvar"), barramento],
+		moldura(altura=590, titulo=titulo(1), sliders=[c], barmode="group", annotations=notas(1), margin=attr(l=65, r=20, t=105, b=145),
+			legend=attr(orientation="h", x=0.225, xanchor="center", y=1.06, yanchor="bottom"),
+			xaxis=eixo("", [-0.5, 3.5]; domain=[0, 0.45]), yaxis=eixo("P (kW), Q (kvar)", [-3.2, 7.5]; zeroline=true, zerolinecolor="black", zerolinewidth=1),
+			xaxis2=attr(range=[0, 4.2], domain=[0.53, 1], anchor="y2", visible=false), yaxis2=attr(range=[0.2, 3.95], anchor="x2", visible=false)))
 end
 
 # ╔═╡ 007d1792-2d79-5054-8910-dffc21cf09ba
@@ -1270,7 +1315,7 @@ let
 	paralelo(f, u, tf, tu; P0=2.9, Q0=1.0, Ps=0:0.1:5.8, Qs=0:0.1:2.9, nP="P final do alternador 1", nQ="Q final do alternador 1", yf=[48, 52])
 end
 
-# ╔═╡ 7f0c1f72-e8ac-5076-9de6-14fb048cae34
+# ╔═╡ 4f307958-54e1-5550-a0df-f471c7778c38
 md"""
 Nos três diagramas da $(ref_fig(:fig_vecv)) a extremidade de ``\overline{E}_0`` está à mesma altura, porque ``E_0\sin\delta`` é proporcional a ``P``. Do primeiro para o terceiro ``E_0`` aumenta, ``\delta`` diminui e a corrente roda de adiantada para atrasada. A corrente é a mesma no primeiro e no terceiro, mas não a margem de estabilidade: o ângulo de carga é $(vg(rad2deg(angle(fem(1.5, Q_ramo(1.5, 4, -1)))), 0))° no ponto subexcitado e $(vg(rad2deg(angle(fem(1.5, Q_ramo(1.5, 4, 1)))), 0))° no sobreexcitado.
 """
@@ -1320,15 +1365,15 @@ begin
 	end
 end;
 
-# ╔═╡ f346d016-0cd1-57a6-8ff1-6de423fba610
+# ╔═╡ 2f48ee02-7dd5-5e73-8636-78eb0ad55e53
 vectores_PQ([("Ponto 8: alternador subexcitado", 1, -1), ("Ponto 5: alternador sobreexcitado", 1, 1),
 	("Ponto 7: motor subexcitado", -1, -1), ("Ponto 6: motor sobreexcitado", -1, 1)])
 
-# ╔═╡ 4f33c3b2-f236-530c-8d67-242388049622
+# ╔═╡ dd33b6f9-1357-56e0-b317-f0b331c140be
 vectores_PQ([("Ponto 4: alternador, cos φ = 1", 1, 0), ("Ponto 3: motor, cos φ = 1", -1, 0),
 	("Ponto 2: compensador subexcitado", 0, -1), ("Ponto 1: compensador sobreexcitado", 0, 1)])
 
-# ╔═╡ 9c419827-dbc1-520e-a383-379bc4ba5746
+# ╔═╡ e7e74d52-164c-55af-b526-9932c0976c99
 let
 	K = 10
 	Is = 3:8
@@ -2019,10 +2064,10 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─d044bf67-b9be-523c-a3f0-c204d4040eb5
 # ╟─a57c6b7f-82d6-5cf8-9357-7f8f42c1f11b
 # ╟─75d665c0-65cd-5092-adba-40f3b27b44e8
-# ╟─d0d22447-e4c6-5246-bc1a-263b00c2da6d
 # ╟─28453912-a502-5919-b387-0df20bbd3843
 # ╟─8e758af2-cda5-50ed-a2da-40167d1fd444
 # ╟─abedbe98-4d20-551f-bb4e-d950a623c536
+# ╟─d0d22447-e4c6-5246-bc1a-263b00c2da6d
 # ╟─d8f785ad-433a-5a24-adb9-78d24f72a38b
 # ╟─4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
 # ╟─f1eff95d-51a3-5647-80d6-18f104317b48
@@ -2046,6 +2091,7 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─1799becf-84b8-5e7f-990c-c3c7397fa597
 # ╟─c2120411-9a41-5524-bd43-e2674cc32c02
 # ╟─d2f8931d-8521-5d75-b9a3-ba2589326359
+# ╟─3c1f5419-ce3b-5b42-9db7-51eebf4fc143
 # ╟─f0c5a8cc-b3a3-542a-9b53-92371b16fb0f
 # ╟─236aa4a8-bb05-5d5f-a36c-d0d18b99510d
 # ╟─9011898f-0f97-587c-a376-197939ece3e0

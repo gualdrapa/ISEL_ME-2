@@ -9,28 +9,15 @@
 using Markdown
 using InteractiveUtils
 
-# This Pluto notebook uses @bind for interactivity. When running this notebook outside of Pluto, the following 'mock version' of @bind gives bound variables a default value (instead of an error).
-macro bind(def, element)
-    #! format: off
-    return quote
-        local iv = try Base.loaded_modules[Base.PkgId(Base.UUID("6e696c72-6542-2067-7265-42206c756150"), "AbstractPlutoDingetjes")].Bonds.initial_value catch; b -> missing; end
-        local el = $(esc(element))
-        global $(esc(def)) = Core.applicable(Base.get, el) ? Base.get(el) : iv(el)
-        el
-    end
-    #! format: on
-end
-
 # ╔═╡ 9025b7d8-e7cf-58fe-bc55-da78ccf6f915
-using PlutoUI, PlutoTeachingTools, Plots
+using PlutoUI, PlutoTeachingTools
 #=
 Short packages description:
  - PlutoUI.jl, to add interactivity objects to notebook
  - PlutoTeachingTools.jl, to enhance the notebook
- - Plots.jl, visualization interface and toolset to build graphics
 =#
 
-# ╔═╡ 502cff79-e3ea-5e47-bd59-37666daa111e
+# ╔═╡ 97a94766-016b-52df-95ee-85a7b7466da5
 using Base64: base64encode
 
 # ╔═╡ ce436b55-24ec-5e9a-923b-5b4eb74d0b24
@@ -163,7 +150,7 @@ md"""
 md"""
 # 3 - Resultados experimentais
 
-Apresentam-se os valores registados em cada ensaio, sem interpretação nesta fase.
+Apresentam-se os valores registados em cada ensaio, sem interpretação nesta fase. Os gráficos do relatório são interactivos: ao passar o rato (ou tocar) num ponto aparecem os seus valores, e na legenda pode ligar-se e desligar-se cada série. Os textos referem-se aos valores iniciais dos cursores.
 """
 
 # ╔═╡ d9a3cf9c-f713-59e5-92c1-0661d07766c6
@@ -282,7 +269,7 @@ md"""
 md"""
 ### 4.2.3 - Diagramas vectoriais
 
-Os diagramas seguintes estão à escala de tensões, com ``\overline{U}`` na origem das fases. A corrente foi multiplicada por 40 para ser visível. A convenção é sempre a de gerador: no funcionamento como motor, a corrente surge no semiplano esquerdo. Com a convenção de motor, ``\overline{E}_0=\overline{U}-jX_s\overline{I}_{motor}``, o diagrama de tensões é o mesmo.
+Os diagramas seguintes estão à escala de tensões, com ``\overline{U}`` na origem das fases. A corrente foi multiplicada por 30 para ser visível. Os cursores alteram ``|P|`` e ``|Q|``; os valores iniciais, 1 kW e 1 kvar, são os do ensaio. A convenção é sempre a de gerador: no funcionamento como motor, a corrente surge no semiplano esquerdo. Com a convenção de motor, ``\overline{E}_0=\overline{U}-jX_s\overline{I}_{motor}``, o diagrama de tensões é o mesmo.
 """
 
 # ╔═╡ f17d9f83-94f3-5ad3-84f4-c23022490106
@@ -329,9 +316,7 @@ Para cada ponto das curvas conhecem-se ``P`` e ``I``, logo também ``Q`` e ``E_0
 """
 
 # ╔═╡ 75d665c0-65cd-5092-adba-40f3b27b44e8
-md"""
-Factor aplicado às séries de 3 e 4,5 kW, ``k``: $(@bind k_exc NumberField(1.0:0.1:4.0, default=2.5))
-"""
+k_exc = 2.5;   # factor adoptado para a excitação das séries de 3 e 4,5 kW
 
 # ╔═╡ e3c944e2-1a52-5a6b-918d-e770a4f91960
 md"""
@@ -363,6 +348,12 @@ Numa rede isolada, a soma das potências das três máquinas tem de ser igual à
 P_x = P_{carga} - P_{B3} - P_{B5} \qquad\qquad Q_x = Q_{carga} - Q_{B3} - Q_{B5}
 ```
 """
+
+# ╔═╡ 6cd71888-12e4-54b7-8652-574a2d1d1cb1
+begin
+	s_f = 2 / 7        # Hz/kW (exemplo)
+	s_u = 40 / 5.4     # V/kvar (exemplo)
+end;
 
 # ╔═╡ 8270b37f-f369-5a38-847e-52b2b7224aaa
 md"""
@@ -529,13 +520,10 @@ md"""
 
 # ╔═╡ 4d9c8bb0-8200-5b31-be63-9da7a4f51ab2
 md"""
-Este relatório segue o formato dos *notebooks*[^RLuis_notebooks] da unidade curricular. Documentação das bibliotecas Julia utilizadas: [PlutoUI](https://featured.plutojl.org/basic/plutoui.jl), [PlutoTeachingTools](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html), [Plots](https://docs.juliaplots.org/stable/).
+Este relatório segue o formato dos *notebooks*[^RLuis_notebooks] da unidade curricular. Documentação das bibliotecas Julia utilizadas: [PlutoUI](https://featured.plutojl.org/basic/plutoui.jl), [PlutoTeachingTools](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html). Os gráficos são SVG com JavaScript próprio, gerados pela função `figura` no fim do *notebook*, para serem interactivos também na página publicada.
 """
 
 # ╔═╡ 0f0f9b75-7d95-5799-be46-90220ee834c1
-default(size=(720, 420), lw=2, framestyle=:box, legend=:best, markerstrokewidth=0, markersize=3.5);
-
-# ╔═╡ f0c11e0c-b218-5af3-9388-08d8632f9537
 begin
 	# Numeração automática de figuras e tabelas: a POSIÇÃO na lista define o número.
 	lista_figuras = [:fig_alternador, :fig_esq_rede, :fig_esq_mordey, :fig_esq_paralelo, :fig_chapas, :fig_mordey, :fig_painel, :fig_pq, :fig_vec4, :fig_vecpq,
@@ -763,7 +751,7 @@ md"""
 
 # ╔═╡ 4f307958-54e1-5550-a0df-f471c7778c38
 md"""
-**$(leg_fig(:fig_vecv))** Diagramas vectoriais em três pontos da curva de Mordey de 1,5 kW (corrente multiplicada por 25).
+**$(leg_fig(:fig_vecv))** Diagramas vectoriais em três pontos da curva de Mordey de 1,5 kW (corrente multiplicada por 10). O cursor percorre os pontos medidos entre 3 e 8 A; o texto refere-se aos de 4 A.
 """
 
 # ╔═╡ c2120411-9a41-5524-bd43-e2674cc32c02
@@ -802,7 +790,7 @@ md"""
 **$(leg_fig(:fig_reparticao))** Alteração da repartição de carga com ``f`` e ``U`` constantes: antes (tracejado) e depois (cheio). As potências são as do ensaio e os declives os do exemplo anterior.
 """
 
-# ╔═╡ 06e98509-07ed-51c8-baab-588e3cd17508
+# ╔═╡ f0c11e0c-b218-5af3-9388-08d8632f9537
 begin
 	# Imagens deste relatório: pasta "images" junto ao notebook ou, em alternativa, repositório no GitHub
 	url_imagens_gerais = "https://raw.githubusercontent.com/gualdrapa/ISEL_ME-2/main/images/"
@@ -845,12 +833,12 @@ HTML("""
 </div>
 """)
 
-# ╔═╡ 97a94766-016b-52df-95ee-85a7b7466da5
+# ╔═╡ 06e98509-07ed-51c8-baab-588e3cd17508
 begin
 	# Número em texto com vírgula decimal, arredondado a d casas (opcional)
 	vg(x::AbstractString, d=nothing) = x
 	function vg(x, d=nothing)
-		y = d === nothing ? x : (d == 0 ? round(Int, x) : round(x, digits=d))
+		y = d === nothing ? x : (d == 0 ? round(Int, x, RoundNearestTiesAway) : round(x, digits=d))
 		return replace(string(y), "." => ",", "-" => "−")
 	end
 
@@ -908,12 +896,12 @@ Para que ``P_{rel}`` chegue a 1,5 kW é preciso que ``X_q`` seja inferior a cerc
 
 # ╔═╡ 8e758af2-cda5-50ed-a2da-40167d1fd444
 md"""
-**$(leg_fig(:fig_mordey_aj))** Curvas de Mordey com a excitação das séries de 3 e 4,5 kW multiplicada por ``k`` = $(vg(k_exc)). As séries de 0 e 1,5 kW são as registadas.
+**$(leg_fig(:fig_mordey_aj))** Curvas de Mordey com a excitação das séries de 3 e 4,5 kW multiplicada por um factor. As séries de 0 e 1,5 kW são as registadas. O cursor permite alterar o factor; o valor inicial, $(vg(k_exc)), é o adoptado no texto.
 """
 
 # ╔═╡ abedbe98-4d20-551f-bb4e-d950a623c536
 md"""
-Com o ajuste, as curvas tomam o aspecto esperado. Ficam encaixadas umas nas outras, com as de maior potência por cima, e o vértice desloca-se para a direita quando ``P`` aumenta: cerca de $(vg(ix_m1s[1], 0)) mA a 1,5 kW, $(vg(k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, 0)) mA a 3 kW e $(vg(k_exc * (ix_m4s[1] + ix_m4e[1]) / 2, 0)) mA a 4,5 kW. Os ramos sobreexcitados aproximam-se entre si para correntes altas, onde a componente reactiva domina.
+Com o factor de $(vg(k_exc)), as curvas tomam o aspecto esperado. Ficam encaixadas umas nas outras, com as de maior potência por cima, e o vértice desloca-se para a direita quando ``P`` aumenta: cerca de $(vg(ix_m1s[1], 0)) mA a 1,5 kW, $(vg(k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, 0)) mA a 3 kW e $(vg(k_exc * (ix_m4s[1] + ix_m4e[1]) / 2, 0)) mA a 4,5 kW. Os ramos sobreexcitados aproximam-se entre si para correntes altas, onde a componente reactiva domina.
 
 O factor é uma **hipótese**, deduzida dos próprios dados. A $(ref_fig(:fig_mordey)) mantém os valores registados, e as figuras seguintes que usam ``k`` indicam-no. Para excitações muito baixas o acordo é pior, porque aí o binário de relutância pesa e o modelo de pólos lisos atribui a ``E_0`` um valor superior ao real.
 """
@@ -964,128 +952,184 @@ Ao retirar a carga (etapa 8), os compensadores continuaram por instantes sobreex
 A última manobra mostra o limite do compensador. Quando se desligou a única turbina activa, os três alternadores pararam: um compensador síncrono regula a tensão, mas não fornece a potência activa que mantém a frequência.
 """
 
-# ╔═╡ f3f6d668-ef7b-5557-83ac-45d09264364d
+# ╔═╡ 5751bea0-1e4e-5ea7-bfcb-9be89d4737b5
+js_base = raw"""
+// Biblioteca mínima de gráficos interactivos em SVG (sem dependências externas)
+const NS = "http://www.w3.org/2000/svg"
+const svg = raiz.querySelector("svg"), dica = raiz.querySelector(".dica"), info = raiz.querySelector(".info")
+const num = (x, d = 2) => (Object.is(Math.round(x * 10 ** d), -0) ? 0 : x).toFixed(d).replace(".", ",").replace("-", "−")
+const el = (pai, tipo, at = {}, texto) => {
+	const e = document.createElementNS(NS, tipo)
+	for (const a in at) if (at[a] !== undefined) e.setAttribute(a, at[a])
+	if (texto !== undefined) e.textContent = texto
+	pai.appendChild(e)
+	return e
+}
+const texto = (pai, x, y, s, at = {}) => el(pai, "text", {x, y, "font-size": 13, fill: "black", "text-anchor": "middle", ...at}, s)
+const marca = (pai, forma, cor, x, y, tip) => {
+	const g = el(pai, "g", {"data-dica": tip})
+	if (tip) el(g, "circle", {cx: x, cy: y, r: 11, fill: "transparent"})
+	const pol = {losango: [[0, -5.5], [5, 0], [0, 5.5], [-5, 0]], triangulo: [[0, -5.5], [5.2, 4], [-5.2, 4]], quadrado: [[-4, -4], [4, -4], [4, 4], [-4, 4]]}[forma]
+	if (pol) el(g, "polygon", {points: pol.map(q => (x + q[0]) + "," + (y + q[1])).join(" "), fill: cor})
+	else el(g, "circle", {cx: x, cy: y, r: 4.5, fill: cor})
+}
+let nclip = 0
+// Painel com eixos. o: {x, y, w, h, xl, yl, xt, yt, tx, ty, titulo, abs}
+const painel = o => {
+	const X = v => o.x + (v - o.xl[0]) / (o.xl[1] - o.xl[0]) * o.w
+	const Y = v => o.y + o.h - (v - o.yl[0]) / (o.yl[1] - o.yl[0]) * o.h
+	const rot = v => String(+(o.abs ? Math.abs(v) : v).toFixed(2)).replace(".", ",").replace("-", "−")
+	const escala = (lim, p) => { const r = []; for (let v = Math.ceil(lim[0] / p - 1e-9) * p; v <= lim[1] + 1e-9; v += p) r.push(v); return r }
+	for (const v of escala(o.xl, o.xt)) {
+		el(svg, "line", {x1: X(v), x2: X(v), y1: o.y, y2: o.y + o.h, stroke: "#e4e4e4"})
+		texto(svg, X(v), o.y + o.h + 18, o.nomes ? o.nomes[v] ?? "" : rot(v))
+	}
+	for (const v of escala(o.yl, o.yt)) {
+		el(svg, "line", {x1: o.x, x2: o.x + o.w, y1: Y(v), y2: Y(v), stroke: "#e4e4e4"})
+		texto(svg, o.x - 8, Y(v) + 4, String(+v.toFixed(2)).replace(".", ",").replace("-", "−"), {"text-anchor": "end"})
+	}
+	if (o.titulo) texto(svg, o.x + o.w / 2, o.y - 11, o.titulo, {"font-size": 15})
+	texto(svg, o.x + o.w / 2, o.y + o.h + 38, o.tx, {"font-size": 14})
+	texto(svg, 0, 0, o.ty, {"font-size": 14, transform: "translate(" + (o.x - 44) + "," + (o.y + o.h / 2) + ") rotate(-90)"})
+	const id = "recorte-" + Math.random().toString(36).slice(2) + nclip++
+	el(el(svg, "clipPath", {id}), "rect", {x: o.x, y: o.y, width: o.w, height: o.h})
+	const dentro = el(svg, "g", {"clip-path": "url(#" + id + ")"})
+	el(svg, "rect", {x: o.x, y: o.y, width: o.w, height: o.h, fill: "none", stroke: "black"})
+	const cima = el(svg, "g")
+	const linha = (xs, ys, cor, at = {}) => {
+		let d = "", nova = true
+		xs.forEach((x, i) => { const y = ys[i]; if (y === null || !isFinite(y)) { nova = true; return } d += (nova ? "M" : "L") + X(x).toFixed(1) + "," + Y(y).toFixed(1); nova = false })
+		if (d) el(dentro, "path", {d, fill: "none", stroke: cor, "stroke-width": 2, ...at})
+	}
+	const ponto = (forma, cor, x, y, tip) => { if (x >= o.xl[0] && x <= o.xl[1] && y >= o.yl[0] && y <= o.yl[1]) marca(cima, forma, cor, X(x), Y(y), tip) }
+	const seta = (a, b, cor, tip, at = {}) => {
+		const x1 = X(a[0]), y1 = Y(a[1]), x2 = X(b[0]), y2 = Y(b[1]), c = Math.hypot(x2 - x1, y2 - y1)
+		if (c < 1) return
+		const ux = (x2 - x1) / c, uy = (y2 - y1) / c, t = Math.min(10, c), g = el(cima, "g", {"data-dica": tip})
+		el(g, "line", {x1, y1, x2, y2, stroke: "transparent", "stroke-width": 14})
+		el(g, "line", {x1, y1, x2: x2 - ux * t * .8, y2: y2 - uy * t * .8, stroke: cor, "stroke-width": 2.2, ...at})
+		el(g, "polygon", {points: [[x2, y2], [x2 - ux * t - uy * t * .4, y2 - uy * t + ux * t * .4], [x2 - ux * t + uy * t * .4, y2 - uy * t - ux * t * .4]].map(q => q.join(",")).join(" "), fill: cor})
+	}
+	return {X, Y, dentro, cima, linha, ponto, seta}
+}
+// Legenda (liga e desliga séries) e cursores
+const visivel = {}
+for (const b of raiz.querySelectorAll(".legenda button")) {
+	const s = D.legenda[b.dataset.i], a = el(b.querySelector("svg"), "g")
+	visivel[s.nome] = true
+	el(a, "line", {x1: 0, x2: 28, y1: 8, y2: 8, stroke: s.cor, "stroke-width": s.forma == "barra" ? 9 : 2, "stroke-dasharray": s.traco})
+	if (s.forma && s.forma != "barra") marca(a, s.forma, s.cor, 14, 8)
+	b.addEventListener("click", () => { const v = visivel[s.nome] = !visivel[s.nome]; b.setAttribute("aria-pressed", v); b.style.opacity = v ? 1 : .4; b.style.textDecoration = v ? "none" : "line-through"; actualizar() })
+}
+const cursores = [...raiz.querySelectorAll("input[type=range]")]
+const actualizar = () => {
+	const v = {}
+	for (const c of cursores) { v[c.name] = Number(c.value); c.nextElementSibling.textContent = num(v[c.name], Number(c.dataset.casas)) + " " + c.dataset.un }
+	dica.style.display = "none"
+	svg.replaceChildren()
+	info.textContent = desenhar(v) ?? ""
+}
+for (const c of cursores) c.addEventListener("input", actualizar)
+for (const b of raiz.querySelectorAll("button[data-valores]")) b.addEventListener("click", () => {
+	const val = JSON.parse(b.dataset.valores)
+	for (const c of cursores) if (c.name in val) c.value = val[c.name]
+	actualizar()
+})
+const mostrar = ev => {
+	const g = ev.target.closest("[data-dica]")
+	if (!g) { dica.style.display = "none"; return }
+	dica.textContent = g.dataset.dica
+	dica.style.display = "block"
+	const q = raiz.getBoundingClientRect(), x = ev.clientX - q.left, m = dica.offsetWidth
+	dica.style.left = Math.max(0, Math.min(x + 12, q.width - m)) + "px"
+	dica.style.top = (ev.clientY - q.top - dica.offsetHeight - 10) + "px"
+}
+svg.addEventListener("pointermove", mostrar)
+svg.addEventListener("pointerdown", mostrar)
+svg.addEventListener("pointerleave", ev => { if (ev.pointerType == "mouse") dica.style.display = "none" })
+""";
+
+# ╔═╡ a40805d9-77a3-55fe-a9e5-1d096b41d95d
 begin
-	paleta = palette(:default)
+	# Conversão de dados Julia para JavaScript
+	js(x::Bool) = string(x)
+	js(x::Real) = isfinite(x) ? string(x) : "null"
+	js(x::AbstractString) = repr(x)
+	js(x::AbstractVector) = "[" * join(js.(x), ",") * "]"
+	js(x::NamedTuple) = "{" * join(["\"$(k)\":" * js(v) for (k, v) in pairs(x)], ",") * "}"
 
-	# Série com linha e marcadores
-	function curva!(p, x, y; k, label, marker=:circle, kw...)
-		plot!(p, x, y; color=paleta[k], label=label, marker=marker, kw...)
-		return p
-	end
-
-	# Pontos medidos (sem linha)
-	function pontos!(p, x, y; k, label, kw...)
-		scatter!(p, x, y; color=paleta[k], label=label, kw...)
-		return p
+	# Figura interactiva: dados (NamedTuple) + função JavaScript `desenhar(cursores)`.
+	# É SVG com JavaScript próprio, por isso funciona também na página HTML estática.
+	function figura(dados, corpo; altura, rotulo, controles=[], botoes=[])
+		leg = haskey(dados, :legenda) ? dados.legenda : []
+		h_leg = join(["<button type='button' data-i='$(i-1)' aria-pressed='true' style='display:inline-flex; gap:6px; align-items:center; background:none; border:0; color:inherit; font:inherit; cursor:pointer; padding:4px'><svg width='28' height='16' aria-hidden='true'></svg>$(l.nome)</button>" for (i, l) in enumerate(leg)])
+		h_ctl = join(["<label style='display:flex; flex-wrap:wrap; flex:1 1 340px; gap:4px 10px; align-items:center'><span>$(c.nome)</span><input type='range' name='$(c.id)' min='$(c.min)' max='$(c.max)' step='$(c.passo)' value='$(c.ini)' data-casas='$(c.casas)' data-un='$(c.un)' style='flex:1 1 130px; min-width:110px'><output style='min-width:4.6em; font-weight:bold; font-variant-numeric:tabular-nums'></output></label>" for c in controles])
+		h_bot = join(["<button type='button' data-valores='$(js(v))'>$(t)</button>" for (t, v) in botoes])
+		return HTML("<div class='fig-int' style='position:relative; max-width:820px; margin:auto; font-family:system-ui; text-align:left'><div style='overflow-x:auto; background:white'><svg viewBox='0 0 820 $(altura)' style='width:100%; min-width:600px; height:auto; display:block' role='img' aria-label='$(rotulo)'></svg></div><div class='legenda' style='display:flex; flex-wrap:wrap; gap:0 12px; justify-content:center'>$(h_leg)</div><div style='display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center'>$(h_ctl)$(h_bot)</div><div class='info' style='margin-top:6px; font-variant-numeric:tabular-nums'></div><div class='dica' style='display:none; position:absolute; z-index:5; pointer-events:none; max-width:320px; background:#222; color:white; font-size:13px; padding:5px 8px; border-radius:4px'></div></div><script>\nconst raiz = currentScript.parentElement.querySelector('.fig-int')\nconst D = $(js(dados))\n" * js_base * corpo * "\nactualizar()\n</script>")
 	end
 end;
-
-# ╔═╡ 8a772397-afa5-582c-84f8-4e15241f4333
-let p = plot(xlabel="I_exc registada (mA)", ylabel="I (A)", title="Curvas de Mordey: valores registados", legend=:outerright, xlims=(0, 2150), ylims=(0, 13))
-	curva!(p, ix_m0, I_m0; k=1, label="P = 0")
-	curva!(p, vcat(reverse(ix_m1s), ix_m1e[2:end]), vcat(reverse(I_m1s), I_m1e[2:end]); k=2, label="P = 1,5 kW", marker=:square)
-	curva!(p, vcat(reverse(ix_m3s), ix_m3e), vcat(reverse(I_m3s), I_m3e); k=3, label="P = 3 kW", marker=:diamond)
-	curva!(p, vcat(reverse(ix_m4s), ix_m4e), vcat(reverse(I_m4s), I_m4e); k=4, label="P = 4,5 kW", marker=:utriangle)
-	hline!(p, [12]; color=:gray, ls=:dash, lw=1, label="I nominal")
-	p
-end
 
 # ╔═╡ 656465d5-8124-5c20-9745-26b03d1e9ea3
-let p = plot(xlabel="Q (kvar)", ylabel="P (kW)", title="Diagrama P–Q", framestyle=:zerolines, xlims=(-1.7, 1.7), ylims=(-1.7, 1.7), size=(560, 560), aspect_ratio=:equal, legend=false)
-	for k in 2:9
-		plot!(p, [0, Q_q[k]], [0, P_q[k]]; color=:gray, lw=1, ls=:dot)
-	end
-	pontos!(p, Q_q, P_q; k=1, label="", markersize=7)
-	for k in 1:9
-		annotate!(p, Q_q[k] + 0.12, P_q[k] + 0.12, Plots.text("$(k-1)", 11, :black))
-	end
-	annotate!(p, 1.0, 1.5, Plots.text("I: alternador\nsobreexcitado", 9, :gray30))
-	annotate!(p, -1.0, 1.5, Plots.text("II: alternador\nsubexcitado", 9, :gray30))
-	annotate!(p, -1.0, -1.5, Plots.text("III: motor\nsubexcitado", 9, :gray30))
-	annotate!(p, 1.0, -1.5, Plots.text("IV: motor\nsobreexcitado", 9, :gray30))
-	p
-end
+figura((P=P_q, Q=Q_q, Iexc=Iexc_q, I=I_q, modo=modo_q), raw"""
+const desenhar = () => {
+	const p = painel({x: 160, y: 34, w: 500, h: 500, xl: [-1.7, 1.7], yl: [-1.7, 1.7], xt: 0.5, yt: 0.5, tx: "Q (kvar)", ty: "P (kW)", titulo: "Diagrama P–Q"})
+	p.linha([-1.7, 1.7], [0, 0], "black", {"stroke-width": 1}); p.linha([0, 0], [-1.7, 1.7], "black", {"stroke-width": 1})
+	for (const [q, y, a, b] of [[1, 1.5, "I: alternador", "sobreexcitado"], [-1, 1.5, "II: alternador", "subexcitado"], [-1, -1.42, "III: motor", "subexcitado"], [1, -1.42, "IV: motor", "sobreexcitado"]]) {
+		texto(p.dentro, p.X(q), p.Y(y), a, {fill: "#555"}); texto(p.dentro, p.X(q), p.Y(y) + 15, b, {fill: "#555"})
+	}
+	D.P.forEach((P, i) => {
+		p.linha([0, D.Q[i]], [0, P], "gray", {"stroke-width": 1, "stroke-dasharray": "2 3"})
+		texto(p.cima, p.X(D.Q[i]) + 14, p.Y(P) - 10, i, {"font-size": 15})
+		p.ponto("circulo", "#009AFA", D.Q[i], P, "Ponto " + i + ": " + D.modo[i] + " | P = " + num(P, 0) + " kW | Q = " + num(D.Q[i], 0) + " kvar | I = " + num(D.I[i]) + " A | I_exc = " + num(D.Iexc[i], 3) + " A")
+	})
+}
+"""; altura=585, rotulo="Diagrama P-Q com os nove pontos de funcionamento")
 
-# ╔═╡ 28453912-a502-5919-b387-0df20bbd3843
-let p = plot(xlabel="I_exc (mA)", ylabel="I (A)", title="Curvas de Mordey com I_exc ajustada", legend=:outerright, xlims=(0, 2150), ylims=(0, 13))
-	curva!(p, ix_m0, I_m0; k=1, label="P = 0")
-	curva!(p, vcat(reverse(ix_m1s), ix_m1e[2:end]), vcat(reverse(I_m1s), I_m1e[2:end]); k=2, label="P = 1,5 kW", marker=:square)
-	curva!(p, k_exc .* vcat(reverse(ix_m3s), ix_m3e), vcat(reverse(I_m3s), I_m3e); k=3, label="P = 3 kW (ajustada)", marker=:diamond)
-	curva!(p, k_exc .* vcat(reverse(ix_m4s), ix_m4e), vcat(reverse(I_m4s), I_m4e); k=4, label="P = 4,5 kW (ajustada)", marker=:utriangle)
-	hline!(p, [12]; color=:gray, ls=:dash, lw=1, label="I nominal")
-	p
-end
-
-# ╔═╡ d2f8931d-8521-5d75-b9a3-ba2589326359
-let
-	n = 1:9
-	function barras(y3, y5, yx, yc, tit, yl, lim; leg)
-		p = plot(title=tit, ylabel=yl, xlabel="Etapa", xticks=(1:9, string.(1:9)), legend=leg, grid=:y, ylims=lim)
-		bar!(p, n .- 0.27, y3; bar_width=0.26, color=paleta[1], lw=0, label="bancada 3")
-		bar!(p, n, y5; bar_width=0.26, color=paleta[2], lw=0, label="bancada 5")
-		bar!(p, n .+ 0.27, yx; bar_width=0.26, color=paleta[3], lw=0, label="3.ª bancada (calculada)")
-		for i in n
-			plot!(p, [i - 0.42, i + 0.42], [yc[i], yc[i]]; color=:black, lw=2, label=(i == 1 ? "carga" : ""))
-		end
-		hline!(p, [0]; color=:black, lw=1, label="")
-		p
-	end
-	plot(barras(P_b3, P_b5, P_bx, P_c, "Potência activa", "P (kW)", (-1.3, 7.5); leg=:outertopright), barras(Q_b3, Q_b5, Q_bx, Q_c, "Potência reactiva", "Q (kvar)", (-3, 3.5); leg=:outertopright), layout=(2, 1), size=(900, 640), left_margin=4Plots.mm)
-end
-
-# ╔═╡ 6cd71888-12e4-54b7-8652-574a2d1d1cb1
+# ╔═╡ 9a1a551b-da35-5b3a-881d-edda205c57dc
 begin
-	s_f = 2 / 7        # Hz/kW (exemplo)
-	s_u = 40 / 5.4     # V/kvar (exemplo)
-	# Diagrama de dois alternadores: alternador 2 para a esquerda, alternador 1 para a direita.
-	# a1, a2: ordenadas em vazio antes; b1, b2: depois; s: declive; x_a, x_b: carga total antes e depois
-	function casa(a1, a2, b1, b2, s, xa, xb; tit, xl, yl, xmax, ylim)
-		ponto(o1, o2, X) = (y = (o1 + o2 - s * X) / 2; ((o1 - y) / s, (o2 - y) / s, y))
-		p = plot(title=tit, titlefontsize=10, xlabel=xl, ylabel=yl, xlims=(-xmax, xmax), ylims=ylim, legend=false,
-			xticks=(-xmax:1:xmax, string.(abs.(Int.(-xmax:1:xmax)))), xguidefontsize=9, yguidefontsize=9)
-		x = [0, xmax]
-		for (o1, o2, X, ls, m) in ((a1, a2, xa, :dash, :white), (b1, b2, xb, :solid, :black))
-			plot!(p, x, o1 .- s .* x; color=paleta[1], ls=ls, lw=2)
-			plot!(p, -x, o2 .- s .* x; color=paleta[2], ls=ls, lw=2)
-			x1, x2, y = ponto(o1, o2, X)
-			plot!(p, [-x2, x1], [y, y]; color=(ls == :dash ? :gray : :black), ls=ls, lw=1.2)
-			scatter!(p, [-x2, x1], [y, y]; color=m, markersize=5, markerstrokewidth=1)
-		end
-		vline!(p, [0]; color=:black, lw=1)
-		p
-	end
+	# Diagrama vectorial (convenção de gerador), à escala; a corrente é multiplicada por K
+	js_vectores = raw"""
+const vectores = (o, P, Q, K) => {
+	const h = o.w * (o.yl[1] - o.yl[0]) / (o.xl[1] - o.xl[0])
+	const p = painel({...o, h, xt: 100, yt: 50, tx: "Re (V)", ty: "Im (V)"})
+	const Ia = P * 1000 / (3 * D.U), Ir = -Q * 1000 / (3 * D.U), E = [D.U - D.Xs * Ir, D.Xs * Ia]
+	const mod = Math.hypot(...E), del = Math.atan2(E[1], E[0]) * 180 / Math.PI, I = Math.hypot(Ia, Ir)
+	const fi = I < 1e-9 ? 0 : Math.atan2(Ir, Ia) * 180 / Math.PI
+	const col = Math.abs(P) < 1e-9
+	if (visivel["E₀"]) p.seta([0, 0], E, "green", "E₀ = " + num(mod, 0) + " V, δ = " + num(del, 1) + "°", col ? {"stroke-width": 7, opacity: .4} : {})
+	if (visivel["U"]) p.seta([0, 0], [D.U, 0], "blue", "U = " + num(D.U, 0) + " V")
+	if (visivel["jXₛI"]) p.seta([D.U, 0], E, "purple", "XₛI = " + num(D.Xs * I, 0) + " V")
+	if (visivel["I"]) p.seta([0, 0], [K * Ia, K * Ir], "red", "I = " + num(I) + " A, ângulo " + num(fi, 0) + "° (× " + K + " no desenho)")
+	return del
+}
+"""
+	# Dois alternadores em paralelo: a, b são as ordenadas em vazio [alt. 1, alt. 2] antes e depois
+	js_casa = raw"""
+const casa = (o, a, b, s, Xa, Xb, g, ux, uy) => {
+	const p = painel({...o, y: 34, w: 335, h: 320, xl: [-o.xm, o.xm], xt: 1, abs: true})
+	p.linha([0, 0], o.yl, "black", {"stroke-width": 1})
+	let y0
+	for (const [v, X, nome, at, cor] of [[a, Xa, "antes", {"stroke-dasharray": "6 4"}, "gray"], [b, Xb, "depois", {}, "black"]]) {
+		const y = (v[0] + v[1] - s * X) / 2, x1 = (v[0] - y) / s, x2 = (v[1] - y) / s
+		if (nome == "antes") y0 = y
+		if (!visivel[nome]) continue
+		p.linha([0, o.xm], [v[0], v[0] - s * o.xm], "#009AFA", at)
+		p.linha([0, -o.xm], [v[1], v[1] - s * o.xm], "#E36F47", at)
+		p.linha([-x2, x1], [y, y], cor, {...at, "stroke-width": 1.3})
+		p.ponto("circulo", cor, x1, y, "Alternador 1, " + nome + ": " + g + " = " + num(x1, 1) + ux + ", " + num(y, uy == " V" ? 0 : 2) + uy)
+		p.ponto("circulo", cor, -x2, y, "Alternador 2, " + nome + ": " + g + " = " + num(x2, 1) + ux + ", " + num(y, uy == " V" ? 0 : 2) + uy)
+	}
+	return y0
+}
+"""
 end;
 
-# ╔═╡ ac183084-0489-5d3f-bd0f-889c7f571d53
-plot(casa(50, 50, 50 + 2.9s_f, 50 + 2.9s_f, s_f, 5.8, 5.8; tit="Frequência: ligação de 5,8 kW", xl="P alt. 2  |  P alt. 1 (kW)", yl="f (Hz)", xmax=6, ylim=(48, 51.5)),
-	casa(400, 400, 400 + 1.45s_u, 400 + 1.45s_u, s_u, 2.9, 2.9; tit="Tensão: ligação de 2,9 kvar", xl="Q alt. 2  |  Q alt. 1 (kvar)", yl="U (V)", xmax=4, ylim=(365, 420)),
-	layout=(1, 2), size=(900, 380), bottom_margin=5Plots.mm, left_margin=5Plots.mm)
-
-# ╔═╡ 1c2fe7d4-0a83-55db-a319-673eae090c91
-plot(casa(50 + 1.5s_f, 50 + 4.3s_f, 50 + 2.9s_f, 50 + 2.9s_f, s_f, 5.8, 5.8; tit="Activa: etapa 4 para a etapa 5", xl="P alt. 2  |  P alt. 1 (kW)", yl="f (Hz)", xmax=6, ylim=(48, 51.5)),
-	casa(400, 400 + 2.9s_u, 400 + 1.0s_u, 400 + 1.9s_u, s_u, 2.9, 2.9; tit="Reactiva: etapa 1 para a etapa 2", xl="Q alt. 2  |  Q alt. 1 (kvar)", yl="U (V)", xmax=4, ylim=(365, 425)),
-	layout=(1, 2), size=(900, 380), bottom_margin=5Plots.mm, left_margin=5Plots.mm)
-
-# ╔═╡ 86dee2e5-6113-548d-a5b8-f9827cb6d033
+# ╔═╡ 502cff79-e3ea-5e47-bd59-37666daa111e
 begin
 	# Corrente e f.e.m. por fase (fasores), P em kW e Q em kvar, convenção de gerador
 	corrente(P, Q) = (P - im * Q) * 1000 / (3U_f)
 	fem(P, Q) = U_f + im * Xs * corrente(P, Q)
 
-	# Diagrama vectorial de tensões; a corrente é multiplicada por K
-	function diagrama(P, Q; titulo, legenda=:bottomright, K=40, xl=(-110, 300), yl=(-105, 105))
-		I, E = corrente(P, Q), fem(P, Q)
-		p = plot(title=titulo, titlefontsize=10, xlims=xl, ylims=yl, aspect_ratio=:equal, legend=legenda, legendfontsize=7,
-			xlabel="Re (V)", ylabel="Im (V)", xguidefontsize=8, yguidefontsize=8, tickfontsize=7)
-		seta!(a, b, cor, txt) = plot!(p, [real(a), real(b)], [imag(a), imag(b)]; color=cor, arrow=arrow(:closed), lw=2, label=txt)
-		# U e E₀ ficam quase sobrepostos quando P = 0: E₀ desenha-se primeiro e mais largo
-		plot!(p, [0, real(E)], [0, imag(E)]; color=:green, arrow=arrow(:closed), lw=(P == 0 ? 5 : 2), alpha=(P == 0 ? 0.45 : 1), label="E₀")
-		seta!(0, U_f, :blue, "U")
-		seta!(U_f + 0im, E, :purple, "jXₛI")
-		seta!(0, K * I, :red, "I (× $(K))")
-		return p
-	end
 end;
 
 # ╔═╡ 9abd3464-d95f-5613-b0b5-87d1c5b6b4d4
@@ -1104,20 +1148,6 @@ Na $(ref_tab(:tab_e0q)) a corrente medida fica, em quase todos os pontos, acima 
 
 A razão ``E_0/I_{exc}`` varia pouco, entre $(round(Int, minimum(E0_q ./ Iexc_q))) e $(round(Int, maximum(E0_q ./ Iexc_q))) V/A. A força electromotriz calculada só a partir de ``P`` e ``Q`` é, portanto, quase proporcional à excitação medida, como seria de esperar numa zona pouco saturada. O ângulo de carga é positivo como alternador, negativo como motor e nulo quando ``P=0``.
 """
-
-# ╔═╡ f346d016-0cd1-57a6-8ff1-6de423fba610
-plot(diagrama(P_q[9], Q_q[9]; titulo="Ponto 8: alternador subexcitado", legenda=false),
-	diagrama(P_q[6], Q_q[6]; titulo="Ponto 5: alternador sobreexcitado", legenda=:bottomright),
-	diagrama(P_q[8], Q_q[8]; titulo="Ponto 7: motor subexcitado", legenda=false),
-	diagrama(P_q[7], Q_q[7]; titulo="Ponto 6: motor sobreexcitado", legenda=false),
-	layout=(2, 2), size=(860, 640))
-
-# ╔═╡ 4f33c3b2-f236-530c-8d67-242388049622
-plot(diagrama(P_q[5], Q_q[5]; titulo="Ponto 4: alternador, cos φ = 1", legenda=false),
-	diagrama(P_q[4], Q_q[4]; titulo="Ponto 3: motor, cos φ = 1", legenda=:topright),
-	diagrama(P_q[3], Q_q[3]; titulo="Ponto 2: compensador subexcitado", legenda=false),
-	diagrama(P_q[2], Q_q[2]; titulo="Ponto 1: compensador sobreexcitado", legenda=false),
-	layout=(2, 2), size=(860, 640))
 
 # ╔═╡ 97e0d163-3deb-5533-b311-a46da9ba1c14
 begin
@@ -1145,20 +1175,6 @@ begin
 	k_min = ix_m1s[1] / ix_min_1        # razão entre as duas leituras do mínimo a 1,5 kW
 end;
 
-# ╔═╡ d044bf67-b9be-523c-a3f0-c204d4040eb5
-let
-	xs = range(0, 2.1, length=200)
-	function painel(k, tit; leg)
-		p = plot(xs, E0_ref.(xs); color=:black, lw=1.5, ls=:dash, label="ajuste (0 e 1,5 kW)", xlabel="I_exc (A)", ylabel="E₀ (V/fase)", title=tit, titlefontsize=11, legend=leg, xlims=(0, 2.1), ylims=(0, 500))
-		pontos!(p, ix_m0 ./ 1000, E_m0; k=1, label="P = 0", markersize=4)
-		pontos!(p, vcat(ix_m1s, ix_m1e) ./ 1000, vcat(E_m1s, E_m1e); k=2, label="P = 1,5 kW", marker=:square, markersize=4)
-		pontos!(p, k .* vcat(ix_m3s, ix_m3e) ./ 1000, vcat(E_m3s, E_m3e); k=3, label="P = 3 kW", marker=:diamond, markersize=5)
-		pontos!(p, k .* vcat(ix_m4s, ix_m4e) ./ 1000, vcat(E_m4s, E_m4e); k=4, label="P = 4,5 kW", marker=:utriangle, markersize=5)
-		p
-	end
-	plot(painel(1.0, "Valores registados"; leg=:bottomright), painel(k_exc, "3 e 4,5 kW multiplicados por $(vg(k_exc))"; leg=false), layout=(1, 2), size=(900, 400), bottom_margin=5Plots.mm, left_margin=5Plots.mm)
-end
-
 # ╔═╡ d0d22447-e4c6-5246-bc1a-263b00c2da6d
 md"""
 Os pontos de 0 e 1,5 kW definem a mesma curva, com um desvio eficaz de $(vg(rms_ref, 0)) V, incluindo a curvatura da saturação acima de cerca de 1 A. Os de 3 e 4,5 kW ficam fora dela (à esquerda na $(ref_fig(:fig_escala))): dariam mais de 400 V por fase com 0,7 A, quando a mesma excitação a 1,5 kW dá menos de 200 V. A máquina é a mesma, portanto o problema está na escala da leitura.
@@ -1170,13 +1186,6 @@ O desvio deve-se provavelmente a um erro no ensaio ou no registo dos dados, por 
 
 # ╔═╡ 4d1a65f0-6e90-5e33-8c47-c58db1cc6e24
 begin
-	# I (A) previsto para P (kW) e Iexc (A); NaN para lá do limite de estabilidade do modelo
-	function I_teo(P, x)
-		E = E0_ref(x)
-		s = Xs * P * 1000 / (3 * U_f * E)
-		(E <= 0 || s > 1) && return NaN
-		return hypot(P * 1000 / (3U_f), (E * √(1 - s^2) - U_f) / Xs)
-	end
 	# Excitação óptima (Q = 0): E₀² = U² + (Xs·I)²
 	function iexc_opt(P)
 		E = hypot(U_f, Xs * P * 1000 / (3U_f))
@@ -1188,21 +1197,6 @@ begin
 	I_opt = P_opt .* 1000 ./ (3U_f)
 end;
 
-# ╔═╡ f1eff95d-51a3-5647-80d6-18f104317b48
-let p = plot(xlabel="I_exc (A)", ylabel="I (A)", title="Curvas de Mordey: medidas e previstas", legend=:outerright, xlims=(0, 2.15), ylims=(0, 13), size=(860, 460), left_margin=5Plots.mm, bottom_margin=3Plots.mm)
-	xs = range(0.0, 2.1, length=600)
-	for (k, P) in enumerate((0.0, 1.5, 3.0, 4.5))
-		plot!(p, xs, I_teo.(P, xs); color=paleta[k], lw=1.5, label="")
-	end
-	pontos!(p, ix_m0 ./ 1000, I_m0; k=1, label="P = 0", markersize=4)
-	pontos!(p, vcat(ix_m1s, ix_m1e) ./ 1000, vcat(I_m1s, I_m1e); k=2, label="P = 1,5 kW", marker=:square, markersize=4)
-	pontos!(p, k_exc .* vcat(ix_m3s, ix_m3e) ./ 1000, vcat(I_m3s, I_m3e); k=3, label="P = 3 kW (× k)", marker=:diamond, markersize=5)
-	pontos!(p, k_exc .* vcat(ix_m4s, ix_m4e) ./ 1000, vcat(I_m4s, I_m4e); k=4, label="P = 4,5 kW (× k)", marker=:utriangle, markersize=5)
-	plot!(p, x_opt, I_opt; color=:black, ls=:dash, lw=1.5, label="excitação óptima")
-	hline!(p, [12]; color=:gray, ls=:dot, lw=1, label="I nominal")
-	p
-end
-
 # ╔═╡ 94cd83cd-0412-5c64-a46a-cb8d108e8805
 let
 	Pn = [1.5, 3.0, 4.5]
@@ -1210,16 +1204,6 @@ let
 	xm = [ix_m1s[1], k_exc * (ix_m3s[1] + ix_m3e[1]) / 2, k_exc * (ix_m4s[1] + ix_m4e[1]) / 2] ./ 1000
 	tabela("P [kW]" => Pn, "I mínima medida [A]" => Imin, "P/(√3 U) [A]" => round.(Pn .* 1000 ./ (√3 * U_N), digits=2),
 		"I_exc no mínimo [A]" => round.(xm, digits=2), "I_exc óptima prevista [A]" => round.(iexc_opt.(Pn), digits=2))
-end
-
-# ╔═╡ 43219c17-798f-5b9d-b44d-4839af88ff2d
-let p = plot(xlabel="I_exc (A)", ylabel="Q (kvar)", title="Potência reactiva ao longo das curvas V", legend=:outerright, xlims=(0, 2.15), size=(860, 440), left_margin=5Plots.mm, bottom_margin=3Plots.mm)
-	hline!(p, [0]; color=:black, lw=1, label="")
-	curva!(p, ix_m0 ./ 1000, Q_ramo.(0.0, I_m0, 1); k=1, label="P = 0")
-	curva!(p, vcat(reverse(ix_m1s), ix_m1e[2:end]) ./ 1000, vcat(reverse(Q_ramo.(1.5, I_m1s, -1)), Q_ramo.(1.5, I_m1e[2:end], 1)); k=2, label="P = 1,5 kW", marker=:square)
-	curva!(p, k_exc .* vcat(reverse(ix_m3s), ix_m3e) ./ 1000, vcat(reverse(Q_ramo.(3.0, I_m3s, -1)), Q_ramo.(3.0, I_m3e, 1)); k=3, label="P = 3 kW (× k)", marker=:diamond)
-	curva!(p, k_exc .* vcat(reverse(ix_m4s), ix_m4e) ./ 1000, vcat(reverse(Q_ramo.(4.5, I_m4s, -1)), Q_ramo.(4.5, I_m4e, 1)); k=4, label="P = 4,5 kW (× k)", marker=:utriangle)
-	p
 end
 
 # ╔═╡ 1b28e192-4b6c-5427-b35f-f3883ed6b279
@@ -1258,18 +1242,180 @@ Com duas máquinas em compensador síncrono, a bancada 3 forneceu 6,5 kW com fac
 Os resultados têm três limitações principais. A tensão e a frequência não foram registadas em cada etapa do TL4.3, o que impede calcular o estatismo das máquinas. O ramo subexcitado da curva ``P=0`` não foi medido. O modelo de pólos lisos descreve mal a zona de excitação muito baixa.
 """
 
+# ╔═╡ 2325514c-fd64-5b0a-9bcf-db2007c94082
+begin
+	# Séries das curvas de Mordey, usadas em todos os gráficos (aj: séries com excitação ajustável)
+	cores = ["#009AFA", "#E36F47", "#3EA44E", "#C371D2"]
+	function serie(nome, cor, forma, aj, P, x, I, ramo)
+		return (nome=nome, cor=cor, forma=forma, aj=aj, P=P, x=x, y=I, Q=Q_ramo.(P, I, ramo), E=E0_ramo.(P, I, ramo))
+	end
+	ramos(sub, sobre) = vcat(fill(-1, length(sub)), fill(1, length(sobre)))
+	series_mordey = [
+		serie("P = 0", cores[1], "circulo", false, 0.0, ix_m0, I_m0, fill(1, length(I_m0))),
+		serie("P = 1,5 kW", cores[2], "quadrado", false, 1.5, vcat(reverse(ix_m1s), ix_m1e[2:end]), vcat(reverse(I_m1s), I_m1e[2:end]), ramos(I_m1s, I_m1e[2:end])),
+		serie("P = 3 kW", cores[3], "losango", true, 3.0, vcat(reverse(ix_m3s), ix_m3e), vcat(reverse(I_m3s), I_m3e), ramos(I_m3s, I_m3e)),
+		serie("P = 4,5 kW", cores[4], "triangulo", true, 4.5, vcat(reverse(ix_m4s), ix_m4e), vcat(reverse(I_m4s), I_m4e), ramos(I_m4s, I_m4e))]
+	leg_mordey = [(nome=s.nome, cor=s.cor, forma=s.forma) for s in series_mordey]
+	leg_mordey_pts = leg_mordey
+	leg_nominal = [(nome="I nominal", cor="gray", traco="6 4")]
+	leg_vectores = [(nome="E₀", cor="green"), (nome="U", cor="blue"), (nome="jXₛI", cor="purple"), (nome="I", cor="red")]
+	leg_casa = [(nome="antes", cor="gray", traco="6 4"), (nome="depois", cor="black")]
+	ctl_k(k) = (id="k", nome="Factor sobre I_exc (3 e 4,5 kW)", min=1, max=3.5, passo=0.05, ini=k, casas=2, un="")
+	botoes_k(k) = ["Valores registados" => (k=1,), "Mais plausível ($(vg(k)))" => (k=k,)]
+end;
+
+# ╔═╡ 8a772397-afa5-582c-84f8-4e15241f4333
+figura((series=series_mordey, legenda=vcat(leg_mordey, leg_nominal)), raw"""
+const desenhar = () => {
+	const p = painel({x: 62, y: 34, w: 740, h: 350, xl: [0, 2150], yl: [0, 13], xt: 500, yt: 2, tx: "I_exc registada (mA)", ty: "I (A)", titulo: "Curvas de Mordey: valores registados"})
+	if (visivel["I nominal"]) p.linha([0, 2150], [12, 12], "gray", {"stroke-dasharray": "6 4", "stroke-width": 1})
+	for (const s of D.series) if (visivel[s.nome]) {
+		p.linha(s.x, s.y, s.cor)
+		s.x.forEach((x, i) => p.ponto(s.forma, s.cor, x, s.y[i], s.nome + " | I_exc = " + x + " mA | I = " + num(s.y[i], 1) + " A"))
+	}
+}
+"""; altura=430, rotulo="Curvas de Mordey com os valores registados")
+
+# ╔═╡ f346d016-0cd1-57a6-8ff1-6de423fba610
+figura((Xs=Xs, U=U_f, legenda=leg_vectores), js_vectores * raw"""
+const desenhar = v => {
+	const c = [["Ponto 8: alternador subexcitado", v.P, -v.Q], ["Ponto 5: alternador sobreexcitado", v.P, v.Q], ["Ponto 7: motor subexcitado", -v.P, -v.Q], ["Ponto 6: motor sobreexcitado", -v.P, v.Q]]
+	c.forEach(([t, P, Q], i) => vectores({x: 58 + 405 * (i % 2), y: 34 + 280 * Math.floor(i / 2), w: 340, xl: [-120, 320], yl: [-120, 120], titulo: t}, P, Q, 30))
+}
+"""; altura=560, rotulo="Diagramas vectoriais nos quatro quadrantes", controles=[
+	(id="P", nome="|P|", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kW"),
+	(id="Q", nome="|Q|", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=1, Q=1)])
+
+# ╔═╡ 4f33c3b2-f236-530c-8d67-242388049622
+figura((Xs=Xs, U=U_f, legenda=leg_vectores), js_vectores * raw"""
+const desenhar = v => {
+	const c = [["Ponto 4: alternador, cos φ = 1", v.P, 0], ["Ponto 3: motor, cos φ = 1", -v.P, 0], ["Ponto 2: compensador subexcitado", 0, -v.Q], ["Ponto 1: compensador sobreexcitado", 0, v.Q]]
+	c.forEach(([t, P, Q], i) => vectores({x: 58 + 405 * (i % 2), y: 34 + 280 * Math.floor(i / 2), w: 340, xl: [-120, 320], yl: [-120, 120], titulo: t}, P, Q, 30))
+}
+"""; altura=560, rotulo="Diagramas vectoriais com factor de potência unitário e como compensador", controles=[
+	(id="P", nome="|P| (pontos 3 e 4)", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kW"),
+	(id="Q", nome="|Q| (pontos 1 e 2)", min=0, max=2.5, passo=0.1, ini=1, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=1, Q=1)])
+
+# ╔═╡ d044bf67-b9be-523c-a3f0-c204d4040eb5
+figura((series=series_mordey, c=c_ref, legenda=vcat(leg_mordey_pts, [(nome="ajuste (0 e 1,5 kW)", cor="black", traco="6 4")])), raw"""
+const desenhar = v => {
+	const E = x => D.c[0] + D.c[1] * x + D.c[2] * x ** 2 + D.c[3] * x ** 3
+	const xs = Array.from({length: 106}, (_, i) => i / 50)
+	let s2 = 0, n = 0
+	;[[1, 62, "Valores registados"], [v.k, 470, "3 e 4,5 kW multiplicados por " + num(v.k)]].forEach(([k, x0, t], j) => {
+		const p = painel({x: x0, y: 34, w: 335, h: 330, xl: [0, 2.1], yl: [0, 520], xt: 0.5, yt: 100, tx: "I_exc (A)", ty: "E₀ (V/fase)", titulo: t})
+		if (visivel["ajuste (0 e 1,5 kW)"]) p.linha(xs, xs.map(E), "black", {"stroke-dasharray": "6 4", "stroke-width": 1.5})
+		for (const s of D.series) s.x.forEach((x, i) => {
+			const xk = x / 1000 * (s.aj ? k : 1)
+			if (j && s.aj) { s2 += (E(xk) - s.E[i]) ** 2; n++ }
+			if (visivel[s.nome]) p.ponto(s.forma, s.cor, xk, s.E[i], s.nome + " | I_exc = " + num(xk, 3) + " A | E₀ = " + num(s.E[i], 0) + " V")
+		})
+	})
+	return "Desvio eficaz das séries de 3 e 4,5 kW em relação ao ajuste: " + num(Math.sqrt(s2 / n), 0) + " V."
+}
+"""; altura=410, rotulo="Força electromotriz em função da excitação", controles=[ctl_k(k_exc)], botoes=botoes_k(k_exc))
+
+# ╔═╡ 28453912-a502-5919-b387-0df20bbd3843
+figura((series=series_mordey, v3=(ix_m3s[1] + ix_m3e[1]) / 2, v4=(ix_m4s[1] + ix_m4e[1]) / 2, v1=ix_m1s[1], legenda=vcat(leg_mordey, leg_nominal)), raw"""
+const desenhar = v => {
+	const p = painel({x: 62, y: 34, w: 740, h: 350, xl: [0, 2700], yl: [0, 13], xt: 500, yt: 2, tx: "I_exc (mA)", ty: "I (A)", titulo: "Curvas de Mordey com I_exc ajustada"})
+	if (visivel["I nominal"]) p.linha([0, 2700], [12, 12], "gray", {"stroke-dasharray": "6 4", "stroke-width": 1})
+	for (const s of D.series) if (visivel[s.nome]) {
+		const xs = s.x.map(x => x * (s.aj ? v.k : 1))
+		p.linha(xs, s.y, s.cor)
+		xs.forEach((x, i) => p.ponto(s.forma, s.cor, x, s.y[i], s.nome + " | I_exc = " + num(x, 0) + " mA" + (s.aj ? " (registado: " + s.x[i] + ")" : "") + " | I = " + num(s.y[i], 1) + " A"))
+	}
+	return "I_exc no vértice: " + D.v1 + " mA a 1,5 kW; " + num(D.v3 * v.k, 0) + " mA a 3 kW; " + num(D.v4 * v.k, 0) + " mA a 4,5 kW."
+}
+"""; altura=430, rotulo="Curvas de Mordey com a corrente de excitação ajustável", controles=[ctl_k(k_exc)], botoes=botoes_k(k_exc))
+
+# ╔═╡ f1eff95d-51a3-5647-80d6-18f104317b48
+figura((series=series_mordey, c=c_ref, Xs=Xs, U=U_f, xo=x_opt, Io=I_opt, legenda=vcat(leg_mordey_pts, [(nome="excitação óptima", cor="black", traco="6 4")], leg_nominal)), raw"""
+const teo = (P, x) => {
+	const E = D.c[0] + D.c[1] * x + D.c[2] * x ** 2 + D.c[3] * x ** 3, sd = D.Xs * P * 1000 / (3 * D.U * E)
+	return E <= 0 || sd > 1 ? NaN : Math.hypot(P * 1000 / (3 * D.U), (E * Math.sqrt(1 - sd * sd) - D.U) / D.Xs)
+}
+const xs = Array.from({length: 1051}, (_, i) => i / 500)
+const desenhar = v => {
+	const p = painel({x: 62, y: 34, w: 740, h: 370, xl: [0, 2.15], yl: [0, 13], xt: 0.5, yt: 2, tx: "I_exc (A)", ty: "I (A)", titulo: "Curvas de Mordey: medidas e previstas"})
+	if (visivel["I nominal"]) p.linha([0, 2.15], [12, 12], "gray", {"stroke-dasharray": "2 3", "stroke-width": 1})
+	if (visivel["excitação óptima"]) p.linha(D.xo, D.Io, "black", {"stroke-dasharray": "6 4", "stroke-width": 1.5})
+	if (v.P > 0) p.linha(xs, xs.map(x => teo(v.P, x)), "#444", {"stroke-width": 3})
+	for (const s of D.series) if (visivel[s.nome]) {
+		p.linha(xs, xs.map(x => teo(s.P, x)), s.cor, {"stroke-width": 1.5})
+		s.x.forEach((x, i) => { const xk = x / 1000 * (s.aj ? v.k : 1); p.ponto(s.forma, s.cor, xk, s.y[i], s.nome + " | I_exc = " + num(xk, 3) + " A | I medida = " + num(s.y[i], 1) + " A | I prevista = " + (isNaN(teo(s.P, xk)) ? "fora do limite do modelo" : num(teo(s.P, xk), 1) + " A")) })
+	}
+	return v.P > 0 ? "Curva adicional (cinzento): previsão do modelo para " + num(v.P, 1) + " kW; corrente mínima " + num(v.P * 1000 / (3 * D.U), 1) + " A." : ""
+}
+"""; altura=450, rotulo="Curvas de Mordey medidas e previstas", controles=[ctl_k(k_exc), (id="P", nome="Curva adicional, P", min=0, max=7, passo=0.5, ini=0, casas=1, un="kW")], botoes=botoes_k(k_exc))
+
+# ╔═╡ 43219c17-798f-5b9d-b44d-4839af88ff2d
+figura((series=series_mordey, legenda=leg_mordey), raw"""
+const desenhar = v => {
+	const p = painel({x: 62, y: 34, w: 740, h: 350, xl: [0, 2.15], yl: [-8.5, 8.5], xt: 0.5, yt: 2, tx: "I_exc (A)", ty: "Q (kvar)", titulo: "Potência reactiva ao longo das curvas V"})
+	p.linha([0, 2.15], [0, 0], "black", {"stroke-width": 1})
+	for (const s of D.series) if (visivel[s.nome]) {
+		const xs = s.x.map(x => x / 1000 * (s.aj ? v.k : 1))
+		p.linha(xs, s.Q, s.cor)
+		xs.forEach((x, i) => p.ponto(s.forma, s.cor, x, s.Q[i], s.nome + " | I_exc = " + num(x, 3) + " A | Q = " + num(s.Q[i]) + " kvar | S = " + num(Math.sqrt(3) * 0.4 * s.y[i]) + " kVA"))
+	}
+}
+"""; altura=430, rotulo="Potência reactiva em função da excitação", controles=[ctl_k(k_exc)], botoes=botoes_k(k_exc))
+
 # ╔═╡ 9c419827-dbc1-520e-a383-379bc4ba5746
-plot(diagrama(1.5, Q_ramo(1.5, 4, -1); titulo="Subexcitado, 633 mA", legenda=false, K=25, xl=(-10, 330), yl=(-105, 115)),
-	diagrama(1.5, 0.0; titulo="Óptimo, 842 mA", legenda=false, K=25, xl=(-10, 330), yl=(-105, 115)),
-	diagrama(1.5, Q_ramo(1.5, 4, 1); titulo="Sobreexcitado, 1186 mA", legenda=:bottomright, K=25, xl=(-10, 330), yl=(-105, 115)),
-	layout=(3, 1), size=(620, 900))
+figura((Xs=Xs, U=U_f, I=I_m1s, sub=ix_m1s, sobre=ix_m1e, legenda=leg_vectores), js_vectores * raw"""
+const desenhar = v => {
+	const i = D.I.indexOf(v.I), Q = Math.sqrt((Math.sqrt(3) * 0.4 * v.I) ** 2 - 1.5 ** 2)
+	const c = [["Subexcitado, " + D.sub[i] + " mA", -Q], ["Óptimo, " + D.sub[0] + " mA", 0], ["Sobreexcitado, " + D.sobre[i] + " mA", Q]]
+	const d = c.map(([t, q], j) => vectores({x: 130, y: 34 + 285 * j, w: 560, xl: [-20, 410], yl: [-82, 82], titulo: t}, 1.5, q, 10))
+	return "Com I = " + v.I + " A: δ = " + num(d[0], 0) + "° no ponto subexcitado, " + num(d[1], 0) + "° no óptimo e " + num(d[2], 0) + "° no sobreexcitado."
+}
+"""; altura=865, rotulo="Diagramas vectoriais em três pontos da curva de 1,5 kW", controles=[(id="I", nome="Corrente nos pontos sub e sobreexcitado", min=3, max=8, passo=1, ini=4, casas=0, un="A")], botoes=["Repor 4 A" => (I=4,)])
+
+# ╔═╡ d2f8931d-8521-5d75-b9a3-ba2589326359
+figura((etapa=etapa, P=[P_b3, P_b5, P_bx], Q=[Q_b3, Q_b5, Q_bx], Pc=P_c, Qc=Q_c, legenda=[(nome="bancada 3", cor=cores[1], forma="barra"), (nome="bancada 5", cor=cores[2], forma="barra"), (nome="3.ª bancada (calculada)", cor=cores[3], forma="barra"), (nome="carga", cor="black")]), raw"""
+const desenhar = () => {
+	for (const [y0, dados, carga, yl, yt, ty, t, un] of [[34, D.P, D.Pc, [-1.3, 7.5], 2, "P (kW)", "Potência activa", " kW"], [350, D.Q, D.Qc, [-3, 3.5], 1, "Q (kvar)", "Potência reactiva", " kvar"]]) {
+		const p = painel({x: 62, y: y0, w: 740, h: 230, xl: [0.4, 9.6], yl, xt: 1, yt, tx: "Etapa", ty, titulo: t})
+		p.linha([0.4, 9.6], [0, 0], "black", {"stroke-width": 1})
+		dados.forEach((d, j) => { const s = D.legenda[j]; if (visivel[s.nome]) d.forEach((v, i) => {
+			const g = el(p.cima, "g", {"data-dica": D.etapa[i] + " | " + s.nome + ": " + num(v) + un}), x = p.X(i + 1 + 0.27 * (j - 1)) - 10
+			el(g, "rect", {x, y: Math.min(p.Y(v), p.Y(0)) - 5, width: 20, height: Math.abs(p.Y(v) - p.Y(0)) + 10, fill: "transparent"})
+			el(g, "rect", {x, y: Math.min(p.Y(v), p.Y(0)), width: 20, height: Math.abs(p.Y(v) - p.Y(0)), fill: s.cor})
+		}) })
+		if (visivel["carga"]) carga.forEach((v, i) => p.linha([i + 0.58, i + 1.42], [v, v], "black", {"stroke-width": 2.5}))
+	}
+}
+"""; altura=625, rotulo="Repartição das potências pelas três bancadas")
+
+# ╔═╡ ac183084-0489-5d3f-bd0f-889c7f571d53
+figura((sf=s_f, su=s_u, legenda=leg_casa), js_casa * raw"""
+const desenhar = v => {
+	const f = casa({x: 62, titulo: "Frequência: ligação de " + num(v.P, 1) + " kW", tx: "P alt. 2  |  P alt. 1 (kW)", ty: "f (Hz)", xm: 6, yl: [48, 51.5], yt: 0.5}, [50, 50], [50 + D.sf * v.P / 2, 50 + D.sf * v.P / 2], D.sf, v.P, v.P, "P", " kW", " Hz")
+	const u = casa({x: 472, titulo: "Tensão: ligação de " + num(v.Q, 1) + " kvar", tx: "Q alt. 2  |  Q alt. 1 (kvar)", ty: "U (V)", xm: 4, yl: [365, 425], yt: 10}, [400, 400], [400 + D.su * v.Q / 2, 400 + D.su * v.Q / 2], D.su, v.Q, v.Q, "Q", " kvar", " V")
+	return "Sem actuar nos reguladores: f = " + num(f, 2) + " Hz e U = " + num(u, 0) + " V. Depois da regulação: 50 Hz e 400 V."
+}
+"""; altura=410, rotulo="Regulação da frequência e da tensão", controles=[
+	(id="P", nome="Carga activa ligada", min=0, max=7, passo=0.1, ini=5.8, casas=1, un="kW"),
+	(id="Q", nome="Carga reactiva ligada", min=0, max=4, passo=0.1, ini=2.9, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=5.8, Q=2.9)])
+
+# ╔═╡ 1c2fe7d4-0a83-55db-a319-673eae090c91
+figura((sf=s_f, su=s_u, legenda=leg_casa), js_casa * raw"""
+const desenhar = v => {
+	casa({x: 62, titulo: "Activa: a partir da etapa 4", tx: "P alt. 2  |  P alt. 1 (kW)", ty: "f (Hz)", xm: 6, yl: [48, 52], yt: 0.5}, [50 + 1.5 * D.sf, 50 + 4.3 * D.sf], [50 + v.P * D.sf, 50 + (5.8 - v.P) * D.sf], D.sf, 5.8, 5.8, "P", " kW", " Hz")
+	casa({x: 472, titulo: "Reactiva: a partir da etapa 1", tx: "Q alt. 2  |  Q alt. 1 (kvar)", ty: "U (V)", xm: 4, yl: [365, 425], yt: 10}, [400, 400 + 2.9 * D.su], [400 + v.Q * D.su, 400 + (2.9 - v.Q) * D.su], D.su, 2.9, 2.9, "Q", " kvar", " V")
+	return "Alternador 1: " + num(v.P, 1) + " kW e " + num(v.Q, 1) + " kvar. Alternador 2: " + num(5.8 - v.P, 1) + " kW e " + num(2.9 - v.Q, 1) + " kvar. Para lá chegar, as características em vazio deslocam-se " + num((v.P - 1.5) * D.sf, 2) + " Hz no alternador 1 e " + num((1.5 - v.P) * D.sf, 2) + " Hz no 2."
+}
+"""; altura=410, rotulo="Repartição de carga com frequência e tensão constantes", controles=[
+	(id="P", nome="P final do alternador 1", min=0, max=5.8, passo=0.1, ini=2.9, casas=1, un="kW"),
+	(id="Q", nome="Q final do alternador 1", min=0, max=2.9, passo=0.1, ini=1, casas=1, un="kvar")], botoes=["Valores do ensaio" => (P=2.9, Q=1)])
 
 # ╔═╡ 7f0c1f72-e8ac-5076-9de6-14fb048cae34
 md"""
 Nos três diagramas da $(ref_fig(:fig_vecv)) a extremidade de ``\overline{E}_0`` está à mesma altura, porque ``E_0\sin\delta`` é proporcional a ``P``. Do primeiro para o terceiro ``E_0`` aumenta, ``\delta`` diminui e a corrente roda de adiantada para atrasada. A corrente é a mesma no primeiro e no terceiro, mas não a margem de estabilidade: o ângulo de carga é $(vg(rad2deg(angle(fem(1.5, Q_ramo(1.5, 4, -1)))), 0))° no ponto subexcitado e $(vg(rad2deg(angle(fem(1.5, Q_ramo(1.5, 4, 1)))), 0))° no sobreexcitado.
 """
 
-# ╔═╡ 69c27af5-665e-58b7-bdf7-0e789f89a79c
+# ╔═╡ f3f6d668-ef7b-5557-83ac-45d09264364d
 begin
 	version=VERSION
 	md"""
@@ -1277,10 +1423,10 @@ begin
 	"""
 end
 
-# ╔═╡ 1b1c92c1-a6b5-5a82-9d50-19e0023a534e
+# ╔═╡ 86dee2e5-6113-548d-a5b8-f9827cb6d033
 TableOfContents(title="Índice", depth=4)
 
-# ╔═╡ 6b991ef7-b40d-5b70-a299-d556d2e37bc8
+# ╔═╡ 69c27af5-665e-58b7-bdf7-0e789f89a79c
 md"""
 |  |  |
 |:--:|:--|
@@ -1293,12 +1439,10 @@ md"""
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
 Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
-Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 PlutoTeachingTools = "661c6b06-c737-4d37-b85c-46df65de6f69"
 PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 
 [compat]
-Plots = "~1.41.7"
 PlutoTeachingTools = "~0.4.7"
 PlutoUI = "~0.7.83"
 """
@@ -1309,20 +1453,13 @@ PLUTO_MANIFEST_TOML_CONTENTS = """
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "29cfc416c9e86afd8abad2be440d74929f4c8b93"
+project_hash = "5d531b5a463db049cfb57d6908be69db8da85f83"
 
 [[deps.AbstractPlutoDingetjes]]
 git-tree-sha1 = "e71ee7b4aa06b045259a7d6101e1cb45ad140bce"
 registries = "General"
 uuid = "6e696c72-6542-2067-7265-42206c756150"
 version = "1.4.1"
-
-[[deps.AliasTables]]
-deps = ["PtrArrays", "Random"]
-git-tree-sha1 = "9876e1e164b144ca45e9e3198d0b689cadfed9ff"
-registries = "General"
-uuid = "66dad0bd-aa9a-41b7-9441-69ab47430ed8"
-version = "1.1.3"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
@@ -1336,27 +1473,6 @@ version = "1.11.0"
 uuid = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
 version = "1.11.0"
 
-[[deps.Bzip2_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "1b96ea4a01afe0ea4090c5c8039690672dd13f2e"
-registries = "General"
-uuid = "6e34b625-4abd-537c-b88f-471c36dfa7a0"
-version = "1.0.9+0"
-
-[[deps.Cairo_jll]]
-deps = ["Artifacts", "Bzip2_jll", "CompilerSupportLibraries_jll", "Fontconfig_jll", "FreeType2_jll", "Glib_jll", "JLLWrappers", "Libdl", "Pixman_jll", "Xorg_libXext_jll", "Xorg_libXrender_jll", "Zlib_jll", "libpng_jll"]
-git-tree-sha1 = "1fa950ebc3e37eccd51c6a8fe1f92f7d86263522"
-registries = "General"
-uuid = "83423d85-b0ee-5818-9007-b63ccbeb887a"
-version = "1.18.7+0"
-
-[[deps.ColorSchemes]]
-deps = ["ColorTypes", "ColorVectorSpace", "Colors", "FixedPointNumbers", "PrecompileTools", "Random"]
-git-tree-sha1 = "b0fd3f56fa442f81e0a47815c92245acfaaa4e34"
-registries = "General"
-uuid = "35d6a980-a343-548e-a6ea-1d62b119f2f4"
-version = "3.31.0"
-
 [[deps.ColorTypes]]
 deps = ["FixedPointNumbers", "Random"]
 git-tree-sha1 = "67e11ee83a43eb71ddc950302c53bf33f0690dfe"
@@ -1368,107 +1484,20 @@ weakdeps = ["StyledStrings"]
     [deps.ColorTypes.extensions]
     StyledStringsExt = "StyledStrings"
 
-[[deps.ColorVectorSpace]]
-deps = ["ColorTypes", "FixedPointNumbers", "LinearAlgebra", "Requires", "Statistics", "TensorCore"]
-git-tree-sha1 = "8b3b6f87ce8f65a2b4f857528fd8d70086cd72b1"
-registries = "General"
-uuid = "c3611d14-8923-5661-9e6a-0046d554d3a4"
-version = "0.11.0"
-
-    [deps.ColorVectorSpace.extensions]
-    SpecialFunctionsExt = "SpecialFunctions"
-
-    [deps.ColorVectorSpace.weakdeps]
-    SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
-
-[[deps.Colors]]
-deps = ["ColorTypes", "FixedPointNumbers", "Reexport"]
-git-tree-sha1 = "37ea44092930b1811e666c3bc38065d7d87fcc74"
-registries = "General"
-uuid = "5ae59095-9a9b-59fe-a467-6f913c188581"
-version = "0.13.1"
-
 [[deps.CompilerSupportLibraries_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "e66e0078-7015-5450-92f7-15fbd957f2ae"
 version = "1.5.5+2"
-
-[[deps.Contour]]
-git-tree-sha1 = "439e35b0b36e2e5881738abc8857bd92ad6ff9a8"
-registries = "General"
-uuid = "d38c429a-6771-53c6-b99e-75d170b6e991"
-version = "0.6.3"
-
-[[deps.DataAPI]]
-git-tree-sha1 = "abe83f3a2f1b857aac70ef8b269080af17764bbe"
-registries = "General"
-uuid = "9a962f9c-6df0-11e9-0e5d-c546b8b5ee8a"
-version = "1.16.0"
-
-[[deps.DataStructures]]
-deps = ["OrderedCollections"]
-git-tree-sha1 = "b0bc6d2cad1fed8b7fd59a1551a991cb3d2809e6"
-registries = "General"
-uuid = "864edb3b-99cc-5e75-8d2d-829cb0a9cfe8"
-version = "0.19.6"
 
 [[deps.Dates]]
 deps = ["Printf"]
 uuid = "ade2ca70-3891-5945-98fb-dc099432e06a"
 version = "1.11.0"
 
-[[deps.Dbus_jll]]
-deps = ["Artifacts", "Expat_jll", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "473e9afc9cf30814eb67ffa5f2db7df82c3ad9fd"
-registries = "General"
-uuid = "ee1fde0b-3d02-5ea6-8484-8dfef6360eab"
-version = "1.16.2+0"
-
-[[deps.DelimitedFiles]]
-deps = ["Mmap"]
-git-tree-sha1 = "9e2f36d3c96a820c678f2f1f1782582fcf685bae"
-registries = "General"
-uuid = "8bb1440f-4735-579b-a4ab-409b98df4dab"
-version = "1.9.1"
-
-[[deps.DocStringExtensions]]
-git-tree-sha1 = "7442a5dfe1ebb773c29cc2962a8980f47221d76c"
-registries = "General"
-uuid = "ffbed154-4ef7-542d-bbb7-c09d3a79fcae"
-version = "0.9.5"
-
 [[deps.Downloads]]
 deps = ["ArgTools", "FileWatching", "LibCURL", "NetworkOptions"]
 uuid = "f43a241f-c20a-4ad4-852c-f6b1247861c6"
 version = "1.7.0"
-
-[[deps.EpollShim_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "8a4be429317c42cfae6a7fc03c31bad1970c310d"
-registries = "General"
-uuid = "2702e6a9-849d-5ed8-8c21-79e8b8f9ee43"
-version = "0.0.20230411+1"
-
-[[deps.Expat_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "2bfb1e047e2ad0a5ca94365340bde8005d637568"
-registries = "General"
-uuid = "2e619515-83b5-522b-bb60-26c02a35a201"
-version = "2.8.4+0"
-
-[[deps.FFMPEG]]
-deps = ["FFMPEG_jll"]
-git-tree-sha1 = "95ecf07c2eea562b5adbd0696af6db62c0f52560"
-registries = "General"
-uuid = "c87230d0-a227-11e9-1b43-d7ebe4e7570a"
-version = "0.4.5"
-
-[[deps.FFMPEG_jll]]
-deps = ["Artifacts", "Bzip2_jll", "FreeType2_jll", "FriBidi_jll", "JLLWrappers", "LAME_jll", "Libdl", "Ogg_jll", "OpenSSL_jll", "Opus_jll", "PCRE2_jll", "Zlib_jll", "libaom_jll", "libass_jll", "libfdk_aac_jll", "libva_jll", "libvorbis_jll", "x264_jll", "x265_jll"]
-git-tree-sha1 = "7a58e45171b63ed4782f2d36fdee8713a469e6e0"
-registries = "General"
-uuid = "b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
-version = "8.1.2+0"
 
 [[deps.FileWatching]]
 uuid = "7b1f6079-737a-58dc-b8bc-7a2ca5c1b5ee"
@@ -1481,66 +1510,11 @@ registries = "General"
 uuid = "53c48c17-4a7d-5ca2-90c5-79b7896eea93"
 version = "0.8.6"
 
-[[deps.Fontconfig_jll]]
-deps = ["Artifacts", "Bzip2_jll", "Expat_jll", "FreeType2_jll", "JLLWrappers", "Libdl", "Libuuid_jll", "Zlib_jll"]
-git-tree-sha1 = "f85dac9a96a01087df6e3a749840015a0ca3817d"
-registries = "General"
-uuid = "a3f928ae-7b40-5064-980b-68af3947d34b"
-version = "2.17.1+0"
-
 [[deps.Format]]
 git-tree-sha1 = "9c68794ef81b08086aeb32eeaf33531668d5f5fc"
 registries = "General"
 uuid = "1fa38f19-a742-5d3f-a2b9-30dd87b9d5f8"
 version = "1.3.7"
-
-[[deps.FreeType2_jll]]
-deps = ["Artifacts", "Bzip2_jll", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "70329abc09b886fd2c5d94ad2d9527639c421e3e"
-registries = "General"
-uuid = "d7e528f0-a631-5988-bf34-fe36492bcfd7"
-version = "2.14.3+1"
-
-[[deps.FriBidi_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "7a214fdac5ed5f59a22c2d9a885a16da1c74bbc7"
-registries = "General"
-uuid = "559328eb-81f9-559d-9380-de523a88c83c"
-version = "1.0.17+0"
-
-[[deps.GLFW_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Libglvnd_jll", "Xorg_libXcursor_jll", "Xorg_libXi_jll", "Xorg_libXinerama_jll", "Xorg_libXrandr_jll", "libdecor_jll", "xkbcommon_jll"]
-git-tree-sha1 = "64bbbb7d1499297751b536dd39c58b20750ab1db"
-registries = "General"
-uuid = "0656b61e-2033-5cc2-a64a-77c0f6c09b89"
-version = "3.5.1+0"
-
-[[deps.GR]]
-deps = ["Artifacts", "Base64", "DelimitedFiles", "Downloads", "GR_jll", "JSON", "Libdl", "LinearAlgebra", "Preferences", "Printf", "Qt6Wayland_jll", "Random", "Serialization", "Sockets", "TOML", "Tar", "Test", "p7zip_jll"]
-git-tree-sha1 = "4d777f73c46b46b8b5276206059cf8a195499314"
-registries = "General"
-uuid = "28b8d3ca-fb5f-59d9-8090-bfdbd6d07a71"
-version = "0.73.27"
-
-    [deps.GR.extensions]
-    IJuliaExt = "IJulia"
-
-    [deps.GR.weakdeps]
-    IJulia = "7073ff75-c697-5162-941a-fcdaad2a7d2a"
-
-[[deps.GR_jll]]
-deps = ["Artifacts", "Bzip2_jll", "Cairo_jll", "FFMPEG_jll", "Fontconfig_jll", "FreeType2_jll", "GLFW_jll", "JLLWrappers", "JpegTurbo_jll", "Libdl", "Libtiff_jll", "Pixman_jll", "Qt6Base_jll", "Zlib_jll", "libpng_jll"]
-git-tree-sha1 = "f8eb8f7ba13ea75083531647fc8faeda8d541f07"
-registries = "General"
-uuid = "d2c73de3-f751-5644-a686-071e5b155ba9"
-version = "0.73.27+0"
-
-[[deps.GettextRuntime_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "JLLWrappers", "Libdl", "Libiconv_jll"]
-git-tree-sha1 = "45288942190db7c5f760f59c04495064eedf9340"
-registries = "General"
-uuid = "b0724c58-0f36-5564-988d-3bb0596ebc4a"
-version = "0.22.4+0"
 
 [[deps.Ghostscript_jll]]
 deps = ["Artifacts", "JLLWrappers", "JpegTurbo_jll", "Libdl", "Zlib_jll"]
@@ -1548,27 +1522,6 @@ git-tree-sha1 = "38044a04637976140074d0b0621c1edf0eb531fd"
 registries = "General"
 uuid = "61579ee1-b43e-5ca0-a5da-69d92c66a64b"
 version = "9.55.1+0"
-
-[[deps.Glib_jll]]
-deps = ["Artifacts", "GettextRuntime_jll", "JLLWrappers", "Libdl", "Libffi_jll", "Libiconv_jll", "Libmount_jll", "PCRE2_jll", "Zlib_jll"]
-git-tree-sha1 = "090526e65de8f69648ac156daae153de8b56df62"
-registries = "General"
-uuid = "7746bdde-850d-59dc-9ae8-88ece973131d"
-version = "2.88.3+0"
-
-[[deps.Graphite2_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "69ffb934a5c5b7e086a0b4fee3427db2556fba6e"
-registries = "General"
-uuid = "3b182d85-2403-5c21-9c21-1e1f0cc25472"
-version = "1.3.16+0"
-
-[[deps.HarfBuzz_jll]]
-deps = ["Artifacts", "Cairo_jll", "Fontconfig_jll", "FreeType2_jll", "Glib_jll", "Graphite2_jll", "JLLWrappers", "Libdl", "Libffi_jll"]
-git-tree-sha1 = "9d9531a9cb63a9edc33836414e82a07e81710de2"
-registries = "General"
-uuid = "2e76f6c2-a576-52d4-95c1-20adfe4de566"
-version = "100.14004.0+0"
 
 [[deps.Hyperscript]]
 deps = ["Test"]
@@ -1596,38 +1549,12 @@ deps = ["Markdown"]
 uuid = "b77e0a4c-d291-57a0-90e8-8db25a27a240"
 version = "1.11.0"
 
-[[deps.IrrationalConstants]]
-git-tree-sha1 = "b2d91fe939cae05960e760110b328288867b5758"
-registries = "General"
-uuid = "92d709cd-6900-40b7-9082-c6be49f344b6"
-version = "0.2.6"
-
-[[deps.JLFzf]]
-deps = ["REPL", "Random", "fzf_jll"]
-git-tree-sha1 = "82f7acdc599b65e0f8ccd270ffa1467c21cb647b"
-registries = "General"
-uuid = "1019f520-868f-41f5-a6de-eb00f4b6a39c"
-version = "0.1.11"
-
 [[deps.JLLWrappers]]
 deps = ["Artifacts", "Preferences"]
 git-tree-sha1 = "7204148362dafe5fe6a273f855b8ccbe4df8173e"
 registries = "General"
 uuid = "692b3bcd-3c85-4b1f-b108-f13ce0eb3210"
 version = "1.8.0"
-
-[[deps.JSON]]
-deps = ["Dates", "Logging", "Parsers", "PrecompileTools", "StructUtils", "UUIDs", "Unicode"]
-git-tree-sha1 = "633b5a34494e711f694ccbc88a6e00102f10238c"
-registries = "General"
-uuid = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
-version = "1.9.0"
-
-    [deps.JSON.extensions]
-    JSONArrowExt = ["ArrowTypes"]
-
-    [deps.JSON.weakdeps]
-    ArrowTypes = "31f734f8-188a-4ce0-8406-c8a06bd891cd"
 
 [[deps.JpegTurbo_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -1640,27 +1567,6 @@ version = "3.2.0+1"
 deps = ["StyledStrings"]
 uuid = "ac6e5ff7-fb65-4e79-a425-ec3bc9c03011"
 version = "1.12.0"
-
-[[deps.LAME_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "059aabebaa7c82ccb853dd4a0ee9d17796f7e1bc"
-registries = "General"
-uuid = "c1c5ebd0-6772-5130-a774-d5fcae4a789d"
-version = "3.100.3+0"
-
-[[deps.LERC_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "39bca05343661c347aae0bca57a5994a0bf4f08d"
-registries = "General"
-uuid = "88015f11-f218-50d7-93a8-a6af411a945d"
-version = "4.2.0+0"
-
-[[deps.LLVMOpenMP_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "e5b100780d4d30d63b4618d7930d48af409c1772"
-registries = "General"
-uuid = "1d63c593-3942-5779-bab2-d838dc0a180e"
-version = "23.1.1+0"
 
 [[deps.LaTeXStrings]]
 git-tree-sha1 = "f88f3ccef05a6a72a0cf0ed417c8fd68530f4ab2"
@@ -1697,16 +1603,6 @@ deps = ["Artifacts", "CompilerSupportLibraries_jll", "LibSSH2_jll", "Libdl", "Op
 uuid = "deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
 version = "8.22.0+0"
 
-[[deps.LibGit2]]
-deps = ["LibGit2_jll", "NetworkOptions", "Printf", "SHA"]
-uuid = "76f85450-5226-5b5a-8eaa-529ad045b433"
-version = "1.11.0"
-
-[[deps.LibGit2_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "LibSSH2_jll", "Libdl", "OpenSSL_jll", "PCRE2_jll", "Zlib_jll"]
-uuid = "e37daf67-58a4-590a-8e99-b0245dd2ffc5"
-version = "1.9.7+0"
-
 [[deps.LibSSH2_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl", "OpenSSL_jll", "Zlib_jll"]
 uuid = "29816b5a-b9ab-546f-933c-edad1886dfa8"
@@ -1716,69 +1612,10 @@ version = "1.11.104+0"
 uuid = "8f399da3-3557-5675-b5ff-fb832c97cbdb"
 version = "1.11.0"
 
-[[deps.Libffi_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "c8da7e6a91781c41a863611c7e966098d783c57a"
-registries = "General"
-uuid = "e9f186c6-92d2-5b65-8a66-fee21dc1b490"
-version = "3.4.7+0"
-
-[[deps.Libglvnd_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll", "Xorg_libXext_jll"]
-git-tree-sha1 = "d36c21b9e7c172a44a10484125024495e2625ac0"
-registries = "General"
-uuid = "7e76a0d4-f3c7-5321-8279-8d96eeed0f29"
-version = "1.7.1+1"
-
-[[deps.Libiconv_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "be484f5c92fad0bd8acfef35fe017900b0b73809"
-registries = "General"
-uuid = "94ce4f54-9a6c-5748-9c1c-f9c7231a4531"
-version = "1.18.0+0"
-
-[[deps.Libmount_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "cc3ad4faf30015a3e8094c9b5b7f19e85bdf2386"
-registries = "General"
-uuid = "4b2f31a3-9ecc-558c-b454-b3730dcb73e9"
-version = "2.42.0+0"
-
-[[deps.Libtiff_jll]]
-deps = ["Artifacts", "JLLWrappers", "JpegTurbo_jll", "LERC_jll", "Libdl", "XZ_jll", "Zlib_jll", "Zstd_jll"]
-git-tree-sha1 = "aebd334d06cee9f24cea70bd19a39749daf73881"
-registries = "General"
-uuid = "89763e89-9b03-5906-acba-b20f662cd828"
-version = "4.7.3+0"
-
-[[deps.Libuuid_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "d620582b1f0cbe2c72dd1d5bd195a9ce73370ab1"
-registries = "General"
-uuid = "38a345b3-de98-5d2b-a5d3-14cd9215e700"
-version = "2.42.0+0"
-
 [[deps.LinearAlgebra]]
 deps = ["Libdl", "OpenBLAS_jll", "libblastrampoline_jll"]
 uuid = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 version = "1.13.0"
-
-[[deps.LogExpFunctions]]
-deps = ["DocStringExtensions", "IrrationalConstants", "LinearAlgebra"]
-git-tree-sha1 = "bba2d9aa057d8f126415de240573e86a8f39d2a1"
-registries = "General"
-uuid = "2ab3a3ac-af41-5b50-aa03-7779005ae688"
-version = "1.0.1"
-
-    [deps.LogExpFunctions.extensions]
-    LogExpFunctionsChainRulesCoreExt = "ChainRulesCore"
-    LogExpFunctionsChangesOfVariablesExt = "ChangesOfVariables"
-    LogExpFunctionsInverseFunctionsExt = "InverseFunctions"
-
-    [deps.LogExpFunctions.weakdeps]
-    ChainRulesCore = "d360d2e6-b24c-11e9-a2a3-2a2ae2dbcce4"
-    ChangesOfVariables = "9e997f8a-9a97-42d5-a9f1-ce6bfc15e2c0"
-    InverseFunctions = "3587e190-3f89-42d0-90ee-14403ec27112"
 
 [[deps.Logging]]
 uuid = "56ddb016-857b-54e1-b83d-db4d58db5568"
@@ -1801,142 +1638,29 @@ deps = ["Base64", "JuliaSyntaxHighlighting", "StyledStrings"]
 uuid = "d6f4376e-aef5-505a-96c1-9c027394607a"
 version = "1.11.0"
 
-[[deps.Measures]]
-git-tree-sha1 = "b513cedd20d9c914783d8ad83d08120702bf2c77"
-registries = "General"
-uuid = "442fdcdd-2543-5da2-b0f3-8c86c306513e"
-version = "0.3.3"
-
-[[deps.Missings]]
-deps = ["DataAPI"]
-git-tree-sha1 = "ec4f7fbeab05d7747bdf98eb74d130a2a2ed298d"
-registries = "General"
-uuid = "e1d29d7a-bbdc-5cf2-9ac0-f12de2c33e28"
-version = "1.2.0"
-
-[[deps.Mmap]]
-uuid = "a63ad114-7e13-5084-954f-fe012c677804"
-version = "1.11.0"
-
 [[deps.MozillaCACerts_jll]]
 uuid = "14a3606d-f60d-562e-9121-12d972cd8159"
 version = "2026.11.5"
 
-[[deps.NaNMath]]
-deps = ["OpenLibm_jll"]
-git-tree-sha1 = "dbd2e8cd2c1c27f0b584f6661b4309609c5a685e"
-registries = "General"
-uuid = "77ba4419-2d1f-58cd-9bb1-8ffee604a2e3"
-version = "1.1.4"
-
 [[deps.NetworkOptions]]
 uuid = "ca575930-c2e3-43a9-ace4-1e988b2c1908"
 version = "1.3.0"
-
-[[deps.Ogg_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "b6aa4566bb7ae78498a5e68943863fa8b5231b59"
-registries = "General"
-uuid = "e7412a2a-1a6e-54c0-be00-318e2571c051"
-version = "1.3.6+0"
 
 [[deps.OpenBLAS_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "4536629a-c528-5b80-bd46-f80d51c5b363"
 version = "0.3.30+1"
 
-[[deps.OpenLibm_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
-uuid = "05823500-19ac-5b8b-9628-191a04bc5112"
-version = "0.8.7+0"
-
 [[deps.OpenSSL_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "458c3c95-2e84-50aa-8efc-19380b2a3a95"
 version = "3.5.8+0"
-
-[[deps.Opus_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "e2bb57a313a74b8104064b7efd01406c0a50d2ff"
-registries = "General"
-uuid = "91d4177d-7536-5919-b921-800302f37372"
-version = "1.6.1+0"
 
 [[deps.OrderedCollections]]
 git-tree-sha1 = "05f45c2e0de6259db764adbfd2f1dc6d3f8de13c"
 registries = "General"
 uuid = "bac558e1-5e72-5ebc-8fee-abe8a469f55d"
 version = "2.0.1"
-
-[[deps.PCRE2_jll]]
-deps = ["Artifacts", "Libdl"]
-uuid = "efcefdf7-47ab-520b-bdef-62a2eaa19f15"
-version = "10.47.0+0"
-
-[[deps.Pango_jll]]
-deps = ["Artifacts", "Cairo_jll", "Fontconfig_jll", "FreeType2_jll", "FriBidi_jll", "Glib_jll", "HarfBuzz_jll", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "1912a9f1b9ca55005b03ba075f8e19993583e237"
-registries = "General"
-uuid = "36c8627f-9965-5494-a995-c6b170f724f3"
-version = "1.58.2+0"
-
-[[deps.Parsers]]
-deps = ["Dates", "PrecompileTools"]
-git-tree-sha1 = "663e8b48b789916221e0765393b289ca6c88f24e"
-registries = "General"
-uuid = "69de0a69-1ddd-5017-9359-2bf0b02dc9f0"
-version = "3.0.0"
-
-[[deps.Pixman_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "JLLWrappers", "LLVMOpenMP_jll", "Libdl"]
-git-tree-sha1 = "e4a6721aa89e62e5d4217c0b21bd714263779dda"
-registries = "General"
-uuid = "30392449-352a-5448-841d-b1acce4e97dc"
-version = "0.46.4+0"
-
-[[deps.Pkg]]
-deps = ["Artifacts", "Dates", "Downloads", "FileWatching", "LibGit2", "Libdl", "Logging", "Markdown", "Printf", "Random", "SHA", "TOML", "Tar", "UUIDs", "Zstd_jll", "p7zip_jll"]
-uuid = "44cfe95a-1eb2-52ea-b672-e2afdf69b78f"
-version = "1.13.0"
-weakdeps = ["REPL"]
-
-    [deps.Pkg.extensions]
-    REPLExt = "REPL"
-
-[[deps.PlotThemes]]
-deps = ["PlotUtils", "Statistics"]
-git-tree-sha1 = "41031ef3a1be6f5bbbf3e8073f210556daeae5ca"
-registries = "General"
-uuid = "ccf2f8ad-2431-5c83-bf29-c5338b663b6a"
-version = "3.3.0"
-
-[[deps.PlotUtils]]
-deps = ["ColorSchemes", "Colors", "Dates", "PrecompileTools", "Printf", "Reexport", "Statistics"]
-git-tree-sha1 = "f20e945b895d2009c6c28d8bbf40a5cd846f7c2f"
-registries = "General"
-uuid = "995b91a9-d308-5afd-9ec6-746e21dbc043"
-version = "1.5.0"
-
-[[deps.Plots]]
-deps = ["Base64", "Contour", "Dates", "Downloads", "FFMPEG", "FixedPointNumbers", "GR", "JLFzf", "JSON", "LaTeXStrings", "Latexify", "LinearAlgebra", "Measures", "NaNMath", "Pkg", "PlotThemes", "PlotUtils", "PrecompileTools", "Printf", "REPL", "Random", "RecipesBase", "RecipesPipeline", "Reexport", "RelocatableFolders", "Requires", "Scratch", "Showoff", "SparseArrays", "Statistics", "StatsBase", "TOML", "UUIDs", "UnicodeFun", "Unzip"]
-git-tree-sha1 = "83bd514e8ff16b5858ac54c53fa0bcf6002a3b00"
-registries = "General"
-uuid = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
-version = "1.41.7"
-
-    [deps.Plots.extensions]
-    FileIOExt = "FileIO"
-    GeometryBasicsExt = "GeometryBasics"
-    IJuliaExt = "IJulia"
-    ImageInTerminalExt = "ImageInTerminal"
-    UnitfulExt = "Unitful"
-
-    [deps.Plots.weakdeps]
-    FileIO = "5789e2e9-d7fb-5bc7-8068-2c6fae9b9549"
-    GeometryBasics = "5c1252a2-5f33-56bf-86c9-59e7332b4326"
-    IJulia = "7073ff75-c697-5162-941a-fcdaad2a7d2a"
-    ImageInTerminal = "d8c32880-2388-543b-8c61-d9f865259254"
-    Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 
 [[deps.PlutoTeachingTools]]
 deps = ["Downloads", "HypertextLiteral", "Latexify", "Markdown", "PlutoUI"]
@@ -1952,13 +1676,6 @@ registries = "General"
 uuid = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 version = "0.7.83"
 
-[[deps.PrecompileTools]]
-deps = ["Preferences"]
-git-tree-sha1 = "edbeefc7a4889f528644251bdb5fc9ab5348bc2c"
-registries = "General"
-uuid = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
-version = "1.3.4"
-
 [[deps.Preferences]]
 deps = ["TOML"]
 git-tree-sha1 = "5005266de4bfe50e53ff44a5cb5c540b6e47a254"
@@ -1971,83 +1688,16 @@ deps = ["Unicode"]
 uuid = "de0858da-6303-5e67-8744-51eddeeeb8d7"
 version = "1.11.0"
 
-[[deps.PtrArrays]]
-git-tree-sha1 = "4fbbafbc6251b883f4d2705356f3641f3652a7fe"
-registries = "General"
-uuid = "43287f4e-b6f4-7ad1-bb20-aadabca52c3d"
-version = "1.4.0"
-
-[[deps.Qt6Base_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "Fontconfig_jll", "Glib_jll", "JLLWrappers", "Libdl", "Libglvnd_jll", "OpenSSL_jll", "Vulkan_Loader_jll", "Xorg_libSM_jll", "Xorg_libXext_jll", "Xorg_libXrender_jll", "Xorg_libxcb_jll", "Xorg_xcb_util_cursor_jll", "Xorg_xcb_util_image_jll", "Xorg_xcb_util_keysyms_jll", "Xorg_xcb_util_renderutil_jll", "Xorg_xcb_util_wm_jll", "Zlib_jll", "libinput_jll", "xkbcommon_jll"]
-git-tree-sha1 = "144895f6166994730ee7ff8113b981fc360638f1"
-registries = "General"
-uuid = "c0090381-4147-56d7-9ebc-da0b1113ec56"
-version = "6.10.2+2"
-
-[[deps.Qt6Declarative_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Qt6Base_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll"]
-git-tree-sha1 = "159d253ab126d5b29230cf53521899bea4ef4648"
-registries = "General"
-uuid = "629bc702-f1f5-5709-abd5-49b8460ea067"
-version = "6.10.2+2"
-
-[[deps.Qt6ShaderTools_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Qt6Base_jll"]
-git-tree-sha1 = "4d85eedf69d875982c46643f6b4f66919d7e157b"
-registries = "General"
-uuid = "ce943373-25bb-56aa-8eca-768745ed7b5a"
-version = "6.10.2+1"
-
-[[deps.Qt6Svg_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Qt6Base_jll"]
-git-tree-sha1 = "81587ff5ff25a4e1115ce191e36285ede0334c9d"
-registries = "General"
-uuid = "6de9746b-f93d-5813-b365-ba18ad4a9cf3"
-version = "6.10.2+0"
-
-[[deps.Qt6Wayland_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Qt6Base_jll", "Qt6Declarative_jll"]
-git-tree-sha1 = "672c938b4b4e3e0169a07a5f227029d4905456f2"
-registries = "General"
-uuid = "e99dba38-086e-5de3-a5b1-6e4c66e897c3"
-version = "6.10.2+1"
-
-[[deps.REPL]]
-deps = ["Base64", "Dates", "FileWatching", "InteractiveUtils", "JuliaSyntaxHighlighting", "Markdown", "Sockets", "StyledStrings", "Unicode"]
-uuid = "3fa0cd96-eef1-5676-8a61-b3b8758bbffb"
-version = "1.11.0"
-
 [[deps.Random]]
 deps = ["SHA"]
 uuid = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 version = "1.11.0"
-
-[[deps.RecipesBase]]
-deps = ["PrecompileTools"]
-git-tree-sha1 = "5c3d09cc4f31f5fc6af001c250bf1278733100ff"
-registries = "General"
-uuid = "3cdcf5f2-1ef4-517c-9805-6587b60abb01"
-version = "1.3.4"
-
-[[deps.RecipesPipeline]]
-deps = ["Dates", "NaNMath", "PlotUtils", "PrecompileTools", "RecipesBase"]
-git-tree-sha1 = "45cf9fd0ca5839d06ef333c8201714e888486342"
-registries = "General"
-uuid = "01d81517-befc-4cb6-b9ec-a95719d0359c"
-version = "0.6.12"
 
 [[deps.Reexport]]
 git-tree-sha1 = "45e428421666073eab6f2da5c9d310d99bb12f9b"
 registries = "General"
 uuid = "189a3867-3050-52da-a836-e630ba90ab69"
 version = "1.2.2"
-
-[[deps.RelocatableFolders]]
-deps = ["SHA", "Scratch"]
-git-tree-sha1 = "ffdaf70d81cf6ff22c2b6e733c900c3321cab864"
-registries = "General"
-uuid = "05181044-ff0b-4ac5-8273-598c1e38db00"
-version = "1.0.1"
 
 [[deps.Requires]]
 deps = ["UUIDs"]
@@ -2060,39 +1710,9 @@ version = "1.3.1"
 uuid = "ea8e919c-243c-51af-8825-aaa63cd721ce"
 version = "1.0.0"
 
-[[deps.Scratch]]
-deps = ["Dates"]
-git-tree-sha1 = "9b81b8393e50b7d4e6d0a9f14e192294d3b7c109"
-registries = "General"
-uuid = "6c6a2e73-6563-6170-7368-637461726353"
-version = "1.3.0"
-
 [[deps.Serialization]]
 uuid = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
 version = "1.11.0"
-
-[[deps.Showoff]]
-deps = ["Dates"]
-git-tree-sha1 = "8238217340ad0aaabe11afe39c1098b5bc9f4c8e"
-registries = "General"
-uuid = "992d4aef-0814-514b-bc4d-f2e9a6c4116f"
-version = "1.1.1"
-
-[[deps.Sockets]]
-uuid = "6462fe0b-24de-5631-8697-dd941f90decc"
-version = "1.11.0"
-
-[[deps.SortingAlgorithms]]
-deps = ["DataStructures"]
-git-tree-sha1 = "13cd91cc9be159e3f4d95b857fa2aa383b53772a"
-registries = "General"
-uuid = "a2af1166-a08f-5f64-846c-94a0d3cef48c"
-version = "1.2.3"
-
-[[deps.SparseArrays]]
-deps = ["Libdl", "LinearAlgebra", "Random", "Serialization", "SuiteSparse_jll"]
-uuid = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
-version = "1.13.0"
 
 [[deps.Statistics]]
 deps = ["LinearAlgebra"]
@@ -2100,69 +1720,21 @@ git-tree-sha1 = "e2b53ce13a53367e96601081e33d34746b571bad"
 registries = "General"
 uuid = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 version = "1.11.5"
-weakdeps = ["SparseArrays"]
 
     [deps.Statistics.extensions]
     SparseArraysExt = ["SparseArrays"]
 
-[[deps.StatsAPI]]
-deps = ["LinearAlgebra"]
-git-tree-sha1 = "178ed29fd5b2a2cfc3bd31c13375ae925623ff36"
-registries = "General"
-uuid = "82ae8749-77ed-4fe6-ae5f-f523153014b0"
-version = "1.8.0"
-
-[[deps.StatsBase]]
-deps = ["AliasTables", "DataAPI", "DataStructures", "IrrationalConstants", "LinearAlgebra", "LogExpFunctions", "Missings", "Printf", "Random", "SortingAlgorithms", "SparseArrays", "Statistics", "StatsAPI"]
-git-tree-sha1 = "adb9da019510162e67a4493fc235c23203d8b09e"
-registries = "General"
-uuid = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
-version = "0.34.13"
-
-[[deps.StructUtils]]
-deps = ["Dates", "UUIDs"]
-git-tree-sha1 = "b814d5005d6a529d740ffe06f8a86396f6501138"
-registries = "General"
-uuid = "ec057cc2-7a8d-4b58-b3b3-92acb9f63b42"
-version = "2.9.2"
-
-    [deps.StructUtils.extensions]
-    StructUtilsLazilyInitializedFieldsExt = ["LazilyInitializedFields"]
-    StructUtilsMeasurementsExt = ["Measurements"]
-    StructUtilsStaticArraysCoreExt = ["StaticArraysCore"]
-    StructUtilsTablesExt = ["Tables"]
-
-    [deps.StructUtils.weakdeps]
-    LazilyInitializedFields = "0e77f7df-68c5-4e49-93ce-4cd80f5598bf"
-    Measurements = "eff96d63-e80a-5855-80a2-b1b0885c5ab7"
-    StaticArraysCore = "1e83bf80-4336-4d27-bf5d-d5a4f845583c"
-    Tables = "bd369af6-aec1-5ad0-b16a-f7cc5008161c"
+    [deps.Statistics.weakdeps]
+    SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 
 [[deps.StyledStrings]]
 uuid = "f489334b-da3d-4c2e-b8f0-e476e12c162b"
 version = "1.11.0"
 
-[[deps.SuiteSparse_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl", "libblastrampoline_jll"]
-uuid = "bea87d4a-7f5b-5778-9afe-8cc45184846c"
-version = "7.10.1+0"
-
 [[deps.TOML]]
 deps = ["Dates"]
 uuid = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 version = "1.0.3"
-
-[[deps.Tar]]
-deps = ["ArgTools", "SHA"]
-uuid = "a4e569a6-e804-4fa4-b0f3-eef7a1d5b13e"
-version = "1.10.0"
-
-[[deps.TensorCore]]
-deps = ["LinearAlgebra"]
-git-tree-sha1 = "1feb45f88d133a655e001435632f019a9a1bcdb6"
-registries = "General"
-uuid = "62fd8b95-f654-4bbd-a8a5-9c27f68ccd50"
-version = "0.1.1"
 
 [[deps.Test]]
 deps = ["InteractiveUtils", "Logging", "Random", "Serialization"]
@@ -2190,208 +1762,6 @@ version = "1.11.0"
 uuid = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
 version = "1.11.0"
 
-[[deps.UnicodeFun]]
-deps = ["REPL"]
-git-tree-sha1 = "53915e50200959667e78a92a418594b428dffddf"
-registries = "General"
-uuid = "1cfade01-22cf-5700-b092-accc4b62d6e1"
-version = "0.4.1"
-
-[[deps.Unzip]]
-git-tree-sha1 = "ca0969166a028236229f63514992fc073799bb78"
-registries = "General"
-uuid = "41fe7b60-77ed-43a1-b4f0-825fd5a5650d"
-version = "0.2.0"
-
-[[deps.Vulkan_Loader_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Wayland_jll", "Xorg_libX11_jll", "Xorg_libXrandr_jll", "xkbcommon_jll"]
-git-tree-sha1 = "2f0486047a07670caad3a81a075d2e518acc5c59"
-registries = "General"
-uuid = "a44049a8-05dd-5a78-86c9-5fde0876e88c"
-version = "1.3.243+0"
-
-[[deps.Wayland_jll]]
-deps = ["Artifacts", "EpollShim_jll", "Expat_jll", "JLLWrappers", "Libdl", "Libffi_jll"]
-git-tree-sha1 = "96478df35bbc2f3e1e791bc7a3d0eeee559e60e9"
-registries = "General"
-uuid = "a2964d1f-97da-50d4-b82a-358c7fce9d89"
-version = "1.24.0+0"
-
-[[deps.XZ_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "e52eca002a11c30a858185efdfb15311e1c7a6bf"
-registries = "General"
-uuid = "ffd25f8a-64ca-5728-b0f7-c24cf3aae800"
-version = "5.8.4+0"
-
-[[deps.Xorg_libICE_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "a3ea76ee3f4facd7a64684f9af25310825ee3668"
-registries = "General"
-uuid = "f67eecfb-183a-506d-b269-f58e52b52d7c"
-version = "1.1.2+0"
-
-[[deps.Xorg_libSM_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libICE_jll"]
-git-tree-sha1 = "9c7ad99c629a44f81e7799eb05ec2746abb5d588"
-registries = "General"
-uuid = "c834827a-8449-5923-a945-d239c165b7dd"
-version = "1.2.6+0"
-
-[[deps.Xorg_libX11_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libxcb_jll", "Xorg_xtrans_jll"]
-git-tree-sha1 = "808090ede1d41644447dd5cbafced4731c56bd2f"
-registries = "General"
-uuid = "4f6342f7-b3d2-589e-9d20-edeb45f2b2bc"
-version = "1.8.13+0"
-
-[[deps.Xorg_libXau_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "aa1261ebbac3ccc8d16558ae6799524c450ed16b"
-registries = "General"
-uuid = "0c0b7dd1-d40b-584c-a123-a41640f87eec"
-version = "1.0.13+0"
-
-[[deps.Xorg_libXcursor_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libXfixes_jll", "Xorg_libXrender_jll"]
-git-tree-sha1 = "6c74ca84bbabc18c4547014765d194ff0b4dc9da"
-registries = "General"
-uuid = "935fb764-8cf2-53bf-bb30-45bb1f8bf724"
-version = "1.2.4+0"
-
-[[deps.Xorg_libXdmcp_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "52858d64353db33a56e13c341d7bf44cd0d7b309"
-registries = "General"
-uuid = "a3789734-cfe1-5b06-b2d0-1dd0d9d62d05"
-version = "1.1.6+0"
-
-[[deps.Xorg_libXext_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll"]
-git-tree-sha1 = "1a4a26870bf1e5d26cd585e38038d399d7e65706"
-registries = "General"
-uuid = "1082639a-0dae-5f34-9b06-72781eeb8cb3"
-version = "1.3.8+0"
-
-[[deps.Xorg_libXfixes_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll"]
-git-tree-sha1 = "75e00946e43621e09d431d9b95818ee751e6b2ef"
-registries = "General"
-uuid = "d091e8ba-531a-589c-9de9-94069b037ed8"
-version = "6.0.2+0"
-
-[[deps.Xorg_libXi_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libXext_jll", "Xorg_libXfixes_jll"]
-git-tree-sha1 = "dcb316b3ce0941f195537dda56bea4517fcd3ff5"
-registries = "General"
-uuid = "a51aa0fd-4e3c-5386-b890-e753decda492"
-version = "1.8.4+0"
-
-[[deps.Xorg_libXinerama_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libXext_jll"]
-git-tree-sha1 = "0ba01bc7396896a4ace8aab67db31403c71628f4"
-registries = "General"
-uuid = "d1454406-59df-5ea1-beac-c340f2130bc3"
-version = "1.1.7+0"
-
-[[deps.Xorg_libXrandr_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libXext_jll", "Xorg_libXrender_jll"]
-git-tree-sha1 = "6c174ef70c96c76f4c3f4d3cfbe09d018bcd1b53"
-registries = "General"
-uuid = "ec84b674-ba8e-5d96-8ba1-2a689ba10484"
-version = "1.5.6+0"
-
-[[deps.Xorg_libXrender_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll"]
-git-tree-sha1 = "7ed9347888fac59a618302ee38216dd0379c480d"
-registries = "General"
-uuid = "ea2f1a96-1ddc-540d-b46f-429655e07cfa"
-version = "0.9.12+0"
-
-[[deps.Xorg_libpciaccess_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "58972370b81423fc546c56a60ed1a009450177c3"
-registries = "General"
-uuid = "a65dc6b1-eb27-53a1-bb3e-dea574b5389e"
-version = "0.19.0+0"
-
-[[deps.Xorg_libxcb_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libXau_jll", "Xorg_libXdmcp_jll"]
-git-tree-sha1 = "bfcaf7ec088eaba362093393fe11aa141fa15422"
-registries = "General"
-uuid = "c7cfdc94-dc32-55de-ac96-5a1b8d977c5b"
-version = "1.17.1+0"
-
-[[deps.Xorg_libxkbfile_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll"]
-git-tree-sha1 = "ed756a03e95fff88d8f738ebc2849431bdd4fd1a"
-registries = "General"
-uuid = "cc61e674-0454-545c-8b26-ed2c68acab7a"
-version = "1.2.0+0"
-
-[[deps.Xorg_xcb_util_cursor_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_xcb_util_image_jll", "Xorg_xcb_util_jll", "Xorg_xcb_util_renderutil_jll"]
-git-tree-sha1 = "9750dc53819eba4e9a20be42349a6d3b86c7cdf8"
-registries = "General"
-uuid = "e920d4aa-a673-5f3a-b3d7-f755a4d47c43"
-version = "0.1.6+0"
-
-[[deps.Xorg_xcb_util_image_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_xcb_util_jll"]
-git-tree-sha1 = "f4fc02e384b74418679983a97385644b67e1263b"
-registries = "General"
-uuid = "12413925-8142-5f55-bb0e-6d7ca50bb09b"
-version = "0.4.1+0"
-
-[[deps.Xorg_xcb_util_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libxcb_jll"]
-git-tree-sha1 = "68da27247e7d8d8dafd1fcf0c3654ad6506f5f97"
-registries = "General"
-uuid = "2def613f-5ad1-5310-b15b-b15d46f528f5"
-version = "0.4.1+0"
-
-[[deps.Xorg_xcb_util_keysyms_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_xcb_util_jll"]
-git-tree-sha1 = "44ec54b0e2acd408b0fb361e1e9244c60c9c3dd4"
-registries = "General"
-uuid = "975044d2-76e6-5fbe-bf08-97ce7c6574c7"
-version = "0.4.1+0"
-
-[[deps.Xorg_xcb_util_renderutil_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_xcb_util_jll"]
-git-tree-sha1 = "5b0263b6d080716a02544c55fdff2c8d7f9a16a0"
-registries = "General"
-uuid = "0d47668e-0667-5a69-a72c-f761630bfb7e"
-version = "0.3.10+0"
-
-[[deps.Xorg_xcb_util_wm_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_xcb_util_jll"]
-git-tree-sha1 = "f233c83cad1fa0e70b7771e0e21b061a116f2763"
-registries = "General"
-uuid = "c22f9ab0-d5fe-5066-847c-f4bb1cd4e361"
-version = "0.4.2+0"
-
-[[deps.Xorg_xkbcomp_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libxkbfile_jll"]
-git-tree-sha1 = "801a858fc9fb90c11ffddee1801bb06a738bda9b"
-registries = "General"
-uuid = "35661453-b289-5fab-8a00-3d9160c6a3a4"
-version = "1.4.7+0"
-
-[[deps.Xorg_xkeyboard_config_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_xkbcomp_jll"]
-git-tree-sha1 = "2e59214e017a55cb87474a00fa76035c82ac0e17"
-registries = "General"
-uuid = "33bec58e-1273-512f-9401-5d533626f822"
-version = "2.47.0+2"
-
-[[deps.Xorg_xtrans_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "a63799ff68005991f9d9491b6e95bd3478d783cb"
-registries = "General"
-uuid = "c5fb5394-a638-5e4d-96e5-b29de1b5cf10"
-version = "1.6.0+0"
-
 [[deps.Zlib_jll]]
 deps = ["Libdl"]
 uuid = "83775a58-1f1d-513f-b197-d71354ab007a"
@@ -2402,132 +1772,15 @@ deps = ["CompilerSupportLibraries_jll", "Libdl"]
 uuid = "3161d3a3-bdf6-5164-811a-617609db77b4"
 version = "1.5.7+1"
 
-[[deps.eudev_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "c3b0e6196d50eab0c5ed34021aaa0bb463489510"
-registries = "General"
-uuid = "35ca27e7-8b34-5b7f-bca9-bdc33f59eb06"
-version = "3.2.14+0"
-
-[[deps.fzf_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "b6a34e0e0960190ac2a4363a1bd003504772d631"
-registries = "General"
-uuid = "214eeab7-80f7-51ab-84ad-2988db7cef09"
-version = "0.61.1+0"
-
-[[deps.libaom_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "ef17c47d22224aaecc76e597ab21a072e025cf7b"
-registries = "General"
-uuid = "a4ae2306-e953-59d6-aa16-d00cac43593b"
-version = "3.14.1+0"
-
-[[deps.libass_jll]]
-deps = ["Artifacts", "Bzip2_jll", "FreeType2_jll", "FriBidi_jll", "HarfBuzz_jll", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "cb007192783c56d8249db4cf0e3495001edfe414"
-registries = "General"
-uuid = "0ac62f75-1d6f-5e53-bd7c-93b484bb37c0"
-version = "0.17.5+0"
-
 [[deps.libblastrampoline_jll]]
 deps = ["Artifacts", "Libdl"]
 uuid = "8e850b90-86db-534c-a0d3-1478176c7d93"
 version = "5.15.0+0"
 
-[[deps.libdecor_jll]]
-deps = ["Artifacts", "Dbus_jll", "JLLWrappers", "Libdl", "Libglvnd_jll", "Pango_jll", "Wayland_jll", "xkbcommon_jll"]
-git-tree-sha1 = "9bf7903af251d2050b467f76bdbe57ce541f7f4f"
-registries = "General"
-uuid = "1183f4f0-6f2a-5f1a-908b-139f9cdfea6f"
-version = "0.2.2+0"
-
-[[deps.libdrm_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libpciaccess_jll"]
-git-tree-sha1 = "28e57478e8a160d346a19c28b3fffb9273bcc9c2"
-registries = "General"
-uuid = "8e53e030-5e6c-5a89-a30b-be5b7263a166"
-version = "2.4.134+0"
-
-[[deps.libevdev_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "56d643b57b188d30cccc25e331d416d3d358e557"
-registries = "General"
-uuid = "2db6ffa8-e38f-5e21-84af-90c45d0032cc"
-version = "1.13.4+0"
-
-[[deps.libfdk_aac_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "646634dd19587a56ee2f1199563ec056c5f228df"
-registries = "General"
-uuid = "f638f0a6-7fb0-5443-88ba-1cc74229b280"
-version = "2.0.4+0"
-
-[[deps.libinput_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "eudev_jll", "libevdev_jll", "mtdev_jll"]
-git-tree-sha1 = "91d05d7f4a9f67205bd6cf395e488009fe85b499"
-registries = "General"
-uuid = "36db933b-70db-51c0-b978-0f229ee0e533"
-version = "1.28.1+0"
-
-[[deps.libpng_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Zlib_jll"]
-git-tree-sha1 = "e51150d5ab85cee6fc36726850f0e627ad2e4aba"
-registries = "General"
-uuid = "b53b4c65-9356-5827-b1ea-8c7a1a84506f"
-version = "1.6.58+0"
-
-[[deps.libva_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libX11_jll", "Xorg_libXext_jll", "Xorg_libXfixes_jll", "libdrm_jll"]
-git-tree-sha1 = "7dbf96baae3310fe2fa0df0ccbb3c6288d5816c9"
-registries = "General"
-uuid = "9a156e7d-b971-5f62-b2c9-67348b8fb97c"
-version = "2.23.0+0"
-
-[[deps.libvorbis_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Ogg_jll"]
-git-tree-sha1 = "11e1772e7f3cc987e9d3de991dd4f6b2602663a5"
-registries = "General"
-uuid = "f27f6e37-5d2b-51aa-960f-b287f2bc3b7a"
-version = "1.3.8+0"
-
-[[deps.mtdev_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "b4d631fd51f2e9cdd93724ae25b2efc198b059b1"
-registries = "General"
-uuid = "009596ad-96f7-51b1-9f1b-5ce2d5e8a71e"
-version = "1.1.7+0"
-
 [[deps.nghttp2_jll]]
 deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
 uuid = "8e850ede-7688-5339-a07c-302acd2aaf8d"
 version = "1.70.0+0"
-
-[[deps.p7zip_jll]]
-deps = ["Artifacts", "CompilerSupportLibraries_jll", "Libdl"]
-uuid = "3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
-version = "17.8.5+0"
-
-[[deps.x264_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "14cc7083fc6dff3cc44f2bc435ee96d06ed79aa7"
-registries = "General"
-uuid = "1270edf5-f2f9-52d2-97e9-ab00b5d0237a"
-version = "10164.0.1+0"
-
-[[deps.x265_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl"]
-git-tree-sha1 = "e7b67590c14d487e734dcb925924c5dc43ec85f3"
-registries = "General"
-uuid = "dfaa095f-4041-5dcd-9319-2fabd8486b76"
-version = "4.1.0+0"
-
-[[deps.xkbcommon_jll]]
-deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libxcb_jll", "Xorg_xkeyboard_config_jll"]
-git-tree-sha1 = "a1fc6507a40bf504527d0d4067d718f8e179b2b8"
-registries = "General"
-uuid = "d8fb68d0-12a3-5cfd-a85a-d49703b185fd"
-version = "1.13.0+0"
 
 [registries.General]
 url = "https://github.com/JuliaRegistries/General.git"
@@ -2671,11 +1924,13 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─f0c11e0c-b218-5af3-9388-08d8632f9537
 # ╟─06e98509-07ed-51c8-baab-588e3cd17508
 # ╟─97a94766-016b-52df-95ee-85a7b7466da5
+# ╟─2325514c-fd64-5b0a-9bcf-db2007c94082
+# ╟─a40805d9-77a3-55fe-a9e5-1d096b41d95d
+# ╟─5751bea0-1e4e-5ea7-bfcb-9be89d4737b5
+# ╟─9a1a551b-da35-5b3a-881d-edda205c57dc
 # ╟─502cff79-e3ea-5e47-bd59-37666daa111e
 # ╟─f3f6d668-ef7b-5557-83ac-45d09264364d
 # ╟─86dee2e5-6113-548d-a5b8-f9827cb6d033
 # ╟─69c27af5-665e-58b7-bdf7-0e789f89a79c
-# ╟─1b1c92c1-a6b5-5a82-9d50-19e0023a534e
-# ╟─6b991ef7-b40d-5b70-a299-d556d2e37bc8
 # ╟─00000000-0000-0000-0000-000000000001
 # ╟─00000000-0000-0000-0000-000000000002
